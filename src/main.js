@@ -2453,26 +2453,10 @@ async function extraOphalen(keuzes, sleutel) {
   }
 }
 
-// --- Proef (november 2026, tijdelijk): welke link opent de KPN TV-app op de iPhone? ---
-// KPN publiceert dit niet; de eigenaar tikt de links aan en meldt welke werkt.
-function toonKpnProef() {
-  const links = [
-    ['kpnitv://', 'kpnitv:// (genoemd op een forum)'],
-    ['kpntv://', 'kpntv://'],
-    ['kpntvplus://', 'kpntvplus://'],
-    ['kpn-tv://', 'kpn-tv://'],
-    ['https://tv.kpn.com/', 'tv.kpn.com (website, opent misschien de app)'],
-    ['https://tv.kpn.com/live', 'tv.kpn.com/live'],
-  ];
-  app.innerHTML = `
-    <header class="kop">${terugKnop('#/sport', 'Sport')}</header>
-    ${schermKop('Proef KPN', 'Welke link opent de app?')}
-    <p class="zacht">Tik de links één voor één aan. Opent de KPN TV-app? Onthoud dan welk nummer. Gebeurt er niets of zie je een foutmelding, dan werkt die link niet.</p>
-    <ol class="kpn-proef">${links.map(([href, tekst]) => `<li><a class="standen-knop" href="${href}" rel="noopener noreferrer">${veilig(tekst)}</a></li>`).join('')}</ol>`;
-}
-
 // --- Standen: voetbal (football-data, 's nachts klaargezet in standen.json) en het F1-kampioenschap ---
 const STAND_CODES = ['DED', 'CL', 'PL', 'BL1', 'PD', 'SA'];
+// Logo's van de competities bij football-data (de Eredivisie heet daar 'ED').
+const COMPETITIE_LOGO = { DED: 'ED', CL: 'CL', PL: 'PL', BL1: 'BL1', PD: 'PD', SA: 'SA' };
 
 // Bovenaan Voetbal: een knop naar de stand van elke competitie die bij jou voorkomt (je clubs of
 // hele competities), in de volgorde van de lijst.
@@ -2480,9 +2464,9 @@ function standenKnoppen(wedstrijden, keuzes) {
   const bij = new Set([...keuzes.alles, ...mijnWedstrijden(wedstrijden, keuzes).map((w) => w.competitie)]);
   const codes = STAND_CODES.filter((c) => bij.has(c));
   if (!codes.length) return '';
-  return `<div class="standen-rij"><span class="standen-label">Standen</span>${codes
-    .map((c) => `<a class="standen-knop" href="#/stand/${c}">${veilig(COMPETITIES[c].naam)}</a>`)
-    .join('')}</div>`;
+  return `<section class="standen-blok"><p class="standen-label">Standen</p><div class="standen-rij">${codes
+    .map((c) => `<a class="standen-kaart" href="#/stand/${c}"><span class="standen-logo"><img src="https://crests.football-data.org/${COMPETITIE_LOGO[c]}.png" alt="" loading="lazy" /></span><span>${veilig(COMPETITIES[c].naam)}</span></a>`)
+    .join('')}</div></section>`;
 }
 
 // Ophalen bij het openen, hooguit één keer per uur; daarna bewaard. Lukt ophalen niet (geen internet),
@@ -4120,7 +4104,6 @@ async function route() {
   const titelId = location.hash.match(/^#\/titel\/(\d+)(\/sterren)?$/);
   const acteurId = location.hash.match(/^#\/acteur\/(\d+)$/);
   const standCode = location.hash.match(/^#\/stand\/(DED|CL|PL|BL1|PD|SA|f1)$/);
-  const kpnProef = location.hash === '#/kpn-proef';
   const welkomStap = location.hash.match(/^#\/welkom(?:\/(\w+))?$/);
   document.body.classList.toggle('welkom-modus', Boolean(welkomStap));
   // Oude adressen (van voor de nieuwe indeling) komen uit bij Mijn lijst.
@@ -4129,7 +4112,7 @@ async function route() {
   document.querySelector('.balk a[data-plek="sport"]')?.toggleAttribute('hidden', !sportOpVandaag());
   if (location.hash === '#/sport' && !sportOpVandaag()) history.replaceState(null, '', '#/');
   const plek =
-    { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen' }[location.hash] || (kpnProef ? 'stand' : standCode ? 'stand' : titelId || acteurId ? 'films' : 'vandaag');
+    { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen' }[location.hash] || (standCode ? 'stand' : titelId || acteurId ? 'films' : 'vandaag');
   document.querySelectorAll('.balk a').forEach((a) => a.classList.toggle('actief', a.dataset.plek === (['ontdekken', 'opmaat'].includes(plek) ? 'films' : plek === 'stand' ? 'sport' : plek)));
   // Naar een ander tabblad onderin: een openstaande zoekterm vergeten, zodat je bij terugkomen je lijst ziet.
   // (Een titel of acteur openen vanuit het zoeken hoort bij Mijn lijst; dan blijft hij staan.)
@@ -4141,7 +4124,6 @@ async function route() {
   else if (plek === 'instellingen') toonInstellingen().then(() => location.hash === '#/instellingen/backup' && document.getElementById('backup-blok')?.scrollIntoView());
   else if (plek === 'sport') toonSport();
   else if (plek === 'week') toonWeek();
-  else if (kpnProef) toonKpnProef();
   else if (standCode) toonStand(standCode[1]);
   else if (titelId) toonTitel(Number(titelId[1]), { naarSterren: Boolean(titelId[2]) });
   else if (acteurId) toonActeur(Number(acteurId[1]));

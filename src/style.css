@@ -1065,12 +1065,20 @@ body:not(.welkom-modus) .uitleg { display: none; }
   background: var(--vlak); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--lijn));
   color: var(--tekst); font-size: 0.88rem; font-weight: 600; text-decoration: none;
 }
-.standen-knop::before { content: '🏆'; font-size: 0.85rem; }
 .standen-knop:active { background: var(--accent); color: var(--accent-tekst); }
 .stand-link { color: var(--accent) !important; font-weight: 600; }
 .uitslag-kaart .standen-knop.stand-f1 { margin: 14px auto 0; background: rgb(255 255 255 / 0.95); border-color: transparent; color: #163a24; }
 .uitslag-kaart .standen-knop.stand-f1::before { content: none; }
 
-/* Proef KPN (tijdelijk) */
-.kpn-proef { display: grid; gap: 12px; padding-left: 1.4em; margin-top: 16px; }
-.kpn-proef .standen-knop::before { content: none; }
+/* Standen: één rij om opzij te vegen, met het logo van de competitie */
+.standen-blok { margin: 16px 0 18px; }
+.standen-blok .standen-label { margin: 0 0 8px; }
+.standen-rij { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+.standen-rij::-webkit-scrollbar { display: none; }
+.standen-kaart {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px;
+  background: var(--vlak); border: 1px solid var(--lijn); color: var(--tekst); font-size: 0.85rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.standen-kaart:active { border-color: var(--accent); }
+.standen-logo { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #ffffff; }
+.standen-logo img { width: 22px; height: 22px; object-fit: contain; }
