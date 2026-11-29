@@ -1039,7 +1039,6 @@ body:not(.welkom-modus) .uitleg { display: none; }
 /* Standen (voetbal en F1) */
 .stand-link { text-decoration: none; }
 .stand-link:active { color: var(--accent); }
-.stand-f1 { display: block; margin: 12px 0 0; color: rgb(255 255 255 / 0.85); }
 .stand-uitleg { margin: 0 0 10px; font-size: 0.85rem; }
 .stand-kop, .stand-tabel li { display: grid; grid-template-columns: 2em 1fr 2.4em 2.8em 2.6em; align-items: center; gap: 6px; }
 .stand-kop { padding: 0 0 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--zacht); }
@@ -1057,3 +1056,17 @@ body:not(.welkom-modus) .uitleg { display: none; }
 .f1-stand .stand-club { flex-direction: column; align-items: flex-start; gap: 0; }
 .f1-stand .stand-club .zacht { font-size: 0.78rem; }
 .f1-stand li.is-oranje-rij .stand-club strong { color: #ff7a00; }
+
+/* Standen beter vindbaar (november 2026) */
+.standen-rij { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 6px; }
+.standen-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--zacht); margin-right: 2px; }
+.standen-knop {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
+  background: var(--vlak); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--lijn));
+  color: var(--tekst); font-size: 0.88rem; font-weight: 600; text-decoration: none;
+}
+.standen-knop::before { content: '🏆'; font-size: 0.85rem; }
+.standen-knop:active { background: var(--accent); color: var(--accent-tekst); }
+.stand-link { color: var(--accent) !important; font-weight: 600; }
+.uitslag-kaart .standen-knop.stand-f1 { margin: 14px auto 0; background: rgb(255 255 255 / 0.95); border-color: transparent; color: #163a24; }
+.uitslag-kaart .standen-knop.stand-f1::before { content: none; }

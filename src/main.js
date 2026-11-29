@@ -2456,6 +2456,17 @@ async function extraOphalen(keuzes, sleutel) {
 // --- Standen: voetbal (football-data, 's nachts klaargezet in standen.json) en het F1-kampioenschap ---
 const STAND_CODES = ['DED', 'CL', 'PL', 'BL1', 'PD', 'SA'];
 
+// Bovenaan Voetbal: een knop naar de stand van elke competitie die bij jou voorkomt (je clubs of
+// hele competities), in de volgorde van de lijst.
+function standenKnoppen(wedstrijden, keuzes) {
+  const bij = new Set([...keuzes.alles, ...mijnWedstrijden(wedstrijden, keuzes).map((w) => w.competitie)]);
+  const codes = STAND_CODES.filter((c) => bij.has(c));
+  if (!codes.length) return '';
+  return `<div class="standen-rij"><span class="standen-label">Standen</span>${codes
+    .map((c) => `<a class="standen-knop" href="#/stand/${c}">${veilig(COMPETITIES[c].naam)}</a>`)
+    .join('')}</div>`;
+}
+
 async function haalF1Stand() {
   return vanVandaag('f1-stand', async () => {
     const antwoord = await fetch('https://api.jolpi.ca/ergast/f1/current/driverStandings.json?limit=30');
@@ -2623,6 +2634,7 @@ async function toonVoetbal(nr, mijn) {
   const uitgelicht = volgendeVanMijnClub(schema.wedstrijden, keuzes);
   vak().innerHTML = `
     ${uitgelicht ? wedstrijdKaart(uitgelicht, zendersVan(uitgelicht, kanalen), mijn, `Jouw club · ${competitieVan(uitgelicht).naam}`) : ''}
+    ${standenKnoppen(schema.wedstrijden, keuzes)}
     <div class="keuzes week-keuze" id="voetbal-week">
       <button class="keuze${voetbalWeek === 'deze' ? ' actief' : ''}" data-week="deze">Deze week</button>
       <button class="keuze${voetbalWeek === 'volgende' ? ' actief' : ''}" data-week="volgende">Volgende week</button>
@@ -2813,7 +2825,7 @@ function uitslagHtml(u, fotos = {}) {
               .join('')}</ol></details>`
           : ''
       }
-      <a class="stil-link stand-f1" href="#/stand/f1">Stand kampioenschap ›</a>
+      <a class="standen-knop stand-f1" href="#/stand/f1">🏆 Stand kampioenschap ›</a>
       <details class="uitslag-bronnen"><summary>Bronnen ›</summary><p>Uitslag: Jolpica F1${credits.length ? `<br />Foto's (Wikimedia Commons): ${credits.join(' · ')}` : ''}</p></details>
     </section>`;
 }
