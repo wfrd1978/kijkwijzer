@@ -1035,3 +1035,25 @@ body:not(.welkom-modus) .uitleg { display: none; }
 .uitslag-bronnen summary::-webkit-details-marker { display: none; }
 .uitslag-bronnen p { margin: 6px 0 0; line-height: 1.4; }
 .uitslag-bronnen a { color: inherit; }
+
+/* Standen (voetbal en F1) */
+.stand-link { text-decoration: none; }
+.stand-link:active { color: var(--accent); }
+.stand-f1 { display: block; margin: 12px 0 0; color: rgb(255 255 255 / 0.85); }
+.stand-uitleg { margin: 0 0 10px; font-size: 0.85rem; }
+.stand-kop, .stand-tabel li { display: grid; grid-template-columns: 2em 1fr 2.4em 2.8em 2.6em; align-items: center; gap: 6px; }
+.stand-kop { padding: 0 0 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--zacht); }
+.stand-kop span:nth-child(n+3), .stand-getal, .stand-punten { text-align: right; font-variant-numeric: tabular-nums; }
+.stand-tabel { list-style: none; margin: 0; padding: 0; }
+.stand-tabel li { padding: 8px 0; border-top: 1px solid var(--lijn); }
+.stand-pos { font-family: var(--kop); font-weight: 800; font-size: 1.1rem; color: var(--zacht); }
+.stand-club { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.stand-club strong { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stand-getal { color: var(--zacht); font-size: 0.9rem; }
+.stand-punten { font-family: var(--kop); font-weight: 800; font-size: 1.15rem; }
+.stand-tabel li.is-mijn { background: var(--accent-zacht); margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: 8px; }
+.stand-tabel li.is-mijn .stand-club strong, .stand-tabel li.is-mijn .stand-pos { color: var(--accent); }
+.f1-stand li { grid-template-columns: 2em 12px 1fr 3em; }
+.f1-stand .stand-club { flex-direction: column; align-items: flex-start; gap: 0; }
+.f1-stand .stand-club .zacht { font-size: 0.78rem; }
+.f1-stand li.is-oranje-rij .stand-club strong { color: #ff7a00; }

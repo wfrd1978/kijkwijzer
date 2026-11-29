@@ -6,7 +6,7 @@ import { kiesFavorieten, combineerTips } from './tips.js';
 import { haalF1, komendeRaces, nlTijd, F1_ZENDERS, ZENDER_GIDS, SPORTZENDERS, leesSportzenders, zetSportzenders } from './sport.js';
 import { WIELRENNEN, VELDRIJDEN, MOUNTAINBIKE, FIETS_DELEN, leesFietsKeuzes, zetFietsKeuzes, komendeKoersen, kanIkKijken, koersDatum } from './wielrennen.js';
 import { SCHAATSEN, schaatsenVolgen } from './schaatsen.js';
-import { haalF1Uitslag, haalCoureurFotos } from './uitslag.js';
+import { haalF1Uitslag, haalCoureurFotos, TEAMKLEUR } from './uitslag.js';
 import { TENNIS, DARTEN, GLORY, naarUfc, ANDERE_SPORTEN, volgSport } from './sporten.js';
 import {
   COMPETITIES, COMPETITIE_PER_NAAM, leesVoetbalKeuzes, zetVoetbalKeuzes, mijnWedstrijden, ploegenPerCompetitie,
@@ -2453,6 +2453,68 @@ async function extraOphalen(keuzes, sleutel) {
   }
 }
 
+// --- Standen: voetbal (football-data, 's nachts klaargezet in standen.json) en het F1-kampioenschap ---
+const STAND_CODES = ['DED', 'CL', 'PL', 'BL1', 'PD', 'SA'];
+
+async function haalF1Stand() {
+  return vanVandaag('f1-stand', async () => {
+    const antwoord = await fetch('https://api.jolpi.ca/ergast/f1/current/driverStandings.json?limit=30');
+    if (!antwoord.ok) throw new Error(`status ${antwoord.status}`);
+    const lijst = (await antwoord.json())?.MRData?.StandingsTable?.StandingsLists?.[0];
+    if (!lijst) return null;
+    return {
+      ronde: Number(lijst.round),
+      tabel: (lijst.DriverStandings ?? []).map((r) => ({ positie: Number(r.position), naam: `${r.Driver.givenName} ${r.Driver.familyName}`, team: r.Constructors?.[0]?.name ?? '', kleur: TEAMKLEUR[r.Constructors?.[0]?.constructorId] ?? '#888', punten: Number(r.points), zeges: Number(r.wins) })),
+    };
+  }).catch(() => null);
+}
+
+async function toonStand(code) {
+  const nr = schermNr;
+  const f1 = code === 'f1';
+  const naam = f1 ? 'Formule 1' : COMPETITIES[code]?.naam ?? code;
+  app.innerHTML = `
+    <header class="kop">${terugKnop('#/sport', 'Sport')}</header>
+    ${schermKop(f1 ? 'Kampioenschap' : 'Stand', naam)}
+    <div id="stand"><p class="bezig">Ophalen…</p></div>`;
+  const vak = () => (nr === schermNr ? document.getElementById('stand') : null);
+  if (f1) {
+    const stand = await haalF1Stand();
+    if (!vak()) return;
+    vak().innerHTML = stand?.tabel?.length
+      ? `<p class="zacht stand-uitleg">Na ronde ${stand.ronde}</p>
+         <ol class="stand-tabel f1-stand">${stand.tabel
+           .map((r) => `<li class="${r.naam.includes('Verstappen') ? 'is-oranje-rij' : ''}"><span class="stand-pos">${r.positie}</span><span class="uitslag-stip" style="--team:${veilig(r.kleur)}"></span><span class="stand-club"><strong>${veilig(r.naam)}</strong><span class="zacht">${veilig(r.team)}${r.zeges ? ` · ${r.zeges} ${r.zeges === 1 ? 'zege' : 'zeges'}` : ''}</span></span><span class="stand-punten">${r.punten}</span></li>`)
+           .join('')}</ol>
+         <p class="bron">Bron: Jolpica F1</p>`
+      : '<p class="leeg">De stand ophalen lukt nu niet. Heb je internet?</p>';
+    return;
+  }
+  const data = await haalKlaargezet('standen');
+  if (!vak()) return;
+  const stand = data?.standen?.[code];
+  if (!stand?.tabel?.length) {
+    vak().innerHTML = '<p class="leeg">De stand is nu niet beschikbaar. Probeer het later nog eens.</p>';
+    return;
+  }
+  const mijn = new Set(leesVoetbalKeuzes().clubs);
+  vak().innerHTML = `
+    ${stand.speelronde ? `<p class="zacht stand-uitleg">Speelronde ${stand.speelronde}</p>` : ''}
+    <div class="stand-kop" aria-hidden="true"><span></span><span>Club</span><span>G</span><span>DS</span><span>P</span></div>
+    <ol class="stand-tabel">${stand.tabel
+      .map(
+        (r) => `<li class="${mijn.has(r.club.id) ? 'is-mijn' : ''}">
+          <span class="stand-pos">${r.positie}</span>
+          <span class="stand-club">${embleem(r.club)}<strong>${veilig(r.club.naam)}</strong></span>
+          <span class="stand-getal">${r.gespeeld}</span>
+          <span class="stand-getal">${r.doelsaldo > 0 ? '+' : ''}${r.doelsaldo}</span>
+          <span class="stand-punten">${r.punten}</span>
+        </li>`
+      )
+      .join('')}</ol>
+    <p class="bron">G = gespeeld · DS = doelsaldo · P = punten · Bron: football-data.org, bijgewerkt ${veilig(new Date(data.op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }))}</p>`;
+}
+
 // Naam en zenders van de competitie van een wedstrijd (ook voor de aanvullende wedstrijden).
 function competitieVan(w) {
   return COMPETITIES[w.competitie] ?? COMPETITIES[COMPETITIE_PER_NAAM[w.competitieNaam]] ?? { naam: w.competitieNaam ?? 'Overige wedstrijd', kort: w.competitieNaam ?? '', zenders: EXTRA_ZENDERS[w.competitieNaam] ?? [] };
@@ -2551,7 +2613,7 @@ async function toonVoetbal(nr, mijn) {
         <div class="wedstrijd-tekst">
           <strong class="met-emblemen">${embleem(w.thuis)}<span class="${mijnClub(w.thuis) ? 'mijn-club' : ''}">${veilig(w.thuis.naam)}</span> – ${embleem(w.uit)}<span class="${mijnClub(w.uit) ? 'mijn-club' : ''}">${veilig(w.uit.naam)}</span></strong>
           ${liveVak(w)}
-          <span class="zacht">${veilig(c.naam)}</span>
+          ${STAND_CODES.includes(w.competitie) ? `<a class="zacht stand-link" href="#/stand/${w.competitie}">${veilig(c.naam)} · stand ›</a>` : `<span class="zacht">${veilig(c.naam)}</span>`}
           <div class="koers-zenders">${zenderChips(zenders, mijn)}</div>
           ${kijkTekst(zenders, mijn)}
         </div>
@@ -2751,6 +2813,7 @@ function uitslagHtml(u, fotos = {}) {
               .join('')}</ol></details>`
           : ''
       }
+      <a class="stil-link stand-f1" href="#/stand/f1">Stand kampioenschap ›</a>
       <details class="uitslag-bronnen"><summary>Bronnen ›</summary><p>Uitslag: Jolpica F1${credits.length ? `<br />Foto's (Wikimedia Commons): ${credits.join(' · ')}` : ''}</p></details>
     </section>`;
 }
@@ -3997,6 +4060,7 @@ async function route() {
   window.scrollTo(0, 0);
   const titelId = location.hash.match(/^#\/titel\/(\d+)(\/sterren)?$/);
   const acteurId = location.hash.match(/^#\/acteur\/(\d+)$/);
+  const standCode = location.hash.match(/^#\/stand\/(DED|CL|PL|BL1|PD|SA|f1)$/);
   const welkomStap = location.hash.match(/^#\/welkom(?:\/(\w+))?$/);
   document.body.classList.toggle('welkom-modus', Boolean(welkomStap));
   // Oude adressen (van voor de nieuwe indeling) komen uit bij Mijn lijst.
@@ -4005,11 +4069,11 @@ async function route() {
   document.querySelector('.balk a[data-plek="sport"]')?.toggleAttribute('hidden', !sportOpVandaag());
   if (location.hash === '#/sport' && !sportOpVandaag()) history.replaceState(null, '', '#/');
   const plek =
-    { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen' }[location.hash] || (titelId || acteurId ? 'films' : 'vandaag');
-  document.querySelectorAll('.balk a').forEach((a) => a.classList.toggle('actief', a.dataset.plek === (['ontdekken', 'opmaat'].includes(plek) ? 'films' : plek)));
+    { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen' }[location.hash] || (standCode ? 'stand' : titelId || acteurId ? 'films' : 'vandaag');
+  document.querySelectorAll('.balk a').forEach((a) => a.classList.toggle('actief', a.dataset.plek === (['ontdekken', 'opmaat'].includes(plek) ? 'films' : plek === 'stand' ? 'sport' : plek)));
   // Naar een ander tabblad onderin: een openstaande zoekterm vergeten, zodat je bij terugkomen je lijst ziet.
   // (Een titel of acteur openen vanuit het zoeken hoort bij Mijn lijst; dan blijft hij staan.)
-  if (!['films', 'ontdekken', 'opmaat'].includes(plek)) {
+  if (!['films', 'ontdekken', 'opmaat', 'stand'].includes(plek)) {
     filmsZoek = '';
     laatsteZoekterm = '';
   }
@@ -4017,6 +4081,7 @@ async function route() {
   else if (plek === 'instellingen') toonInstellingen().then(() => location.hash === '#/instellingen/backup' && document.getElementById('backup-blok')?.scrollIntoView());
   else if (plek === 'sport') toonSport();
   else if (plek === 'week') toonWeek();
+  else if (standCode) toonStand(standCode[1]);
   else if (titelId) toonTitel(Number(titelId[1]), { naarSterren: Boolean(titelId[2]) });
   else if (acteurId) toonActeur(Number(acteurId[1]));
   else if (plek === 'films') toonFilms();
