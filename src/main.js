@@ -2467,8 +2467,33 @@ function standenKnoppen(wedstrijden, keuzes) {
     .join('')}</div>`;
 }
 
+// Ophalen bij het openen, hooguit één keer per uur; daarna bewaard. Lukt ophalen niet (geen internet),
+// dan de laatst bewaarde versie.
+async function haalPerUur(sleutel, haal) {
+  let bewaard = null;
+  try {
+    bewaard = JSON.parse(localStorage.getItem(`uur:${sleutel}`) || 'null');
+  } catch {
+    bewaard = null;
+  }
+  if (bewaard && Date.now() - bewaard.op < 3600000) return bewaard.data;
+  try {
+    const data = await haal();
+    if (data != null) {
+      try {
+        localStorage.setItem(`uur:${sleutel}`, JSON.stringify({ op: Date.now(), data }));
+      } catch {
+        // geen opslag: dan volgende keer opnieuw
+      }
+    }
+    return data ?? bewaard?.data ?? null;
+  } catch {
+    return bewaard?.data ?? null;
+  }
+}
+
 async function haalF1Stand() {
-  return vanVandaag('f1-stand', async () => {
+  return haalPerUur('f1-stand', async () => {
     const antwoord = await fetch('https://api.jolpi.ca/ergast/f1/current/driverStandings.json?limit=30');
     if (!antwoord.ok) throw new Error(`status ${antwoord.status}`);
     const lijst = (await antwoord.json())?.MRData?.StandingsTable?.StandingsLists?.[0];
@@ -2501,7 +2526,11 @@ async function toonStand(code) {
       : '<p class="leeg">De stand ophalen lukt nu niet. Heb je internet?</p>';
     return;
   }
-  const data = await haalKlaargezet('standen');
+  // GitHub zet de standen elk uur klaar; de app kijkt bij het openen of er een nieuwere is (hooguit één keer per uur).
+  const data = await haalPerUur('standen', async () => {
+    const antwoord = await fetch(`${import.meta.env.BASE_URL}standen.json`, { cache: 'no-cache' });
+    return antwoord.ok ? antwoord.json() : null;
+  });
   if (!vak()) return;
   const stand = data?.standen?.[code];
   if (!stand?.tabel?.length) {

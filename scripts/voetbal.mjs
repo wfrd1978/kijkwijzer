@@ -231,28 +231,3 @@ if (mislukt.length) {
 wedstrijden.sort((a, b) => a.start.localeCompare(b.start));
 await writeFile(new URL('../public/voetbal.json', import.meta.url), JSON.stringify({ op: new Date().toISOString(), van: dag(van), tot: dag(tot), wedstrijden }));
 console.log(`voetbal.json geschreven: ${wedstrijden.length} wedstrijden.`);
-
-// Standen (november 2026): per competitie van football-data de stand (bij de Champions League de
-// competitiefase), in standen.json. Lukt een competitie niet, dan de vorige stand van die competitie.
-const standen = {};
-const vorigeStanden = (await leesVorige('standen'))?.standen ?? {};
-for (const code of COMPETITIES) {
-  await wacht(WACHT);
-  try {
-    const antwoord = await haalCompetitie(code, `https://api.football-data.org/v4/competitions/${code}/standings`);
-    if (!antwoord.ok) throw new Error(`status ${antwoord.status}`);
-    const data = await antwoord.json();
-    const totaal = (data.standings ?? []).find((x) => x.type === 'TOTAL' && !x.group) ?? (data.standings ?? []).find((x) => x.type === 'TOTAL');
-    if (!totaal?.table?.length) throw new Error('geen stand');
-    standen[code] = {
-      speelronde: data.season?.currentMatchday ?? null,
-      tabel: totaal.table.map((r) => ({ positie: r.position, club: ploeg(r.team), gespeeld: r.playedGames, winst: r.won, gelijk: r.draw, verlies: r.lost, doelsaldo: r.goalDifference, punten: r.points })),
-    };
-    console.log(`Stand ${code}: ${standen[code].tabel.length} clubs`);
-  } catch (fout) {
-    console.log(`Stand ${code}: niet gelukt (${fout.message})`);
-    if (vorigeStanden[code]) standen[code] = vorigeStanden[code];
-  }
-}
-await writeFile(new URL('../public/standen.json', import.meta.url), JSON.stringify({ op: new Date().toISOString(), standen }));
-console.log(`standen.json geschreven: ${Object.keys(standen).length} competities.`);
