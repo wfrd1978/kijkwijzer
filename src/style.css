@@ -1144,3 +1144,24 @@ body:not(.welkom-modus) .uitleg { display: none; }
 .race-volgend.met-foto::before { background: linear-gradient(to bottom, rgb(0 0 0 / 0.3), transparent 30%, rgb(23 25 29 / 0.6) 55%, transparent); }
 .race-volgend.met-foto h3 { text-shadow: 0 2px 8px rgb(0 0 0 / 0.8); }
 .race-volgend.met-foto > .fotobron, .race-volgend.met-foto > .livery-merk { position: absolute; }
+/* Sportnieuws met een vrije foto (sporter of stadion) rechts naast de kop. */
+.nieuws-beeld { flex: none; align-self: center; width: 64px; height: 64px; border-radius: 10px; object-fit: cover; object-position: 50% 25%; background: var(--vlak); }
+.nieuws-bronnen { color: var(--zacht); }
+
+/* Vandaag inrichten: per blok een schakelaar en pijltjes om te schuiven. */
+.inrichten-onder { margin: 28px 0 8px; text-align: center; }
+.inrichten-onder .inrichten-vak { margin-top: 12px; text-align: left; padding: 6px 14px 12px; }
+.inrichten-lijst { list-style: none; margin: 0; padding: 0; }
+.inrichten-lijst li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--lijn); }
+.inrichten-lijst li:last-child { border-bottom: 0; }
+.inrichten-wat { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.inrichten-wat strong { font-weight: 600; }
+.inrichten-wat small { color: var(--zacht); font-size: 0.75rem; }
+.inrichten-lijst li.is-uit .inrichten-wat { opacity: 0.5; }
+.inrichten-aan { flex: none; width: 44px; height: 26px; border-radius: 999px; border: 0; padding: 3px; background: var(--lijn); cursor: pointer; }
+.inrichten-aan span { display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.inrichten-aan[aria-checked='true'] { background: var(--accent); }
+.inrichten-aan[aria-checked='true'] span { transform: translateX(18px); }
+.inrichten-pijl { flex: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--lijn); background: transparent; color: var(--tekst); font-size: 1rem; cursor: pointer; }
+.inrichten-pijl:disabled { opacity: 0.25; }
+.inrichten-terug { display: block; margin: 10px auto 0; font-size: 0.8rem; }

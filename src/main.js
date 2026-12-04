@@ -992,6 +992,99 @@ function nieuwVoorJouHtml(tips) {
 const sportOpVandaag = () => onthoud('vandaagSport', 'aan', ['aan', 'uit']) === 'aan';
 const sportnieuwsAan = () => onthoud('sportnieuws', 'aan', ['aan', 'uit']) === 'aan';
 
+// --- Vandaag inrichten: welke blokken je ziet, en in welke volgorde ---
+// Bewaard op de telefoon (en in de backup) als [{ id, aan }]. Niets ingericht: de vaste volgorde,
+// waarin Vanavond op de NPO omhoog schuift als er vandaag geen sport is.
+const VANDAAG_BLOKKEN = [
+  { id: 'verder', naam: 'Verder kijken', uitleg: 'Series waar je mee bezig bent' },
+  { id: 'afleveringen', naam: 'Nieuwe afleveringen', uitleg: 'Van series op je lijst' },
+  { id: 'sport', naam: 'Sport vandaag', uitleg: 'Wedstrijden, races en koersen die je volgt', sport: true },
+  { id: 'sportnieuws', naam: 'Sportnieuws', uitleg: 'Koppen van NOS Sport', sport: true },
+  { id: 'kijktips', naam: 'Kijktips', uitleg: 'Uit je lijst, bij jouw diensten', sleutel: true },
+  { id: 'npo', naam: 'Vanavond op de NPO', uitleg: 'Tips voor vanavond, en nieuw op NPO Plus' },
+  { id: 'stand', naam: 'De stand', uitleg: 'Top drie van je competities', sport: true },
+  { id: 'nieuw', naam: 'Nieuw voor jou', uitleg: 'Elke dag een nieuwe film of serie', sleutel: true },
+];
+function leesVandaagIndeling() {
+  try {
+    const d = JSON.parse(localStorage.getItem('vandaagBlokken') || 'null');
+    return Array.isArray(d) ? d.filter((x) => VANDAAG_BLOKKEN.some((b) => b.id === x?.id)) : null;
+  } catch {
+    return null;
+  }
+}
+// Alle blokken in jouw volgorde, met aan of uit. Sportnieuws gebruikt de bestaande schakelaar.
+function vandaagIndeling() {
+  const bewaard = leesVandaagIndeling();
+  const ids = [...(bewaard ?? []).map((x) => x.id), ...VANDAAG_BLOKKEN.map((b) => b.id).filter((id) => !bewaard?.some((x) => x.id === id))];
+  return ids.map((id) => {
+    const b = VANDAAG_BLOKKEN.find((x) => x.id === id);
+    const eigen = bewaard?.find((x) => x.id === id);
+    const aan = id === 'sportnieuws' ? sportnieuwsAan() : eigen ? eigen.aan !== false : id === 'kijktips' ? !sportOpVandaag() : true;
+    return { ...b, aan };
+  });
+}
+const blokAan = (id) => vandaagIndeling().find((b) => b.id === id)?.aan !== false;
+// Alleen de blokken die er voor jou kunnen zijn (sportblokken alleen als je sport volgt, enz.).
+const beschikbareBlokken = () => vandaagIndeling().filter((b) => (!b.sport || sportOpVandaag()) && (!b.sleutel || leesSleutel()));
+function bewaarVandaagIndeling(lijst) {
+  const sn = lijst.find((b) => b.id === 'sportnieuws');
+  if (sn) bewaarKeuze('sportnieuws', sn.aan ? 'aan' : 'uit');
+  try {
+    localStorage.setItem('vandaagBlokken', JSON.stringify(lijst.map((b) => ({ id: b.id, aan: b.aan }))));
+  } catch {
+    // Geen opslag: dan blijft het zoals het was.
+  }
+}
+function inrichtenHtml() {
+  const lijst = beschikbareBlokken();
+  return `<ul class="inrichten-lijst">${lijst
+    .map(
+      (b, i) => `
+    <li class="${b.aan ? '' : 'is-uit'}" data-blok="${b.id}">
+      <button class="inrichten-aan" data-zet="${b.id}" role="switch" aria-checked="${b.aan}" aria-label="${veilig(b.naam)} ${b.aan ? 'uitzetten' : 'aanzetten'}"><span></span></button>
+      <span class="inrichten-wat"><strong>${veilig(b.naam)}</strong><small>${veilig(b.uitleg)}</small></span>
+      <button class="inrichten-pijl" data-schuif="${b.id}" data-richting="-1" aria-label="${veilig(b.naam)} omhoog"${i ? '' : ' disabled'}>↑</button>
+      <button class="inrichten-pijl" data-schuif="${b.id}" data-richting="1" aria-label="${veilig(b.naam)} omlaag"${i < lijst.length - 1 ? '' : ' disabled'}>↓</button>
+    </li>`
+    )
+    .join('')}</ul>
+    <button class="link-knop inrichten-terug" data-standaard>Terug naar de vaste indeling</button>`;
+}
+// Aan/uit en schuiven; na elke wijziging bewaren en (via naWijziging) opnieuw tekenen.
+function koppelInrichten(vak, naWijziging) {
+  vak.addEventListener('click', (e) => {
+    if (e.target.closest('[data-standaard]')) {
+      try {
+        localStorage.removeItem('vandaagBlokken');
+      } catch {
+        // niets
+      }
+      bewaarKeuze('sportnieuws', 'aan');
+      naWijziging();
+      return;
+    }
+    const alle = vandaagIndeling();
+    const zichtbaar = beschikbareBlokken().map((b) => b.id);
+    const zet = e.target.closest('[data-zet]');
+    const schuif = e.target.closest('[data-schuif]');
+    if (zet) {
+      const b = alle.find((x) => x.id === zet.dataset.zet);
+      b.aan = !b.aan;
+    } else if (schuif) {
+      // Schuiven tussen de blokken die je ziet; verborgen blokken (bijvoorbeeld sport) houden hun plek.
+      const i = zichtbaar.indexOf(schuif.dataset.schuif);
+      const j = i + Number(schuif.dataset.richting);
+      if (j < 0 || j >= zichtbaar.length) return;
+      const a = alle.findIndex((x) => x.id === zichtbaar[i]);
+      const c = alle.findIndex((x) => x.id === zichtbaar[j]);
+      [alle[a], alle[c]] = [alle[c], alle[a]];
+    } else return;
+    bewaarVandaagIndeling(alle);
+    naWijziging(schuif ? `[data-schuif="${schuif.dataset.schuif}"][data-richting="${schuif.dataset.richting}"]` : null);
+  });
+}
+
 // De waardering van kijkers (0 tot 10) als vijf sterren, met het cijfer erbij.
 function scoreHtml(score) {
   if (score == null) return '';
@@ -1038,6 +1131,7 @@ function terugNaarVandaag() {
   };
 }
 
+let vandaagInrichtenOpen = false;
 async function toonVandaag({ plek = null } = {}) {
   const nr = schermNr;
   const titels = await alleTitels();
@@ -1069,7 +1163,8 @@ async function toonVandaag({ plek = null } = {}) {
         ? ''
         : '<section class="welkom"><p class="zacht">Je lijst is nog leeg. Zoek een film of serie om te beginnen.</p><a class="hoofdknop" href="#/films">Zoek een titel</a></section>'
     }
-    ${verder.length ? `<section class="vandaag-blok">${blokKop('Verder kijken', { href: '#/films', tekst: 'Mijn lijst' })}<div id="verder">${verder.map(verderKaart).join('')}</div></section>` : ''}
+    <div id="vandaag-blokken">
+    ${verder.length ? `<section class="vandaag-blok" id="verder-blok">${blokKop('Verder kijken', { href: '#/films', tekst: 'Mijn lijst' })}<div id="verder">${verder.map(verderKaart).join('')}</div></section>` : ''}
     <section class="vandaag-blok" id="afleveringen-blok"${afleveringenNu ? '' : ' hidden'}>
       <h2 class="vak-kop">Nieuwe afleveringen</h2>
       <div id="afleveringen">${afleveringenNu}</div>
@@ -1084,12 +1179,15 @@ async function toonVandaag({ plek = null } = {}) {
              ${blokKop('Sportnieuws', { href: 'https://nos.nl/sport', tekst: 'Meer bij NOS' })}
              <div id="sportnieuws"></div>
            </section>`
-        : leesSleutel() && eigen.length
-          ? `<section class="vandaag-blok" id="kijktips-blok" hidden>
-               <h2 class="vak-kop">Kijktips bij jouw diensten</h2>
-               <div id="kijktips"></div>
-             </section>`
-          : ''
+        : ''
+    }
+    ${
+      leesSleutel() && eigen.length
+        ? `<section class="vandaag-blok" id="kijktips-blok" hidden>
+             <h2 class="vak-kop">Kijktips bij jouw diensten</h2>
+             <div id="kijktips"></div>
+           </section>`
+        : ''
     }
     <section class="vandaag-blok" id="npo-blok" hidden>
       ${blokKop('Vanavond op de NPO', { href: '#/instellingen', tekst: 'Afstemmen' })}
@@ -1105,8 +1203,33 @@ async function toonVandaag({ plek = null } = {}) {
            </section>`
         : ''
     }
+    </div>
     ${nieuwHtml(titels)}
+    <div class="inrichten-onder">
+      <button class="stil-link" id="inrichten-knop" aria-expanded="${vandaagInrichtenOpen}">${vandaagInrichtenOpen ? 'Klaar met inrichten' : 'Vandaag inrichten ›'}</button>
+      <div class="kaart inrichten-vak" id="inrichten"${vandaagInrichtenOpen ? '' : ' hidden'}>
+        <p class="zacht klein">Zet blokken aan of uit en schuif ze met de pijltjes. Wat leeg is, zie je pas als er iets in staat.</p>
+        ${vandaagInrichtenOpen ? inrichtenHtml() : ''}
+      </div>
+    </div>
   `;
+  // Jouw indeling: blokken in jouw volgorde, wat uit staat gaat eruit.
+  const blokVak = document.getElementById('vandaag-blokken');
+  const SECTIE = { verder: 'verder-blok', afleveringen: 'afleveringen-blok', sport: 'sport-blok', sportnieuws: 'sportnieuws-blok', kijktips: 'kijktips-blok', npo: 'npo-blok', stand: 'stand-blok', nieuw: 'nieuw-voor-jou-blok' };
+  const ingericht = leesVandaagIndeling() !== null;
+  for (const b of vandaagIndeling()) {
+    const sectie = document.getElementById(SECTIE[b.id]);
+    if (!sectie) continue;
+    if (!b.aan) sectie.remove();
+    else if (ingericht) blokVak.append(sectie);
+  }
+  document.getElementById('inrichten-knop').addEventListener('click', () => {
+    vandaagInrichtenOpen = !vandaagInrichtenOpen;
+    toonVandaag({ plek: window.scrollY });
+  });
+  koppelInrichten(document.getElementById('inrichten'), (focus) => {
+    toonVandaag({ plek: window.scrollY }).then(() => focus && document.querySelector(`#inrichten ${focus}`)?.focus());
+  });
 
   let herstel = plek;
   if (herstel != null) {
@@ -1157,15 +1280,18 @@ async function toonVandaag({ plek = null } = {}) {
     // Vandaag geen sport bij jouw keuzes: blok weg, en Vanavond op de NPO schuift omhoog naar die plek.
     const blok = document.getElementById('sport-blok');
     blok.hidden = true;
-    blok.before(document.getElementById('npo-blok'));
+    // Zelf ingericht of NPO uitgezet: alles blijft waar jij het zette.
+    const npo = document.getElementById('npo-blok');
+    if (ingericht || !npo) return;
+    blok.before(npo);
     // 'De stand' blijft direct onder de NPO staan.
     const stand = document.getElementById('stand-blok');
-    if (stand) document.getElementById('npo-blok').after(stand);
+    if (stand) npo.after(stand);
   };
   // Kijktips en Nieuw voor jou na elkaar: ze delen de genres van je smaak.
   const tipsBlokken = async () => {
     if (!leesSleutel() || !eigen.length) return;
-    if (!sportOpVandaag()) {
+    if (document.getElementById('kijktips')) {
       const tips = await kijktipsVanDag({ titels, diensten: eigen, dag: vandaag(), haalGenres, haalTop: haalTopOpDiensten }).catch(() => []);
       if (nr === schermNr && tips.length) {
         document.getElementById('kijktips').innerHTML = kijktipsHtml(tips);
@@ -1176,6 +1302,7 @@ async function toonVandaag({ plek = null } = {}) {
         });
       }
     }
+    if (!document.getElementById('nieuw-voor-jou')) return;
     const nieuweTips = await nieuwVoorJou({ titels, diensten: eigen, dag: vandaag(), haalGenres, haalNieuw: haalNieuwOpDiensten }).catch(() => []);
     if (nr === schermNr && nieuweTips?.length) {
       const vak = document.getElementById('nieuw-voor-jou');
@@ -1251,6 +1378,7 @@ async function toonVandaag({ plek = null } = {}) {
     if (nr !== schermNr) return;
     if (document.getElementById('verder')) document.getElementById('verder').innerHTML = verder.map((t) => verderKaart(t, stand)).join('');
     const html = afleveringenHtml(titels, stand);
+    if (!document.getElementById('afleveringen')) return;
     document.getElementById('afleveringen').innerHTML = html;
     document.getElementById('afleveringen-blok').hidden = !html;
   };
@@ -1260,7 +1388,8 @@ async function toonVandaag({ plek = null } = {}) {
     document.getElementById('sportnieuws').innerHTML = html;
     document.getElementById('sportnieuws-blok').hidden = false;
   };
-  await Promise.allSettled([sportOpVandaag() ? sportBlok() : null, sportOpVandaag() && sportnieuwsAan() ? nieuwsBlok() : null, tipsBlokken(), npoBlok(), npoPlusBlok(), sportOpVandaag() ? standBlok() : null, afleveringenBlok()].map((b) => b?.finally(() => zetPlek())));
+  const er = (id) => Boolean(document.getElementById(id));
+  await Promise.allSettled([er('sport-blok') ? sportBlok() : null, er('sportnieuws-blok') ? nieuwsBlok() : null, tipsBlokken(), er('npo-blok') ? npoBlok() : null, er('npo-blok') ? npoPlusBlok() : null, er('stand-blok') ? standBlok() : null, afleveringenBlok()].map((b) => b?.finally(() => zetPlek())));
   zetPlek(true);
 }
 
@@ -2142,18 +2271,35 @@ async function sportnieuwsHtml() {
   ];
   const items = nieuwsVoorJou(data.items ?? [], { clubs, alles: keuzes.alles, f1: f1Volgen() }, 3).filter((x) => /^https:\/\/nos\.nl\//.test(veiligeUrl(x.link) ?? ''));
   if (!items.length) return '';
-  // Zonder plaatjes en zonder nummers: koppen in de koppenletter, met een dun rood streepje ervoor.
+  await laadSportFotos();
+  // Foto's: nooit die van de NOS (dat staan hun voorwaarden niet toe). Wel een vrije foto van
+  // Wikimedia Commons: de sporter uit de kop, of anders het stadion van de club uit de kop.
+  const fotos = items.map((x) => {
+    const f = x.foto && veiligeUrl(x.foto.url) ? x.foto : null;
+    if (f) return { url: f.url, maker: f.maker, licentie: f.licentie, wat: f.wie };
+    const club = clubInKop(x.titel);
+    return club ? { url: club.foto, maker: club.maker, licentie: club.licentie, wat: club.plek } : null;
+  });
+  const bronnen = [...new Map(fotos.filter(Boolean).map((f) => [f.url, f])).values()].map((f) => `${veilig(f.wat)}: ${veilig(f.maker)} (${veilig(f.licentie)})`);
   return `<ol class="sportnieuws">${items
     .map(
       (x, i) => `
-      <li><a class="nieuws-regel" href="${veiligeUrl(x.link)}" target="_blank" rel="noopener noreferrer">
+      <li><a class="nieuws-regel${fotos[i] ? ' met-beeld' : ''}" href="${veiligeUrl(x.link)}" target="_blank" rel="noopener noreferrer">
         <span class="nieuws-wat">
           <span class="nieuws-meta"><b class="nieuws-bron">NOS</b> · ${veilig(nieuwsTijd(x.tijd))}${x.waarom ? ` · ${veilig(x.waarom)}` : ''}</span>
           <strong>${veilig(x.titel)}</strong>
         </span>
+        ${fotos[i] ? `<img class="nieuws-beeld" src="${veiligeUrl(fotos[i].url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />` : ''}
       </a></li>`
     )
-    .join('')}</ol>`;
+    .join('')}</ol>${bronnen.length ? `<details class="uitslag-bronnen nieuws-bronnen"><summary>Foto's: Wikimedia Commons ›</summary><p>${bronnen.join('<br />')}</p></details>` : ''}`;
+}
+
+// Een club uit fotos.json die in de kop genoemd wordt (korte of volledige naam, als los woord).
+function clubInKop(titel) {
+  const kaal = (n) => String(n ?? '').replace(/\b(FC|AFC|SC|SV|AC|CF|CFC|BV|NV|1\.)\b/g, '').replace(/\s+/g, ' ').trim();
+  const woord = (n) => n.length >= 3 && new RegExp(`(^|[^\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u').test(titel);
+  return Object.values(sportFotos?.clubs ?? {}).find((c) => c.foto && [c.naam, kaal(c.vol), kaal(c.naam)].some((n) => n && woord(n))) ?? null;
 }
 
 // --- Live standen (aan/uit in Instellingen bij Sport) ---
@@ -2531,7 +2677,6 @@ async function standVandaagHtml() {
     }),
     f1Volgen() ? haalF1Stand() : null,
   ]);
-  const clubs = new Set(leesVoetbalKeuzes().clubs);
   const kaart = (code, kop, sub, podium, onder, extra = '') => {
     const [a, b] = STAND_KLEUR[code];
     return `<a class="stand-kaart" href="#/stand/${code}" style="--van:${a};--tot:${b}"${extra}>
@@ -2544,13 +2689,12 @@ async function standVandaagHtml() {
   const kaarten = gevolgdeStanden(data?.standen).map((code) => {
     const st = data.standen[code];
     const top = st.tabel.slice(0, 3);
-    const jouw = st.tabel.filter((r) => clubs.has(r.club.id) && r.positie > 3);
     return kaart(
       code,
       COMPETITIES[code].naam,
       st.speelronde ? `Speelronde ${st.speelronde}` : 'Stand',
       top.map((r) => plek(r, `<span class="stand-embleem">${r.club.logo && veiligeUrl(r.club.logo) ? `<img src="${veiligeUrl(r.club.logo)}" alt="" loading="lazy" />` : veilig(r.club.naam.slice(0, 1))}</span>`, r.club.naam, r.punten)).join(''),
-      jouw.length ? `<p class="stand-jouw">${jouw.map((r) => `${veilig(r.club.naam)} · ${r.positie}e · ${r.punten} pt`).join('<br />')}</p>` : ''
+      ''
     );
   });
   if (f1?.tabel?.length >= 3) {
@@ -3539,6 +3683,12 @@ async function toonInstellingen({ welkom = null } = {}) {
     </section>
 
     <section class="blok">
+      <h2>Vandaag</h2>
+      <div class="kaart inrichten-vak" data-groep="vandaag" id="inrichten-instellingen">${inrichtenHtml()}</div>
+      <p class="zacht onder-kaart uitleg">Welke blokken je op Vandaag ziet, en in welke volgorde. Dit kan ook onderaan Vandaag zelf.</p>
+    </section>
+
+    <section class="blok">
       <h2>Kijken</h2>
       <div class="kaart">
       <div data-groep="diensten">
@@ -3842,11 +3992,20 @@ async function toonInstellingen({ welkom = null } = {}) {
     document.getElementById('sportzenders-stand').textContent = leesSportzenders().join(', ') || 'Nog niets gekozen';
   });
 
+  const inrichtVak = document.getElementById('inrichten-instellingen');
+  koppelInrichten(inrichtVak, (focus) => {
+    inrichtVak.innerHTML = inrichtenHtml();
+    if (focus) inrichtVak.querySelector(focus)?.focus();
+    // De schakelaar Sportnieuws hieronder loopt mee.
+    document.querySelectorAll('#sportnieuws-keuze .keuze').forEach((k) => k.classList.toggle('actief', (k.dataset.nieuwsKeuze === 'aan') === sportnieuwsAan()));
+  });
+
   document.getElementById('sportnieuws-keuze').addEventListener('click', (e) => {
     const knop = e.target.closest('[data-nieuws-keuze]');
     if (!knop) return;
     bewaarKeuze('sportnieuws', knop.dataset.nieuwsKeuze);
     document.querySelectorAll('#sportnieuws-keuze .keuze').forEach((k) => k.classList.toggle('actief', k === knop));
+    inrichtVak.innerHTML = inrichtenHtml();
   });
 
   document.getElementById('live-standen').addEventListener('click', (e) => {
@@ -3861,6 +4020,7 @@ async function toonInstellingen({ welkom = null } = {}) {
     if (!knop) return;
     bewaarKeuze('vandaagSport', knop.dataset.sport);
     document.querySelectorAll('#vandaag-sport .keuze').forEach((k) => k.classList.toggle('actief', k === knop));
+    inrichtVak.innerHTML = inrichtenHtml();
     document.getElementById('sport-stand').textContent = sportStand();
     document.querySelector('.balk a[data-plek="sport"]')?.toggleAttribute('hidden', !sportOpVandaag());
     if (sportOpVandaag()) werkExtraWedstrijdenBij();

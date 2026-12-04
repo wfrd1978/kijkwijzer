@@ -9,8 +9,8 @@ on:
   # ruim vóór 06:00 klaar. De gedeelde app draait op een ander tijdstip (zelfde voetbalsleutel).
   schedule:
     - cron: '47 0 * * *'
-    # Elk uur (behalve de nachtelijke run): alleen het sportnieuws vers; de rest blijft staan.
-    - cron: '7 * * * *'
+    # Elk kwartier (behalve de nachtelijke run): het sportnieuws en de standen vers; de rest blijft staan.
+    - cron: '7,22,37,52 * * * *'
 
 # Standaard alleen lezen; alleen de stap die online zet mag publiceren.
 permissions:

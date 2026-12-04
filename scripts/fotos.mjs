@@ -51,6 +51,8 @@ for (const c of circuits) {
   await zoek('circuits', c.circuitId, c.circuitName, () => circuitFoto(titel, c.Location?.locality ?? c.circuitName, { fetcher }));
 }
 for (const [id, club] of clubs) await zoek('clubs', id, club.naam, () => stadionFoto([club.vol, club.naam], { fetcher }));
+// De naam erbij, zodat de app een club in een nieuwskop kan herkennen.
+for (const [id, club] of clubs) if (fotos.clubs[id]?.foto) Object.assign(fotos.clubs[id], { naam: club.naam, vol: club.vol ?? '' });
 
 await writeFile(new URL('../public/fotos.json', import.meta.url), JSON.stringify({ op: new Date().toISOString(), ...fotos }));
 const met = (o) => Object.values(o).filter((x) => x.foto).length;
