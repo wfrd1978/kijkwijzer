@@ -1547,3 +1547,9 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .sporter-stil { margin: 8px 0 0; font-size: 0.8rem; }
 .sporter-gevecht { margin: 10px 0 0; font-size: 0.88rem; }
 .sporter-gevecht strong { color: var(--accent); }
+
+/* Sporters zonder vrije foto: witte voorletters op een kleurverloop in de kleur van hun sport. */
+.mijn-sporters .zonder-foto, #wielrennen-sporters .zonder-foto, #vechtsport-sporters .zonder-foto {
+  color: #fff; letter-spacing: .04em; border-color: color-mix(in srgb, var(--team) 70%, #fff);
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--team) 75%, #fff) 0%, var(--team) 55%, color-mix(in srgb, var(--team) 70%, #000) 100%);
+}

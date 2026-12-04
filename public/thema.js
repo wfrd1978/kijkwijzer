@@ -28,6 +28,10 @@
   }
 
   toepassen();
+  // Openingsscherm overslaan als de app zichzelf net vernieuwde (dan heb je het net al gezien).
+  try {
+    if (Date.now() - Number(sessionStorage.getItem('zelfVernieuwd') || 0) < 30000) document.documentElement.classList.add('geen-opening');
+  } catch (e) {}
   // Elke minuut even kijken, en als de app weer in beeld komt: zo wisselt hij vanzelf om 20:00 en 7:00.
   setInterval(toepassen, 60000);
   document.addEventListener('visibilitychange', function () {

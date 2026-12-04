@@ -89,6 +89,16 @@ async function kijkNaarNieuweVersie() {
   });
   document.body.append(knop);
 }
+// Openingsscherm (staat in index.html en verdwijnt vanzelf met CSS): daarna weghalen; tikken slaat het over.
+{
+  const opening = document.getElementById('opening');
+  if (opening) {
+    const weg = () => opening.remove();
+    opening.addEventListener('animationend', (e) => e.target === opening && weg());
+    opening.addEventListener('pointerdown', weg);
+    setTimeout(weg, 3000);
+  }
+}
 // Of je sinds het openen (of terugkomen) al iets hebt aangetikt of getypt.
 let aangeraakt = false;
 let inBeeldSinds = Date.now();
@@ -3104,7 +3114,9 @@ async function vulMijnCoureurs(nr, u) {
 }
 
 // Rond beeld van een sporter (wielrennen, vechtsport): vrije foto, anders de voorletters.
-const sporterAlsRij = (p) => ({ naam: p.naam, wiki: p.wiki, kleur: '#3a3d45', code: p.naam.split(' ').filter((w) => /^\p{Lu}/u.test(w)).map((w) => w[0]).join('').slice(0, 3) });
+// Zonder vrije foto: de voorletters op een kleur per soort sport (GLORY rood, UFC antraciet, boksen goud, weg blauw, veld groen).
+const sporterKleur = (info) => (/GLORY/.test(info) ? '#b3122b' : /UFC/.test(info) ? '#2a2d35' : /Boksen/.test(info) ? '#9a7410' : /^Veld/.test(info) ? '#2f6b3a' : '#1f5aa0');
+const sporterAlsRij = (p) => ({ naam: p.naam, wiki: p.wiki, kleur: sporterKleur(p.info), code: p.naam.split(' ').filter((w) => /^\p{Lu}/u.test(w)).map((w) => w[0]).join('').slice(0, 3) });
 // Een NOS-kop als link (letterlijk, met bron), zoals bij Sportnieuws.
 const kopLink = (x) => `<a class="sporter-kop" href="${veiligeUrl(x.link)}" target="_blank" rel="noopener noreferrer"><span>NOS</span> ${veilig(x.titel)}</a>`;
 
@@ -5235,5 +5247,5 @@ async function laatWatIsNieuwZien() {
 if (welkomGedaan() && moetWatIsNieuwTonen()) {
   setTimeout(() => {
     if (['', '#/'].includes(location.hash) && !document.querySelector('.wn-laag')) laatWatIsNieuwZien();
-  }, 1200);
+  }, 2400);
 }
