@@ -1534,3 +1534,14 @@ span.keuze-logo { display: grid; place-items: center; border-radius: 50%; backgr
 .keuze-merk.livery-gtwc { color: #111; }
 .keuze.keuze-tegel[hidden] { display: none; }
 .club-zoek { width: 100%; box-sizing: border-box; margin: 4px 0 6px; padding: 12px 14px; font-size: 16px; border-radius: 12px; border: 1px solid var(--lijn); background: var(--bg); color: var(--tekst); font-family: inherit; }
+
+/* Vandaag: alleen de naam bovenin, zonder tekentje, datum of titel */
+.topbalk.met-merk { justify-content: space-between; margin-bottom: 6px; }
+.topbalk.met-merk .logo-woord { font-size: 1.9rem; }
+a.kaart-link { display: block; color: inherit; text-decoration: none; }
+/* Link naar de liveblog van de NOS */
+.liveblog-link { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 4px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--lijn); background: var(--vlak); color: var(--tekst); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.liveblog-link.is-nu { border-color: var(--accent); }
+.liveblog-vak:empty { display: none; }
+.liveblog-vak .liveblog-link { margin: 0 0 12px; }
+.liveblog-link { margin-right: 14px; }

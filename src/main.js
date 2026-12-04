@@ -175,11 +175,12 @@ function avatarHtml(klasse) {
 
 // Kop van de hoofdschermen: grote titel, eventueel een regel erboven. Op de hoofdschermen ('balk')
 // daarboven een smalle balk met het logo, je profiel en het tandwiel; elders alleen het tandwiel.
-function schermKop(titel, boven = '', onder = '', { balk = false } = {}) {
+function schermKop(titel, boven = '', onder = '', { balk = false, merk = false } = {}) {
   return `
     ${
       balk
-        ? `<div class="topbalk">
+        ? `<div class="topbalk${merk ? ' met-merk' : ''}">
+             ${merk ? '<a class="logo" href="#/" aria-label="Spotlight"><span class="logo-woord">Spotlight<b>.</b></span></a>' : ''}
              <span class="topbalk-rechts">
                <a class="profiel-knop" href="#/profiel" aria-label="Je profiel">${avatarHtml('avatar-klein')}</a>
                <a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>
@@ -187,10 +188,14 @@ function schermKop(titel, boven = '', onder = '', { balk = false } = {}) {
            </div>`
         : ''
     }
-    <header class="schermkop${balk ? ' onder-balk' : ''}">
+    ${
+      titel
+        ? `<header class="schermkop${balk ? ' onder-balk' : ''}">
       <div>${boven ? `<p class="schermkop-boven">${veilig(boven)}</p>` : ''}<h1>${veilig(titel)}</h1>${onder ? `<p class="groet">${veilig(onder)}</p>` : ''}</div>
       ${balk ? '' : `<a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>`}
-    </header>`;
+    </header>`
+        : '<h1 class="verborgen">Vandaag</h1>'
+    }`;
 }
 
 // Terugknop: terug naar waar je vandaan kwam, of (net geopend) naar een vaste plek.
@@ -832,7 +837,8 @@ function eenZender(zenders, mijn) {
 
 async function sportVandaagHtml() {
   const mijn = leesSportzenders();
-  const items = await sportItems([vandaag()]);
+  // Eerst het nieuws, voor de link naar een liveblog van vandaag.
+  const [items] = await Promise.all([sportItems([vandaag()]), haalNieuws().catch(() => null)]);
   // Geen sport bij jouw keuzes: dan geen melding, het blok verdwijnt (zie toonVandaag).
   if (!items.length) return '';
   // Eén grote kaart, zoals bij Vanavond op de NPO: wat nog moet komen en het meest van jou is
@@ -849,7 +855,14 @@ async function sportVandaagHtml() {
 
 // De grote kaart bovenaan Sport vandaag: emblemen bij voetbal, de racetekening bij racen,
 // oranje bij Oranje, bergen bij wielrennen.
+const SPORT_NAAR_TAB = { voetbal: 'voetbal', oranje: 'voetbal', f1: 'motor', motor: 'motor', wiel: 'wielrennen', schaats: 'schaatsen', tennis: 'tennis', darts: 'darten', vecht: 'vechtsport' };
+const SPORT_NAAR_BLOG = { voetbal: 'voetbal', oranje: 'voetbal', f1: 'f1', wiel: 'wielrennen' };
 function sportKaart(x, mijn) {
+  const tab = SPORT_NAAR_TAB[x.soort] ?? 'voetbal';
+  const blog = liveblogHtml(SPORT_NAAR_BLOG[x.soort]);
+  return sportKaartZelf(x, mijn).replaceAll('href="#/sport"', `href="#/sport" data-naar-tab="${tab}"`) + blog;
+}
+function sportKaartZelf(x, mijn) {
   const z = eenZender(x.zenders, mijn);
   const wanneer = [x.tijd ? `Vandaag ${x.tijd}` : 'Vandaag', z ? z.kanaal || z.naam : ''].filter(Boolean).join(' · ');
   const tekst = (label, titel) => `
@@ -860,7 +873,7 @@ function sportKaart(x, mijn) {
       </div>`;
   if (x.soort === 'voetbal') {
     const wie = x.mijnClub ? 'Jouw club' : x.land ? (x.land === 'NL' ? 'Oranje' : VOLG_LANDEN[x.land]?.naam) : '';
-    return wedstrijdKaart(x.w, x.zenders, mijn, wie ? `${wie} · ${x.sub}` : x.sub);
+    return `<a class="kaart-link" href="#/sport">${wedstrijdKaart(x.w, x.zenders, mijn, wie ? `${wie} · ${x.sub}` : x.sub)}</a>`;
   }
   if (x.soort === 'f1' || x.soort === 'motor') {
     const serie = x.soort === 'f1' ? 'f1' : x.serie;
@@ -1265,7 +1278,8 @@ async function toonVandaag({ plek = null } = {}) {
   const nr = schermNr;
   const titels = await alleTitels();
   if (nr !== schermNr) return;
-  const kop = schermKop('Vandaag', new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }), '', { balk: true });
+  // Bovenaan alleen de naam, je profiel en het tandwiel (geen datum en geen titel 'Vandaag').
+  const kop = schermKop('', '', '', { balk: true, merk: true });
   // De allereerste keer: eerst de welkomststappen.
   if (!titels.length && !welkomGedaan()) {
     location.replace('#/welkom');
@@ -2359,6 +2373,18 @@ function embleem(p, klasse = 'embleem') {
 }
 
 // Grote kaart voor één wedstrijd, in de stijl van Vanavond op de NPO: beide emblemen groot in beeld.
+// Liveblog van de NOS van vandaag (alleen de link, opgehaald door GitHub uit de sportpagina's van de NOS).
+// Bijgewerkt in het laatste halfuur: met een rood puntje 'live'.
+let liveblogs = {};
+function liveblogHtml(sport) {
+  const b = sport && liveblogs[sport];
+  if (!b || !/^https:\/\/nos\.nl\/liveblog\//.test(b.link)) return '';
+  const dag = (t) => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+  if (dag(b.begin) !== vandaag() && dag(b.laatst) !== vandaag()) return '';
+  const live = Date.now() - Date.parse(b.laatst) < 30 * 60000;
+  return `<a class="liveblog-link${live ? ' is-nu' : ''}" href="${veiligeUrl(b.link)}" target="_blank" rel="noopener noreferrer">${live ? '<span class="live-label">Live</span>' : ''}Liveblog bij de NOS ›</a>`;
+}
+
 // --- Sportnieuws: koppen van NOS Sport (elk uur klaargezet door GitHub, scripts/nieuws.mjs) ---
 // Volgens de voorwaarden van de NOS alleen de kop, letterlijk, met duidelijke bronvermelding en een
 // link naar het hele bericht bij de NOS.
@@ -2369,6 +2395,7 @@ async function haalNieuws() {
   if (!antwoord.ok) throw new Error(`status ${antwoord.status}`);
   const data = await antwoord.json();
   nieuwsGeladen = { op: Date.now(), data };
+  liveblogs = data.liveblogs ?? {};
   return data;
 }
 
@@ -3237,6 +3264,13 @@ const zichtbareSportTabs = () =>
   Object.keys(SPORT_TABS).filter((k) => (k === 'wielrennen' ? leesFietsKeuzes().length : k === 'schaatsen' ? schaatsenVolgen() : k in ANDERE_SPORTEN ? volgSport(k) : true));
 const leesSportTab = () => (onthoud('sportTab', 'voetbal', [...Object.keys(SPORT_TABS), 'f1']) === 'f1' ? 'motor' : onthoud('sportTab', 'voetbal', Object.keys(SPORT_TABS)));
 let sportTab = leesSportTab();
+// Tik op sport op Vandaag: Sport opent op het tabblad van die sport.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-naar-tab]');
+  if (!a || !(a.dataset.naarTab in SPORT_TABS)) return;
+  sportTab = a.dataset.naarTab;
+  bewaarKeuze('sportTab', sportTab);
+});
 
 async function toonSport() {
   const nr = schermNr;
@@ -3244,7 +3278,8 @@ async function toonSport() {
   // Alle drie worden geladen; de schakelaar laat er één zien, zodat wisselen meteen gaat.
   const tabs = zichtbareSportTabs();
   if (!tabs.includes(sportTab)) sportTab = 'voetbal';
-  const blok = (k, inhoud) => `<section class="sport-blok" data-sport="${k}"${k === sportTab ? '' : ' hidden'}>${inhoud}</section>`;
+  const BLOG_VAN = { voetbal: 'voetbal', motor: 'f1', wielrennen: 'wielrennen' };
+  const blok = (k, inhoud) => `<section class="sport-blok" data-sport="${k}"${k === sportTab ? '' : ' hidden'}>${BLOG_VAN[k] ? `<div class="liveblog-vak" data-blog="${BLOG_VAN[k]}"></div>` : ''}${inhoud}</section>`;
   app.innerHTML = `
     ${schermKop('Sport', '', '', { balk: true })}
     <div class="segment ${tabs.length > 4 ? 'sport-tabs-veel' : `sport-tabs-${tabs.length}`}" id="sport-tabs" role="tablist">${tabs
@@ -3297,6 +3332,12 @@ async function toonSport() {
     document.querySelectorAll('[data-sport]').forEach((b) => (b.hidden = b.dataset.sport !== sportTab));
     window.scrollTo(0, 0);
   });
+  haalNieuws()
+    .then(() => {
+      if (nr !== schermNr) return;
+      for (const v of document.querySelectorAll('.liveblog-vak')) v.innerHTML = liveblogHtml(v.dataset.blog);
+    })
+    .catch(() => {});
   toonVoetbal(nr, mijn);
   toonMotorsport(nr);
   if (!f1Volgen()) return;
