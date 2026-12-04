@@ -834,9 +834,16 @@ async function sportVandaagHtml() {
   const gewicht = (x) =>
     x.mijnClub ? 6 : x.soort === 'oranje' || x.land ? (x.land === 'NL' ? 5 : 3) : ['f1', 'motor'].includes(x.soort) ? (/^(Race|Sprint)/.test(x.sessie) ? (x.soort === 'f1' ? 4.5 : 4) : 2) : x.soort === 'voetbal' ? 2 : 1;
   const [groot] = [...items].sort((a, b) => nogTeGaan(b) - nogTeGaan(a) || gewicht(b) - gewicht(a) || a.start.localeCompare(b.start));
-  // Rust: alleen de belangrijkste groot; de rest staat in Sport.
-  const rest = items.length - 1;
-  return `${sportKaart(groot, mijn)}${rest ? `<a class="stil-link" href="#/sport">Nog ${rest} vandaag in Sport ›</a>` : ''}`;
+  // De belangrijkste als omslag bovenaan het scherm; de rest als korte regels in Sport vandaag.
+  const rest = items.filter((x) => x !== groot);
+  return {
+    omslag: sportKaart(groot, mijn),
+    rest: rest.length
+      ? `<ul class="agenda sport-rest">${rest
+          .map((x) => agendaRegel(x, mijn).replace('<li class="agenda-regel', `<li data-naar-tab="${SPORT_NAAR_TAB[x.soort] ?? 'voetbal'}" class="agenda-regel is-klikbaar`))
+          .join('')}</ul>`
+      : '',
+  };
 }
 
 // De grote kaart bovenaan Sport vandaag: emblemen bij voetbal, de racetekening bij racen,
@@ -1284,8 +1291,11 @@ async function toonVandaag({ plek = null } = {}) {
   const verder = titels.filter((t) => t.soort === 'serie' && !isAfgerond(t) && t.voortgang);
   const eigen = eigenDiensten();
   const afleveringenNu = afleveringenHtml(titels, leesAfleveringen());
+  // De omslag staat er meteen (eerst leeg), zodat niets verspringt als de sport binnenkomt.
+  app.classList.toggle('met-omslag', sportOpVandaag());
   app.innerHTML = `
     ${kop}
+    ${sportOpVandaag() ? '<div class="omslag" id="omslag"><div class="sportkaart omslag-leeg"></div></div>' : ''}
     ${titels.length && moetHerinneren(titels.length) ? herinneringHtml() : ''}
     ${
       titels.length || !filmsAan()
@@ -1400,14 +1410,22 @@ async function toonVandaag({ plek = null } = {}) {
 
   // De blokken laden los van elkaar: een trage of haperende bron houdt de rest niet op.
   const sportBlok = async () => {
-    const sport = await sportVandaagHtml();
+    // Sport vandaag uitgezet bij Vandaag inrichten, of ophalen mislukt: dan ook geen omslag.
+    const sport = document.getElementById('sport-blok') ? await sportVandaagHtml().catch(() => '') : '';
     if (nr !== schermNr) return;
     if (sport) {
-      document.getElementById('sport-vandaag').innerHTML = sport;
+      // Omslag: de belangrijkste sport van vandaag groot bovenaan, met de naam en knoppen eroverheen.
+      const omslag = document.getElementById('omslag');
+      omslag.innerHTML = sport.omslag;
+      if (sport.rest) document.getElementById('sport-vandaag').innerHTML = sport.rest;
+      else document.getElementById('sport-blok').hidden = true;
       return;
     }
-    // Vandaag geen sport bij jouw keuzes: blok weg, en Vanavond op de NPO schuift omhoog naar die plek.
+    // Vandaag geen sport bij jouw keuzes: omslag en blok weg, en Vanavond op de NPO schuift omhoog naar die plek.
+    document.getElementById('omslag')?.remove();
+    app.classList.remove('met-omslag');
     const blok = document.getElementById('sport-blok');
+    if (!blok) return;
     blok.hidden = true;
     // Zelf ingericht of NPO uitgezet: alles blijft waar jij het zette.
     const npo = document.getElementById('npo-blok');
@@ -1518,7 +1536,7 @@ async function toonVandaag({ plek = null } = {}) {
     document.getElementById('sportnieuws-blok').hidden = false;
   };
   const er = (id) => Boolean(document.getElementById(id));
-  await Promise.allSettled([er('sport-blok') ? sportBlok() : null, er('sportnieuws-blok') ? nieuwsBlok() : null, tipsBlokken(), er('npo-blok') ? npoBlok() : null, er('npo-blok') ? npoPlusBlok() : null, er('stand-blok') ? standBlok() : null, afleveringenBlok()].map((b) => b?.finally(() => zetPlek())));
+  await Promise.allSettled([er('sport-blok') || document.getElementById('omslag') ? sportBlok() : null, er('sportnieuws-blok') ? nieuwsBlok() : null, tipsBlokken(), er('npo-blok') ? npoBlok() : null, er('npo-blok') ? npoPlusBlok() : null, er('stand-blok') ? standBlok() : null, afleveringenBlok()].map((b) => b?.finally(() => zetPlek())));
   zetPlek(true);
 }
 
@@ -3340,9 +3358,10 @@ let sportTab = leesSportTab();
 // Tik op sport op Vandaag: Sport opent op het tabblad van die sport.
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-naar-tab]');
-  if (!a || !(a.dataset.naarTab in SPORT_TABS)) return;
+  if (!a || !(a.dataset.naarTab in SPORT_TABS) || e.target.closest('a[target="_blank"]')) return;
   sportTab = a.dataset.naarTab;
   bewaarKeuze('sportTab', sportTab);
+  if (a.tagName === 'LI') location.hash = '#/sport';
 });
 
 async function toonSport() {
@@ -5019,6 +5038,7 @@ function welkomSoort(kader) {
 async function route() {
   schermNr += 1;
   bevestigSluiten = null;
+  app.classList.remove('met-omslag');
   // Een notitie die nog niet bewaard is, eerst opslaan.
   if (toonTitel.bewaarOpenstaand) {
     await toonTitel.bewaarOpenstaand();
