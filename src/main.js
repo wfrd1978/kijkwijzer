@@ -1,3 +1,4 @@
+import { toonWatIsNieuw, moetWatIsNieuwTonen, markeerWatIsNieuw } from './watisnieuw.js';
 import './style.css';
 import { veilig, veiligeUrl } from './veilig.js';
 import { soortSleutel, leesSleutel, bewaarSleutel, wisSleutel } from './sleutel.js';
@@ -3938,6 +3939,7 @@ async function toonInstellingen({ welkom = null } = {}) {
       }
       </div>
       </div>
+      <button class="link-knop" id="wat-is-nieuw">Wat is nieuw</button>
       <button class="link-knop" id="welkom-opnieuw">Welkomststappen opnieuw doorlopen</button>
       ${BRON}
       <p class="versie">Versie van ${__VERSIE__}</p>
@@ -4269,6 +4271,7 @@ async function toonInstellingen({ welkom = null } = {}) {
     document.getElementById('profiel-letter').textContent = (leesNaam()[0] || '?').toUpperCase();
   });
   document.getElementById('welkom-opnieuw').addEventListener('click', () => (location.hash = '#/welkom'));
+  document.getElementById('wat-is-nieuw').addEventListener('click', laatWatIsNieuwZien);
 
   if (welkom) richtInAlsWelkomststap(welkom);
 }
@@ -4322,6 +4325,7 @@ function welkomGedaan() {
 }
 function welkomAfronden() {
   bewaarKeuze('welkomKlaar', 'ja');
+  markeerWatIsNieuw();
   location.hash = '#/';
 }
 const welkomStappen = () => WELKOM_STAPPEN.filter((st) => !st.nodig || st.nodig());
@@ -4361,6 +4365,7 @@ function toonWelkom(id) {
         <button class="tweede-knop" id="welkom-vandaag">Naar Vandaag</button>
       </section>`;
     bewaarKeuze('welkomKlaar', 'ja');
+    markeerWatIsNieuw();
     document.getElementById('welkom-vandaag').addEventListener('click', welkomAfronden);
     return;
   }
@@ -4553,3 +4558,17 @@ window.addEventListener('hashchange', () => {
   route();
 });
 route();
+
+// Wat is nieuw: met een foto van het stadion van je eerste club (of zomaar een), als die er is.
+async function laatWatIsNieuwZien() {
+  const fotos = await laadSportFotos().catch(() => ({}));
+  const clubs = leesVoetbalKeuzes().clubs;
+  const f = fotos?.clubs?.[clubs.find((id) => fotos.clubs?.[id]?.foto)] ?? Object.values(fotos?.clubs ?? {}).find((x) => x.foto);
+  toonWatIsNieuw({ foto: (f && veiligeUrl(f.foto)) || '' });
+}
+// Alleen voor wie de app al gebruikte (welkomststappen gedaan), en alleen op Vandaag.
+if (welkomGedaan() && moetWatIsNieuwTonen()) {
+  setTimeout(() => {
+    if (['', '#/'].includes(location.hash) && !document.querySelector('.wn-laag')) laatWatIsNieuwZien();
+  }, 1200);
+}
