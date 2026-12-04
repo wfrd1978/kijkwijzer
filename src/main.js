@@ -2724,8 +2724,65 @@ const COMPETITIE_LOGO = { DED: 'ED', CL: 'CL', PL: 'PL', BL1: 'BL1', PD: 'PD', S
 // Kleuren per competitie voor de kaarten op Vandaag.
 const STAND_KLEUR = {
   DED: ['#ff7a1a', '#a8360c'], CL: ['#1d3fa0', '#0b1e5b'], PL: ['#8a2bb5', '#3d0b5c'], BL1: ['#d3172e', '#5a0410'],
-  PD: ['#ff5a4e', '#8a1d1d'], SA: ['#1a64d6', '#0a1f4d'], f1: ['#e10600', '#2a0606'],
+  PD: ['#ff5a4e', '#8a1d1d'], SA: ['#1a64d6', '#0a1f4d'], f1: ['#e10600', '#2a0606'], KNVB: ['#c99a1e', '#4d3502'],
 };
+
+// De bekerpagina: de lopende ronde, eerst wat nog komt, dan de uitslagen.
+async function toonBeker(code) {
+  const nr = schermNr;
+  app.innerHTML = `
+    <header class="kop">${terugKnop('#/sport', 'Sport')}</header>
+    ${schermKop('Beker', COMPETITIES[code].naam)}
+    <div id="stand"><p class="bezig">Ophalen…</p></div>`;
+  const schema = await haalVoetbal();
+  if (nr !== schermNr) return;
+  const b = schema?.bekers?.[code];
+  const vak = document.getElementById('stand');
+  if (!b?.duels?.length) {
+    vak.innerHTML = '<p class="leeg">Er is nu geen bekerronde bekend. Zodra de volgende ronde is ingepland, staat hij hier.</p>';
+    return;
+  }
+  const namen = mijnClubNamen(schema, leesVoetbalKeuzes());
+  const komt = b.duels.filter((d) => !d.klaar);
+  const klaar = b.duels.filter((d) => d.klaar).reverse();
+  const zenders = COMPETITIES[code].zenders.map((z) => z.naam).join(', ');
+  vak.innerHTML = `
+    <div class="beker-kop" style="--van:${STAND_KLEUR[code][0]};--tot:${STAND_KLEUR[code][1]}">
+      <span class="beker-trofee" aria-hidden="true">🏆</span>
+      <span><strong>${veilig(rondeNaam(b.ronde))}</strong><small>Seizoen ${veilig(b.seizoen)} · ${komt.length ? `nog ${komt.length} ${komt.length === 1 ? 'duel' : 'duels'}` : 'ronde gespeeld'}${zenders ? ` · ${veilig(zenders)}` : ''}</small></span>
+    </div>
+    ${komt.length ? `<p class="label sport-label">Nog te spelen</p><ul class="beker-lijst">${komt.map((d) => bekerDuelHtml(d, namen)).join('')}</ul>` : ''}
+    ${klaar.length ? `<p class="label sport-label">Uitslagen</p><ul class="beker-lijst">${klaar.map((d) => bekerDuelHtml(d, namen)).join('')}</ul>` : ''}
+    <p class="bron">Bron: TheSportsDB · bijgewerkt ${veilig(new Date(schema.op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }))}</p>`;
+}
+
+// --- Bekers: geen stand, wel de lopende ronde met uitslagen (voetbal.json › bekers, 's nachts klaargezet) ---
+const BEKER_RONDE = { 64: '1/32 finale', 32: '1/16 finale', 16: 'Achtste finale', 8: 'Kwartfinale', 4: 'Halve finale', 2: 'Finale' };
+const rondeNaam = (r) => BEKER_RONDE[r] ?? `Ronde ${r}`;
+// Je clubs als namen (de beker komt van TheSportsDB, met andere nummers dan football-data).
+function mijnClubNamen(schema, keuzes) {
+  const ploegen = new Map((schema?.wedstrijden ?? []).flatMap((w) => [w.thuis, w.uit]).map((p) => [p.id, p]));
+  return keuzes.clubs.map((id) => ploegen.get(id)).filter(Boolean).flatMap((p) => [p.naam, p.vol]).filter(Boolean);
+}
+const isMijnPloeg = (naam, namen) => namen.some((n) => lijktOp(naam, n));
+// De beker volg je als je hem helemaal volgt, of als een van je clubs in de lopende ronde speelt.
+function gevolgdeBekers(schema, keuzes = leesVoetbalKeuzes()) {
+  const namen = mijnClubNamen(schema, keuzes);
+  return Object.entries(schema?.bekers ?? {})
+    .filter(([code, b]) => COMPETITIES[code] && b.duels?.length && (keuzes.alles.includes(code) || b.duels.some((d) => isMijnPloeg(d.thuis.naam, namen) || isMijnPloeg(d.uit.naam, namen))))
+    .map(([code]) => code);
+}
+// Eén duel als regel: uitslag als hij gespeeld is, anders dag en tijd.
+function bekerDuelHtml(d, namen, kort = false) {
+  const kant = (p, ander) => {
+    const wint = d.klaar && p.score !== null && ander.score !== null && p.score > ander.score;
+    return `<span class="${[isMijnPloeg(p.naam, namen) ? 'mijn-club' : '', wint ? 'beker-winst' : ''].join(' ').trim()}">${veilig(p.naam)}</span>`;
+  };
+  const midden = d.klaar && d.thuis.score !== null ? `<b class="beker-score">${d.thuis.score}–${d.uit.score}${d.strafschoppen ? ' <small title="na strafschoppen">n.s.</small>' : ''}</b>` : '<span class="beker-tegen">–</span>';
+  const dag = new Date(d.start).toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Amsterdam' });
+  const wanneer = d.klaar ? '' : `<span class="beker-wanneer">${veilig(kort ? dag : `${dag} · ${aftrap(d.start)}`)}</span>`;
+  return `<li class="beker-duel${d.klaar ? ' is-klaar' : ''}">${kort ? '' : embleem({ naam: d.thuis.naam, logo: d.thuis.logo })}${kant(d.thuis, d.uit)}${midden}${kant(d.uit, d.thuis)}${kort ? '' : embleem({ naam: d.uit.naam, logo: d.uit.logo })}${wanneer}</li>`;
+}
 
 // Welke competities op Vandaag: die je helemaal volgt, en die waarin je clubs staan.
 function gevolgdeStanden(standen) {
@@ -2762,6 +2819,20 @@ async function standVandaagHtml() {
       ''
     );
   });
+  // Bekers: geen podium, maar de lopende ronde: eerst je eigen clubs, dan wat het eerst komt.
+  const schema = await haalVoetbal().catch(() => null);
+  const namen = mijnClubNamen(schema, leesVoetbalKeuzes());
+  for (const code of gevolgdeBekers(schema)) {
+    const b = schema.bekers[code];
+    const eigen = (d) => isMijnPloeg(d.thuis.naam, namen) || isMijnPloeg(d.uit.naam, namen);
+    const komt = b.duels.filter((d) => !d.klaar);
+    const keuze = [...b.duels.filter(eigen), ...komt.filter((d) => !eigen(d)), ...b.duels.filter((d) => d.klaar && !eigen(d)).reverse()].slice(0, 3);
+    const [a, z] = STAND_KLEUR[code];
+    kaarten.push(`<a class="stand-kaart beker-kaart" href="#/stand/${code}" style="--van:${a};--tot:${z}">
+      <div class="stand-kaart-kop"><span class="stand-kaart-merk" aria-hidden="true">🏆</span><span><strong>${veilig(COMPETITIES[code].naam)}</strong><small>${veilig(rondeNaam(b.ronde))}${komt.length ? ` · nog ${komt.length} ${komt.length === 1 ? 'duel' : 'duels'}` : ''}</small></span></div>
+      <ul class="beker-lijst beker-kort">${keuze.map((d) => bekerDuelHtml(d, namen, true)).join('')}</ul>
+    </a>`);
+  }
   if (f1?.tabel?.length >= 3) {
     const top = f1.tabel.slice(0, 3);
     kaarten.push(
@@ -2796,12 +2867,15 @@ function koppelStandVeeg(vak) {
 
 // Bovenaan Voetbal: een knop naar de stand van elke competitie die bij jou voorkomt (je clubs of
 // hele competities), in de volgorde van de lijst.
-function standenKnoppen(wedstrijden, keuzes) {
+function standenKnoppen(wedstrijden, keuzes, schema = null) {
   const bij = new Set([...keuzes.alles, ...mijnWedstrijden(wedstrijden, keuzes).map((w) => w.competitie)]);
   const codes = STAND_CODES.filter((c) => bij.has(c));
-  if (!codes.length) return '';
+  const bekers = gevolgdeBekers(schema, keuzes);
+  if (!codes.length && !bekers.length) return '';
   return `<section class="standen-blok"><p class="standen-label">Standen</p><div class="standen-rij">${codes
     .map((c) => `<a class="standen-kaart" href="#/stand/${c}"><span class="standen-logo"><img src="https://crests.football-data.org/${COMPETITIE_LOGO[c]}.png" alt="" loading="lazy" /></span><span>${veilig(COMPETITIES[c].naam)}</span></a>`)
+    .join('')}${bekers
+    .map((c) => `<a class="standen-kaart" href="#/stand/${c}"><span class="standen-logo beker-logo" aria-hidden="true">🏆</span><span>${veilig(COMPETITIES[c].naam)}</span></a>`)
     .join('')}</div></section>`;
 }
 
@@ -2848,6 +2922,7 @@ async function haalF1Stand() {
 }
 
 async function toonStand(code) {
+  if (code === 'KNVB') return toonBeker(code);
   const nr = schermNr;
   const f1 = code === 'f1';
   const naam = f1 ? 'Formule 1' : COMPETITIES[code]?.naam ?? code;
@@ -3013,10 +3088,22 @@ async function toonVoetbal(nr, mijn) {
       </li>`;
   };
   const zichtbaar = dagen.filter(inWeek);
+  // Hele competities die deze en volgende week niet spelen: wanneer ze weer spelen (bijvoorbeeld de beker).
+  const laterHtml = keuzes.alles
+    .filter((c) => COMPETITIES[c] && !COMPETITIES[c].landen)
+    .map((c) => {
+      const komend = schema.wedstrijden.filter((w) => w.competitie === c && w.status !== 'FINISHED' && nlDagVan(w) >= vandaag());
+      if (!komend.length || komend.some((w) => nlDagVan(w) < naGrens)) return '';
+      const eerste = komend[0];
+      const dag = new Date(eerste.start).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' });
+      const link = c in (schema.bekers ?? {}) ? ` <a href="#/stand/${c}">Programma ›</a>` : '';
+      return `<p class="later-regel"><strong>${veilig(COMPETITIES[c].naam)}</strong> speelt weer op ${veilig(dag)}${link}</p>`;
+    })
+    .join('');
   const uitgelicht = volgendeVanMijnClub(schema.wedstrijden, keuzes);
   vak().innerHTML = `
     ${uitgelicht ? wedstrijdKaart(uitgelicht, zendersVan(uitgelicht, kanalen), mijn, `Jouw club · ${competitieVan(uitgelicht).naam}`) : ''}
-    ${standenKnoppen(schema.wedstrijden, keuzes)}
+    ${standenKnoppen(schema.wedstrijden, keuzes, schema)}
     <div class="keuzes week-keuze" id="voetbal-week">
       <button class="keuze${voetbalWeek === 'deze' ? ' actief' : ''}" data-week="deze">Deze week</button>
       <button class="keuze${voetbalWeek === 'volgende' ? ' actief' : ''}" data-week="volgende">Volgende week</button>
@@ -3040,6 +3127,7 @@ async function toonVoetbal(nr, mijn) {
             .join('')
         : `<p class="leeg">Geen wedstrijden ${voetbalWeek === 'deze' ? 'meer deze week' : 'volgende week'} bij jouw keuzes.</p>`
     }
+    ${laterHtml}
     <div class="oranje-onder">${oranjeHtml}</div>
     <p class="bron">Bron: football-data.org en TheSportsDB · bijgewerkt ${veilig(new Date(schema.op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }))}</p>`;
   document.getElementById('voetbal-week').addEventListener('click', (e) => {
@@ -4525,7 +4613,7 @@ async function route() {
   window.scrollTo(0, 0);
   const titelId = location.hash.match(/^#\/titel\/(\d+)(\/sterren)?$/);
   const acteurId = location.hash.match(/^#\/acteur\/(\d+)$/);
-  const standCode = location.hash.match(/^#\/stand\/(DED|CL|PL|BL1|PD|SA|f1)$/);
+  const standCode = location.hash.match(/^#\/stand\/(DED|CL|PL|BL1|PD|SA|f1|KNVB)$/);
   const welkomStap = location.hash.match(/^#\/welkom(?:\/(\w+))?$/);
   document.body.classList.toggle('welkom-modus', Boolean(welkomStap));
   // Oude adressen (van voor de nieuwe indeling) komen uit bij Mijn lijst.

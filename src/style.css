@@ -1232,3 +1232,30 @@ html.wn-open, html.wn-open body { overflow: hidden; }
 .blok-inhoud { padding-top: 10px; }
 .instellingen .blok + .blok { margin-top: 10px; }
 .instellingen .profiel-blok + .blok { margin-top: 22px; }
+
+/* Bekers: de lopende ronde (bekerpagina en kaart op Vandaag) */
+.beker-logo { display: grid; place-items: center; font-size: 1.1rem; }
+.beker-kop { display: flex; align-items: center; gap: 14px; padding: 16px; margin-bottom: 18px; border-radius: 16px; color: #fff; background: linear-gradient(135deg, var(--van), var(--tot)); }
+.beker-kop strong { display: block; font-family: var(--kop); font-weight: 800; font-size: 1.6rem; text-transform: uppercase; line-height: 1; }
+.beker-kop small { display: block; margin-top: 4px; opacity: 0.85; }
+.beker-trofee { font-size: 2.2rem; }
+.beker-lijst { list-style: none; margin: 0 0 18px; padding: 0; }
+.beker-duel { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; padding: 12px 2px; border-bottom: 1px solid var(--lijn); }
+.beker-duel > span:not(.beker-wanneer):not(.embleem) { font-weight: 600; }
+.beker-score { padding: 2px 8px; border-radius: 6px; background: var(--vlak); font-variant-numeric: tabular-nums; }
+.beker-tegen { color: var(--zacht); }
+.beker-duel.is-klaar > span:not(.beker-winst):not(.embleem) { color: var(--zacht); font-weight: 500; }
+.beker-winst { font-weight: 800 !important; }
+.beker-wanneer { flex-basis: 100%; font-size: 0.8rem; color: var(--zacht); }
+.beker-duel .mijn-club { color: var(--accent); }
+.beker-kort { margin: 12px 0 0; }
+.beker-kort .beker-duel { padding: 7px 0; border-color: rgb(255 255 255 / 0.2); font-size: 0.9rem; }
+.beker-kort .beker-wanneer { flex-basis: auto; margin-left: auto; color: rgb(255 255 255 / 0.75); }
+.beker-kort .beker-score { background: rgb(0 0 0 / 0.25); }
+.beker-kort .beker-tegen, .beker-kort .beker-duel.is-klaar > span:not(.beker-winst) { color: rgb(255 255 255 / 0.7); }
+.beker-kort .mijn-club { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.stand-kaart .stand-kaart-merk[aria-hidden] { font-size: 1.5rem; }
+.later-regel { margin: 14px 2px; font-size: 0.9rem; color: var(--zacht); }
+.later-regel strong { color: var(--tekst); }
+.later-regel a { color: var(--accent); text-decoration: none; margin-left: 4px; }
+.beker-score small { font-weight: 500; font-size: 0.7em; opacity: 0.75; }
