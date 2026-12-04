@@ -2507,7 +2507,9 @@ async function werkLiveBij() {
           p.hidden = !t;
           if (!t) continue;
           p.classList.toggle('is-live', t.live);
-          p.innerHTML = t.live ? `<span class="live-label">Live</span> ${veilig(t.tekst)}` : `Eindstand ${veilig(t.tekst)}`;
+          p.innerHTML = p.closest('.tegel')
+            ? `<b>${veilig(t.tekst.split(' · ')[0].replace('-', ' – '))}</b><small>${t.live ? `Live${t.tekst.includes(' · ') ? ` · ${veilig(t.tekst.split(' · ')[1])}` : ''}` : 'Eindstand'}</small>`
+            : t.live ? `<span class="live-label">Live</span> ${veilig(t.tekst)}` : `Eindstand ${veilig(t.tekst)}`;
           // Tribune: de hele regel of kaart krijgt het rode live-balkje, en op een wedstrijdkaart
           // staat de stand groot tussen de clubs.
           const kaart = p.closest('.sportkaart, .agenda-regel, .wedstrijd');
@@ -2664,7 +2666,6 @@ function kalenderHtml(kal, mijn, { tekening = BERGEN, kaartKlasse = 'koerskaart'
         <div class="koers-zenders">${k.zenders
           .map((z) => zenderChip(z, mijn, true))
           .join('')}</div>
-        ${kijk === 'misschien' ? '<span class="koers-kijk misschien">Misschien bij jouw zenders</span>' : ''}
         ${k.noot ? `<span class="zacht koers-noot">${veilig(k.noot)}</span>` : ''}
       </li>`;
   };
@@ -3114,17 +3115,15 @@ let voetbalWeek = 'deze';
 
 function zenderChips(zenders, mijn) {
   return zenders
-    .map((z) => zenderChip(z, mijn))
+    .map((z) => zenderChip(z, mijn, true))
     .join('');
 }
 
-function kijkTekst(zenders, mijn) {
-  if (!mijn.length) return '';
-  const mijnZ = zenders.filter((z) => mijn.includes(z.naam));
-  // Wat je zeker kunt zien, is al gemarkeerd in het zenderlabel; alleen twijfel apart noemen.
-  if (mijnZ.some((z) => z.zeker)) return '';
-  if (mijnZ.length) return `<span class="koers-kijk misschien">Misschien via ${veilig(mijnZ[0].naam)}</span>`;
-  return '';
+// Zenders als één rustige regel tekst: 'ESPN 2 · Viaplay?' (vraagteken = nog niet bevestigd).
+function zenderRegel(zenders, mijn) {
+  return zenders
+    .map((z) => `<span class="${mijn.includes(z.naam) ? 'mijn' : ''}">${veilig(z.kanaal || z.naam)}${z.zeker ? '' : '?'}</span>`)
+    .join('<span class="punt"> · </span>');
 }
 
 async function toonVoetbal(nr, mijn) {
@@ -3138,7 +3137,7 @@ async function toonVoetbal(nr, mijn) {
          <span class="koers-soort">${l.land === 'NL' ? 'Oranje' : veilig(VOLG_LANDEN[l.land].naam)} · volgende interland</span>
          <strong>${veilig(l.thuis)} – ${veilig(l.uit)}</strong>
          <span class="zacht">${veilig(dagNaam(nlDagVan(l), vandaag()))} · ${veilig(aftrap(l.start))} · ${veilig(l.competitie)}</span>
-         ${l.zenders.length ? `<div class="koers-zenders">${zenderChips(l.zenders, mijn)}</div>${kijkTekst(l.zenders, mijn)}` : ''}
+         ${l.zenders.length ? `<div class="koers-zenders">${zenderChips(l.zenders, mijn)}</div>` : ''}
        </div>`
     )
     .join('');
@@ -3160,20 +3159,28 @@ async function toonVoetbal(nr, mijn) {
   const inWeek = (d) => (voetbalWeek === 'deze' ? d.dag >= vandaag() && d.dag < grens : d.dag >= grens && d.dag < naGrens);
   const kanalen = await haalEspn();
   if (!vak()) return;
+  // Tegel per wedstrijd (naar het voorbeeld van Sofascore): bovenin de competitie, in het midden
+  // de aftrap (of de stand), links en rechts de clubs, onderin de zender.
   const rij = (w) => {
     const c = competitieVan(w);
-    const zenders = zendersVan(w, kanalen);
     const mijnClub = (p) => keuzes.clubs.includes(p.id);
+    const club = (p) => `<span class="tegel-club">${embleem(p, 'tegel-embleem')}</span>`;
+    const naam = (p) => `<span class="${mijnClub(p) ? 'mijn-club' : ''}">${veilig(p.naam)}</span>`;
+    const logo = COMPETITIE_LOGO[w.competitie];
+    const comp = logo
+      ? `<img src="https://crests.football-data.org/${logo}.png" alt="" loading="lazy" /><span class="tegel-comp-naam">${veilig(c.naam)}</span>`
+      : `<span class="tegel-comp-naam zichtbaar">${veilig(c.naam)}</span>`;
+    const compVak = STAND_CODES.includes(w.competitie) ? `<a class="tegel-comp" href="#/stand/${w.competitie}">${comp}</a>` : `<span class="tegel-comp">${comp}</span>`;
     return `
-      <li class="wedstrijd">
-        <span class="aftrap">${veilig(aftrap(w.start))}</span>
-        <div class="wedstrijd-tekst">
-          <strong class="met-emblemen">${embleem(w.thuis)}<span class="${mijnClub(w.thuis) ? 'mijn-club' : ''}">${veilig(w.thuis.naam)}</span> – ${embleem(w.uit)}<span class="${mijnClub(w.uit) ? 'mijn-club' : ''}">${veilig(w.uit.naam)}</span></strong>
-          ${liveVak(w)}
-          ${STAND_CODES.includes(w.competitie) ? `<a class="zacht stand-link" href="#/stand/${w.competitie}">${veilig(c.naam)} · stand ›</a>` : `<span class="zacht">${veilig(c.naam)}</span>`}
-          <div class="koers-zenders">${zenders.map((z) => zenderChip(z, mijn, true)).join("")}</div>
-          ${kijkTekst(zenders, mijn)}
+      <li class="wedstrijd tegel${mijnClub(w.thuis) || mijnClub(w.uit) ? ' is-mijn' : ''}">
+        ${compVak}
+        <div class="tegel-midden">
+          ${club(w.thuis)}
+          <span class="tegel-stand"><span class="aftrap">${veilig(aftrap(w.start))}</span>${liveVak(w)}</span>
+          ${club(w.uit)}
         </div>
+        <span class="tegel-namen">${naam(w.thuis)} – ${naam(w.uit)}</span>
+        <span class="tegel-zender">${zenderRegel(zendersVan(w, kanalen), mijn)}</span>
       </li>`;
   };
   const zichtbaar = dagen.filter(inWeek);
@@ -3199,26 +3206,18 @@ async function toonVoetbal(nr, mijn) {
     ${
       zichtbaar.length
         ? zichtbaar
-            .map((d, i) => {
-              // Per dag inklapbaar: deze week staat de eerste dag open, volgende week begint alles dicht.
-              const clubs = [...new Set(d.wedstrijden.flatMap((w) => [w.thuis, w.uit]).filter((p) => keuzes.clubs.includes(p.id)).map((p) => p.naam))];
-              const aantal = d.wedstrijden.length === 1 ? '1 wedstrijd' : `${d.wedstrijden.length} wedstrijden`;
-              return `
-              <details class="dag-blok"${i === 0 && voetbalWeek === 'deze' ? ' open' : ''}>
-                <summary>
-                  <span class="label sport-label">${veilig(dagNaam(d.dag, vandaag()))}</span>
-                  <span class="dag-samenvatting">${aantal}${clubs.length ? ` · met <strong>${clubs.map(veilig).join(', ')}</strong>` : ''}</span>
-                </summary>
-                <ul class="wedstrijden">${d.wedstrijden.map(rij).join('')}</ul>
-              </details>`;
-            })
+            .map((d) => `
+              <section class="dag-tegels">
+                <h3 class="label sport-label">${veilig(dagNaam(d.dag, vandaag()))}</h3>
+                <ul class="wedstrijden tegels">${d.wedstrijden.map(rij).join('')}</ul>
+              </section>`)
             .join('')
         : `<p class="leeg">Geen wedstrijden ${voetbalWeek === 'deze' ? 'meer deze week' : 'volgende week'} bij jouw keuzes.</p>`
     }
     ${laterHtml}
     <div class="oranje-onder">${oranjeHtml}</div>
     ${standenKnoppen(schema.wedstrijden, keuzes, schema)}
-    <p class="bron">Bron: football-data.org en TheSportsDB · bijgewerkt ${veilig(new Date(schema.op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }))}</p>`;
+    <p class="bron">Een vraagteken achter een zender: nog niet bevestigd.<br>Bron: football-data.org en TheSportsDB · bijgewerkt ${veilig(new Date(schema.op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }))}</p>`;
   document.getElementById('voetbal-week').addEventListener('click', (e) => {
     const knop = e.target.closest('[data-week]');
     if (!knop || knop.dataset.week === voetbalWeek) return;
@@ -3409,7 +3408,7 @@ async function toonMotorsport(nr) {
     .map((k) => {
       const serie = SERIES[k];
       const [volgende, ...rest] = komendeMotorraces(schema, [k]);
-      const zender = serie.zenders.map((z) => zenderChip(z, mijn)).join('');
+      const zender = serie.zenders.map((z) => zenderChip(z, mijn, true)).join('');
       if (!volgende) return `<section class="motor-serie"><h3 class="label sport-label">${veilig(serie.naam)}</h3><p class="leeg-klein">Het seizoen zit erop. De nieuwe kalender verschijnt hier zodra die bekend is.</p></section>`;
       return `
         <section class="motor-serie">

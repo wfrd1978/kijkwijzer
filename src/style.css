@@ -1461,3 +1461,48 @@ p.sport-tip { margin: 28px 0 0; }
 .uitslag-kaart .uitslag-plaats, .uitslag-kaart .podium-tijd, .uitslag-kaart .uitslag-tijd, .uitslag-kaart .bron, .uitslag-kaart .stil-link { color: var(--zacht); }
 .uitslag-kaart .uitslag-lijst li { border-top-color: var(--lijn); }
 .uitslag-kaart .standen-knop.stand-f1 { background: var(--accent); color: var(--accent-tekst); }
+
+/* Wedstrijden als tegels, twee naast elkaar (naar het voorbeeld van Sofascore, december 2026) */
+.dag-tegels { margin: 22px 0 0; }
+.dag-tegels .label.sport-label { margin: 0 0 10px; }
+.wedstrijden.tegels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wedstrijd.tegel {
+  position: relative; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 8px 12px; margin: 0;
+  border: 1px solid var(--lijn); border-radius: 18px; background: var(--vlak); overflow: hidden;
+}
+.wedstrijd.tegel.is-mijn { border-color: color-mix(in srgb, var(--accent) 55%, var(--lijn)); }
+.tegel-comp {
+  align-self: center; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px;
+  background: var(--bg); color: var(--zacht); font-size: 0.7rem; font-weight: 600; text-decoration: none; max-width: 100%;
+}
+.tegel-comp img { width: 16px; height: 16px; object-fit: contain; }
+:root:not([data-thema="licht"]) .tegel-comp img { background: #fff; border-radius: 50%; padding: 2px; box-sizing: content-box; width: 13px; height: 13px; }
+.tegel-comp-naam { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tegel-comp img + .tegel-comp-naam { max-width: 9em; }
+.tegel-midden { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 4px; }
+.tegel-club { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; text-align: center; }
+.tegel-embleem { width: 38px; height: 38px; object-fit: contain; }
+span.tegel-embleem { display: grid; place-items: center; border-radius: 50%; background: var(--lijn); font-family: var(--kop); font-weight: 800; font-size: 1.1rem; }
+.tegel-naam { font-size: 0.74rem; font-weight: 600; line-height: 1.15; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+.tegel-club.mijn-club .tegel-naam { color: var(--accent); font-weight: 800; }
+.tegel-stand { display: flex; flex-direction: column; align-items: center; padding-top: 6px; min-width: 52px; }
+.tegel .aftrap { width: auto; font-size: 1.45rem; color: var(--tekst); text-align: center; }
+.tegel .live-stand { flex-direction: column; gap: 0; margin: 0; }
+.tegel .live-stand b { font-family: var(--kop); font-weight: 800; font-size: 1.5rem; line-height: 1; white-space: nowrap; }
+.tegel .live-stand small { font-family: var(--tekstletter, inherit); font-size: 0.66rem; font-weight: 600; letter-spacing: 0; color: var(--zacht); }
+.tegel .live-stand.is-live b, .tegel .live-stand.is-live small { color: var(--accent); }
+.tegel-stand:has(.live-stand:not([hidden])) .aftrap { display: none; }
+.tegel-zender { text-align: center; font-size: 0.74rem; color: var(--zacht); line-height: 1.3; }
+.tegel-zender .mijn { color: var(--accent); font-weight: 600; }
+.wedstrijd.tegel.is-live::after { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 3px; }
+
+/* Balk onderin: duidelijk leesbaar, ook in licht */
+.balk { background: var(--vlak); background: color-mix(in srgb, var(--vlak) 96%, transparent); }
+.balk a:not(.actief) { color: var(--tekst); opacity: 0.82; }
+.tegel-midden { align-items: center; }
+.tegel-stand { padding-top: 0; }
+.tegel-namen { text-align: center; font-size: 0.8rem; font-weight: 600; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.tegel-namen .mijn-club { color: var(--accent); font-weight: 800; }
+.wedstrijd.tegel { gap: 6px; }
+.tegel .live-stand.is-live::after { content: none; }
+.tegel .live-stand { position: static; }
