@@ -72,7 +72,8 @@ for (const [i, code] of COMPETITIES.entries()) {
 // TheSportsDB (gratis, zonder eigen sleutel) geeft per speelronde het hele programma:
 // we halen de ronde van de eerstvolgende wedstrijd op, en de ronde daarna.
 const TSDB = 'https://www.thesportsdb.com/api/v1/json/123';
-const UEFA = { EL: 4481, ECL: 5071, UNL: 4490, EC: 4502, WC: 4429 };
+// KNVB: de KNVB Beker (4902); ronde 32 = 1/16 finales, daarna 16, 8, 4, 2.
+const UEFA = { KNVB: 4902, EL: 4481, ECL: 5071, UNL: 4490, EC: 4502, WC: 4429 };
 const LANDENTOERNOOI = new Set(['UNL', 'EC', 'WC']);
 const tsdbPloeg = (id, naam, logo, vol = naam) => ({ id: id ? `tsdb-${id}` : null, naam: naam || 'Nog onbekend', vol: vol || '', logo: logo || '' });
 async function haalTsdb(pad, poging = 1) {
