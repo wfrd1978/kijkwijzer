@@ -2418,6 +2418,18 @@ async function haalStanden({ bron, liga }, dag, vers) {
 // Vult de standen in bij de wedstrijden die nu op het scherm staan. Vraagt alleen iets op als een
 // wedstrijd bezig is (of net klaar), en per competitie maar één keer.
 let liveBezig = false;
+// Het scorebord: twee grote cijfers. Verandert een cijfer sinds de vorige keer (een doelpunt),
+// dan rolt het door zoals op een klapbord.
+function zetScorebord(el, thuis, uit) {
+  const oud = el.dataset.score?.split('-');
+  const nieuw = [String(thuis), String(uit)];
+  if (oud && oud[0] === nieuw[0] && oud[1] === nieuw[1]) return;
+  el.dataset.score = nieuw.join('-');
+  el.classList.add('scorebord');
+  el.setAttribute('aria-label', `Stand ${nieuw.join(' – ')}`);
+  const cijfer = (n, i) => `<span class="cijfer${oud && oud[i] !== n ? ' klap' : ''}" aria-hidden="true">${veilig(n)}</span>`;
+  el.innerHTML = `${cijfer(nieuw[0], 0)}<span class="streep" aria-hidden="true">–</span>${cijfer(nieuw[1], 1)}`;
+}
 async function werkLiveBij() {
   if (liveBezig || !liveAan() || document.visibilityState !== 'visible') return;
   const plekken = [...document.querySelectorAll('[data-live]')];
@@ -2446,12 +2458,19 @@ async function werkLiveBij() {
         }
       }
       for (const w of g.wedstrijden) {
-        const t = standTekst(vindStand(w, standen));
+        const s = vindStand(w, standen);
+        const t = standTekst(s);
         for (const p of document.querySelectorAll(`[data-live="${CSS.escape(String(w.id))}"]`)) {
           p.hidden = !t;
           if (!t) continue;
           p.classList.toggle('is-live', t.live);
           p.innerHTML = t.live ? `<span class="live-label">Live</span> ${veilig(t.tekst)}` : `Eindstand ${veilig(t.tekst)}`;
+          // Tribune: de hele regel of kaart krijgt het rode live-balkje, en op een wedstrijdkaart
+          // staat de stand groot tussen de clubs.
+          const kaart = p.closest('.sportkaart, .agenda-regel, .wedstrijd');
+          kaart?.classList.toggle('is-live', t.live);
+          const tegen = kaart?.querySelector('.sportkaart-tegen');
+          if (tegen) zetScorebord(tegen, s.doelThuis, s.doelUit);
         }
       }
     }
