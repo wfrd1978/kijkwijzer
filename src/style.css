@@ -1162,6 +1162,9 @@ body:not(.welkom-modus) .uitleg { display: none; }
 .inrichten-aan span { display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
 .inrichten-aan[aria-checked='true'] { background: var(--accent); }
 .inrichten-aan[aria-checked='true'] span { transform: translateX(18px); }
-.inrichten-pijl { flex: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--lijn); background: transparent; color: var(--tekst); font-size: 1rem; cursor: pointer; }
-.inrichten-pijl:disabled { opacity: 0.25; }
+.inrichten-greep { flex: none; width: 44px; height: 44px; margin-right: -8px; border: 0; background: transparent; color: var(--zacht); font-size: 1.4rem; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.inrichten-lijst li { position: relative; background: var(--vlak); }
+.inrichten-lijst.bij-slepen { -webkit-user-select: none; user-select: none; }
+.inrichten-lijst li.sleept { z-index: 2; border-radius: 12px; box-shadow: 0 10px 28px rgb(0 0 0 / 0.45); background: var(--bg); }
+.inrichten-lijst li.sleept .inrichten-greep { color: var(--accent); cursor: grabbing; }
 .inrichten-terug { display: block; margin: 10px auto 0; font-size: 0.8rem; }

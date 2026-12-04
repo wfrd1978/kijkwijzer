@@ -1040,19 +1040,29 @@ function inrichtenHtml() {
   const lijst = beschikbareBlokken();
   return `<ul class="inrichten-lijst">${lijst
     .map(
-      (b, i) => `
+      (b) => `
     <li class="${b.aan ? '' : 'is-uit'}" data-blok="${b.id}">
       <button class="inrichten-aan" data-zet="${b.id}" role="switch" aria-checked="${b.aan}" aria-label="${veilig(b.naam)} ${b.aan ? 'uitzetten' : 'aanzetten'}"><span></span></button>
       <span class="inrichten-wat"><strong>${veilig(b.naam)}</strong><small>${veilig(b.uitleg)}</small></span>
-      <button class="inrichten-pijl" data-schuif="${b.id}" data-richting="-1" aria-label="${veilig(b.naam)} omhoog"${i ? '' : ' disabled'}>↑</button>
-      <button class="inrichten-pijl" data-schuif="${b.id}" data-richting="1" aria-label="${veilig(b.naam)} omlaag"${i < lijst.length - 1 ? '' : ' disabled'}>↓</button>
+      <button class="inrichten-greep" data-greep="${b.id}" aria-label="${veilig(b.naam)} verschuiven: houd vast en sleep, of gebruik de pijltoetsen"><span aria-hidden="true">⠿</span></button>
     </li>`
     )
     .join('')}</ul>
     <button class="link-knop inrichten-terug" data-standaard>Terug naar de vaste indeling</button>`;
 }
 // Aan/uit en schuiven; na elke wijziging bewaren en (via naWijziging) opnieuw tekenen.
+// Schuiven met je vinger: houd het greepje (⠿) vast en sleep het blok naar zijn nieuwe plek.
 function koppelInrichten(vak, naWijziging) {
+  // Nieuwe volgorde van de blokken die je ziet; verborgen blokken (bijvoorbeeld sport) houden hun plek.
+  const bewaarVolgorde = (zichtbaarNieuw) => {
+    const alle = vandaagIndeling();
+    const plekken = alle.map((b, i) => (zichtbaarNieuw.includes(b.id) ? i : -1)).filter((i) => i >= 0);
+    const nieuw = [...alle];
+    plekken.forEach((plek, k) => (nieuw[plek] = alle.find((b) => b.id === zichtbaarNieuw[k])));
+    bewaarVandaagIndeling(nieuw);
+  };
+  const volgordeInBeeld = () => [...vak.querySelectorAll('.inrichten-lijst li')].map((li) => li.dataset.blok);
+
   vak.addEventListener('click', (e) => {
     if (e.target.closest('[data-standaard]')) {
       try {
@@ -1064,25 +1074,79 @@ function koppelInrichten(vak, naWijziging) {
       naWijziging();
       return;
     }
-    const alle = vandaagIndeling();
-    const zichtbaar = beschikbareBlokken().map((b) => b.id);
     const zet = e.target.closest('[data-zet]');
-    const schuif = e.target.closest('[data-schuif]');
-    if (zet) {
-      const b = alle.find((x) => x.id === zet.dataset.zet);
-      b.aan = !b.aan;
-    } else if (schuif) {
-      // Schuiven tussen de blokken die je ziet; verborgen blokken (bijvoorbeeld sport) houden hun plek.
-      const i = zichtbaar.indexOf(schuif.dataset.schuif);
-      const j = i + Number(schuif.dataset.richting);
-      if (j < 0 || j >= zichtbaar.length) return;
-      const a = alle.findIndex((x) => x.id === zichtbaar[i]);
-      const c = alle.findIndex((x) => x.id === zichtbaar[j]);
-      [alle[a], alle[c]] = [alle[c], alle[a]];
-    } else return;
+    if (!zet) return;
+    const alle = vandaagIndeling();
+    const b = alle.find((x) => x.id === zet.dataset.zet);
+    b.aan = !b.aan;
     bewaarVandaagIndeling(alle);
-    naWijziging(schuif ? `[data-schuif="${schuif.dataset.schuif}"][data-richting="${schuif.dataset.richting}"]` : null);
+    naWijziging(`[data-zet="${b.id}"]`);
   });
+
+  // Met het toetsenbord (of een schermlezer): pijl omhoog of omlaag op het greepje.
+  vak.addEventListener('keydown', (e) => {
+    const greep = e.target.closest('[data-greep]');
+    if (!greep || !['ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    e.preventDefault();
+    const ids = volgordeInBeeld();
+    const i = ids.indexOf(greep.dataset.greep);
+    const j = i + (e.key === 'ArrowUp' ? -1 : 1);
+    if (j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    bewaarVolgorde(ids);
+    naWijziging(`[data-greep="${greep.dataset.greep}"]`);
+  });
+
+  // Slepen met de vinger (of muis).
+  let sleep = null;
+  vak.addEventListener('pointerdown', (e) => {
+    const greep = e.target.closest('[data-greep]');
+    if (!greep || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault();
+    const li = greep.closest('li');
+    const lijst = li.parentElement;
+    greep.setPointerCapture(e.pointerId);
+    const vak0 = li.getBoundingClientRect();
+    sleep = { li, lijst, greep, start: e.clientY, top0: vak0.top, voor: volgordeInBeeld().join() };
+    li.classList.add('sleept');
+    lijst.classList.add('bij-slepen');
+  });
+  vak.addEventListener('pointermove', (e) => {
+    if (!sleep) return;
+    const { li, lijst } = sleep;
+    // Het blok volgt de vinger; schuift het voorbij het midden van een buur, dan wisselen ze.
+    const y = e.clientY;
+    for (const ander of lijst.children) {
+      if (ander === li) continue;
+      const r = ander.getBoundingClientRect();
+      const midden = r.top + r.height / 2;
+      const voorLi = li.compareDocumentPosition(ander) & Node.DOCUMENT_POSITION_PRECEDING;
+      if (voorLi && y < midden) {
+        lijst.insertBefore(li, ander);
+        break;
+      }
+      if (!voorLi && y > midden) {
+        lijst.insertBefore(li, ander.nextSibling);
+        break;
+      }
+    }
+    const nu = li.getBoundingClientRect().top - (parseFloat(li.style.transform.replace(/[^-\d.]/g, '')) || 0);
+    li.style.transform = `translateY(${y - sleep.start - (nu - sleep.top0)}px)`;
+  });
+  const stopSlepen = () => {
+    if (!sleep) return;
+    const { li, lijst, greep, voor } = sleep;
+    sleep = null;
+    li.style.transform = '';
+    li.classList.remove('sleept');
+    lijst.classList.remove('bij-slepen');
+    const na = volgordeInBeeld();
+    if (na.join() === voor) return;
+    bewaarVolgorde(na);
+    naWijziging(`[data-greep="${greep.dataset.greep}"]`);
+  };
+  vak.addEventListener('pointerup', stopSlepen);
+  vak.addEventListener('pointercancel', stopSlepen);
 }
 
 // De waardering van kijkers (0 tot 10) als vijf sterren, met het cijfer erbij.
@@ -1208,7 +1272,7 @@ async function toonVandaag({ plek = null } = {}) {
     <div class="inrichten-onder">
       <button class="stil-link" id="inrichten-knop" aria-expanded="${vandaagInrichtenOpen}">${vandaagInrichtenOpen ? 'Klaar met inrichten' : 'Vandaag inrichten ›'}</button>
       <div class="kaart inrichten-vak" id="inrichten"${vandaagInrichtenOpen ? '' : ' hidden'}>
-        <p class="zacht klein">Zet blokken aan of uit en schuif ze met de pijltjes. Wat leeg is, zie je pas als er iets in staat.</p>
+        <p class="zacht klein">Zet blokken aan of uit. Houd ⠿ vast en sleep een blok naar zijn plek. Wat leeg is, zie je pas als er iets in staat.</p>
         ${vandaagInrichtenOpen ? inrichtenHtml() : ''}
       </div>
     </div>
