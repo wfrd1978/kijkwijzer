@@ -1520,34 +1520,19 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .payoff-regel strong { font-family: var(--kop); font-weight: 900; text-transform: uppercase; color: var(--tekst); margin-right: 6px; letter-spacing: 0.02em; }
 .payoff-regel b { color: var(--accent); }
 
-/* ===== Vandaag met omslag (december 2026) =====
-   De belangrijkste sport van vandaag als grote foto van rand tot rand, met de naam en de knoppen
-   eroverheen, zoals de voorkant van een sportblad. Daaronder de rest. */
-.omslag { margin: calc(-1 * (env(safe-area-inset-top) + 8px)) -16px 22px; position: relative; }
+/* ===== Vandaag met omslag (december 2026, kleiner gemaakt) =====
+   De belangrijkste sport van vandaag als brede kaart onder de naam: groter dan de andere kaarten,
+   maar niet meer over het hele scherm. Vooraf een licht vlak van dezelfde maat (geen donkere flits). */
+.omslag { margin: 4px 0 14px; }
 .omslag .kaart-link, .omslag > .sportkaart { display: block; }
-.omslag .sportkaart {
-  height: min(68vh, 520px); margin: 0; border-radius: 0 0 30px 30px;
-  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.55);
-}
-.omslag .sportkaart .kijktip-tekst { padding: 22px 20px 26px; gap: 8px; background: linear-gradient(to top, rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.35) 45%, transparent 75%); }
-.omslag .kijktip-tekst strong { font-size: clamp(2.6rem, 12vw, 3.6rem); line-height: 0.92; }
-.omslag .kijktip-label { font-size: 0.8rem; color: #ff6b5c; letter-spacing: 0.12em; }
-.omslag .kijktip-tekst span:last-child { font-size: 0.95rem; }
-.omslag .sportkaart-beeld { inset: calc(env(safe-area-inset-top) + 80px) 0 190px; gap: 36px; }
-.omslag .embleem-groot { width: 118px; height: 118px; }
-.omslag span.embleem-groot { font-size: 3.4rem; }
-.omslag .sportkaart-tegen { font-size: 3rem; }
-.omslag .livery-merk { top: calc(env(safe-area-inset-top) + 70px); font-size: 6rem; }
-.omslag .fotobron { top: auto !important; bottom: 8px; left: 20px; }
-/* Bovenin donker verloop, zodat naam en knoppen leesbaar zijn op de foto */
-.omslag .sportkaart::after { content: ''; position: absolute; inset: 0 0 auto; height: 140px; z-index: 3; pointer-events: none; background: linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent); }
-.omslag .liveblog-link { margin: 14px 16px 0; }
-.met-omslag .topbalk { position: absolute; z-index: 5; top: calc(env(safe-area-inset-top) + 10px); left: 16px; right: 16px; margin: 0; }
-.met-omslag .topbalk .logo { color: #fff; text-shadow: 0 2px 12px rgb(0 0 0 / 0.5); }
-.met-omslag .topbalk .tandwiel { background: rgb(0 0 0 / 0.35); color: #fff; border-color: rgb(255 255 255 / 0.25); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-main.met-omslag { position: relative; }
-@media (min-width: 640px) { .omslag { margin-left: 0; margin-right: 0; } .omslag .sportkaart { border-radius: 0 0 30px 30px; } }
+.omslag .sportkaart { height: 230px; margin: 0; border-radius: 20px; }
+.omslag-leeg { height: 230px; border-radius: 20px; background: var(--vlak); }
+.omslag .kijktip-tekst { padding: 16px 18px 18px; gap: 4px; }
+.omslag .kijktip-tekst strong { font-size: 2.3rem; line-height: 0.95; }
+.omslag .kijktip-label { color: #ff6b5c; }
+.omslag .sportkaart-beeld { inset: 18px 0 92px; }
+.omslag .fotobron { top: 8px; }
+.omslag + .liveblog-link, .omslag .liveblog-link { margin: 10px 0 0; }
 /* De rest van vandaag als korte, aantikbare regels */
 .sport-rest { list-style: none; margin: 0; padding: 0; }
 .agenda-regel.is-klikbaar { cursor: pointer; }
-.omslag-leeg { background: linear-gradient(160deg, #2a0f0c, #0b0b0c 70%); }

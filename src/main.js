@@ -833,7 +833,7 @@ async function sportVandaagHtml() {
   const nogTeGaan = (x) => !x.tijd || new Date(x.start).getTime() + 2 * 3600000 > nu;
   const gewicht = (x) =>
     x.mijnClub ? 6 : x.soort === 'oranje' || x.land ? (x.land === 'NL' ? 5 : 3) : ['f1', 'motor'].includes(x.soort) ? (/^(Race|Sprint)/.test(x.sessie) ? (x.soort === 'f1' ? 4.5 : 4) : 2) : x.soort === 'voetbal' ? 2 : 1;
-  const [groot] = [...items].sort((a, b) => nogTeGaan(b) - nogTeGaan(a) || gewicht(b) - gewicht(a) || a.start.localeCompare(b.start));
+  const [groot] = [...items].sort((a, b) => nogTeGaan(b) - nogTeGaan(a) || gewicht(b) - gewicht(a) || (nogTeGaan(a) ? a.start.localeCompare(b.start) : b.start.localeCompare(a.start)));
   // De belangrijkste als omslag bovenaan het scherm; de rest als korte regels in Sport vandaag.
   const rest = items.filter((x) => x !== groot);
   return {
@@ -1292,10 +1292,9 @@ async function toonVandaag({ plek = null } = {}) {
   const eigen = eigenDiensten();
   const afleveringenNu = afleveringenHtml(titels, leesAfleveringen());
   // De omslag staat er meteen (eerst leeg), zodat niets verspringt als de sport binnenkomt.
-  app.classList.toggle('met-omslag', sportOpVandaag());
   app.innerHTML = `
     ${kop}
-    ${sportOpVandaag() ? '<div class="omslag" id="omslag"><div class="sportkaart omslag-leeg"></div></div>' : ''}
+    ${sportOpVandaag() ? '<div class="omslag" id="omslag"><div class="omslag-leeg"></div></div>' : ''}
     ${titels.length && moetHerinneren(titels.length) ? herinneringHtml() : ''}
     ${
       titels.length || !filmsAan()
@@ -2967,6 +2966,16 @@ async function standVandaagHtml() {
     );
   }
   if (!kaarten.length) return '';
+  // Elke keer dat je Vandaag opent, begint de rij bij een andere competitie.
+  let beurt = 0;
+  try {
+    beurt = (Number(localStorage.getItem('standBeurt')) || 0) + 1;
+    localStorage.setItem('standBeurt', String(beurt));
+  } catch {
+    beurt = Math.floor(Date.now() / 3600000);
+  }
+  const start = beurt % kaarten.length;
+  kaarten.push(...kaarten.splice(0, start));
   return `<div class="stand-veeg">${kaarten.join('')}</div>${kaarten.length > 1 ? `<div class="stand-stippen" aria-hidden="true">${kaarten.map((_, i) => `<span${i ? '' : ' class="aan"'}></span>`).join('')}</div>` : ''}`;
 }
 
