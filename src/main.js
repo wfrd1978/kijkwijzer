@@ -727,7 +727,7 @@ const vechtKalender = (ufc) => ({ ...GLORY, bron: ufc ? 'GLORY, KIJK en TheSport
 async function sportItems(dagen) {
   const op = new Set(dagen);
   const [schema, f1, interlands, kanalen, motor, ufc] = await Promise.all([
-    haalVoetbal(),
+    laadSportFotos().then(haalVoetbal),
     f1Volgen() ? haalF1().catch(() => null) : null,
     haalInterlandsVanDaag(),
     haalEspn(),
@@ -752,7 +752,7 @@ async function sportItems(dagen) {
   }
   for (const r of f1?.races ?? []) {
     for (const s of r.sessies.filter((x) => op.has(nlDagVan(x)))) {
-      items.push({ dag: nlDagVan(s), start: s.start, tijd: s.metTijd ? aftrap(s.start) : '', naam: `${s.naam} · ${r.naam}`, sub: 'Formule 1', zenders: [{ naam: F1_ZENDERS.live, zeker: true }], soort: 'f1', sessie: s.naam, race: r.naam, ronde: r.ronde });
+      items.push({ dag: nlDagVan(s), start: s.start, tijd: s.metTijd ? aftrap(s.start) : '', naam: `${s.naam} · ${r.naam}`, sub: 'Formule 1', zenders: [{ naam: F1_ZENDERS.live, zeker: true }], soort: 'f1', sessie: s.naam, race: r.naam, ronde: r.ronde, circuit: r.circuit });
     }
   }
   // Motorsport: de raceklassen die je in Instellingen koos.
@@ -821,7 +821,8 @@ function sportKaart(x, mijn) {
   }
   if (x.soort === 'f1' || x.soort === 'motor') {
     const serie = x.soort === 'f1' ? 'f1' : x.serie;
-    return `<a class="kijktip sportkaart racekaart livery livery-${veilig(serie)}" href="#/sport">${RACE_TEKENING}<span class="livery-merk" aria-hidden="true">${veilig(RACE_MERK[serie] ?? '')}</span>${tekst(`${x.sub}${x.ronde ? ` · ronde ${x.ronde}` : ''} · ${x.sessie}`, x.race ?? x.naam)}</a>`;
+    const foto = x.soort === 'f1' ? circuitVan(x.circuit) : null;
+    return `<a class="kijktip sportkaart racekaart livery livery-${veilig(serie)}${foto ? ' met-foto' : ''}" href="#/sport">${foto ? sportFoto(foto) : RACE_TEKENING}<span class="livery-merk" aria-hidden="true">${veilig(RACE_MERK[serie] ?? '')}</span>${tekst(`${x.sub}${x.ronde ? ` · ronde ${x.ronde}` : ''} · ${x.sessie}`, x.race ?? x.naam)}</a>`;
   }
   if (x.soort === 'oranje') {
     const nl = x.land === 'NL';
@@ -2234,11 +2235,36 @@ new MutationObserver(() => {
 setInterval(werkLiveBij, 60000);
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && werkLiveBij());
 
+// Vrije foto's van stadions en circuits (fotos.json, 's nachts klaargezet door GitHub uit Wikimedia
+// Commons). Met klein de plek, de maker en de licentie, want dat vraagt de licentie. Geen foto: de tekening.
+let sportFotos = null;
+function laadSportFotos() {
+  if (sportFotos) return Promise.resolve(sportFotos);
+  return haalKlaargezet('fotos').then((d) => (sportFotos = d ?? {}), () => (sportFotos = {}));
+}
+const stadionVan = (w) => sportFotos?.clubs?.[w?.thuis?.id]?.foto ? sportFotos.clubs[w.thuis.id] : null;
+const circuitVan = (id) => (id && sportFotos?.circuits?.[id]?.foto ? sportFotos.circuits[id] : null);
+function sportFoto(f) {
+  if (!f) return '';
+  const bron = [f.plek, f.maker, f.licentie].filter(Boolean).join(' · ');
+  return `<img class="sportfoto" src="${veiligeUrl(f.foto)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="fotobron">📷 ${veilig(bron)}</span>`;
+}
+
+// Laadt een foto niet (offline, of weg bij Wikimedia), dan de kaart zonder foto.
+document.addEventListener('error', (e) => {
+  if (!e.target?.classList?.contains('sportfoto')) return;
+  const kaart = e.target.parentElement;
+  kaart?.querySelector('.fotobron')?.remove();
+  kaart?.classList.remove('met-foto');
+  e.target.remove();
+}, true);
+
 function wedstrijdKaart(w, zenders, mijn, label) {
   const z = eenZender(zenders, mijn);
   const wanneer = [dagNaam(nlDagVan(w), vandaag()), aftrap(w.start), z ? z.kanaal || z.naam : ''].filter(Boolean).join(' · ');
   return `
-    <div class="sportkaart voetbalkaart">
+    <div class="sportkaart voetbalkaart${stadionVan(w) ? ' met-foto' : ''}">
+      ${sportFoto(stadionVan(w))}
       <div class="sportkaart-beeld">${embleem(w.thuis, 'embleem-groot')}<span class="sportkaart-tegen">–</span>${embleem(w.uit, 'embleem-groot')}</div>
       <div class="kijktip-tekst">
         <span class="kijktip-label">${veilig(label)}</span>
@@ -2730,7 +2756,7 @@ function kijkTekst(zenders, mijn) {
 
 async function toonVoetbal(nr, mijn) {
   const vak = () => (nr === schermNr ? document.getElementById('voetbal') : null);
-  const [schema, interlands] = await Promise.all([haalVoetbal(), haalInterlandsVanDaag()]);
+  const [schema, interlands] = await Promise.all([haalVoetbal(), haalInterlandsVanDaag(), laadSportFotos()]);
   if (!vak()) return;
   const keuzes = leesVoetbalKeuzes();
   const oranjeHtml = interlands
@@ -2892,7 +2918,7 @@ async function toonSport() {
   if (!f1Volgen()) return;
   let schema;
   try {
-    schema = await haalF1();
+    [schema] = await Promise.all([haalF1(), laadSportFotos()]);
   } catch {
     if (nr === schermNr) document.getElementById('f1').innerHTML = '<p class="leeg">Het schema ophalen lukt nu niet. Heb je internet?</p>';
     return;
@@ -2911,8 +2937,8 @@ async function toonSport() {
   const [volgende, ...rest] = komend;
   document.getElementById('f1').innerHTML = volgende
     ? `
-      <div class="race-volgend livery livery-f1">
-        ${RACE_TEKENING}<span class="livery-merk" aria-hidden="true">F1</span>
+      <div class="race-volgend livery livery-f1${circuitVan(volgende.circuit) ? ' met-foto' : ''}">
+        ${circuitVan(volgende.circuit) ? sportFoto(circuitVan(volgende.circuit)) : RACE_TEKENING}<span class="livery-merk" aria-hidden="true">F1</span>
         <p class="race-ronde">Ronde ${volgende.ronde} · eerstvolgende</p>
         <h3>${veilig(volgende.naam)}</h3>
         <p class="zacht">${veilig([volgende.plaats, volgende.land].filter(Boolean).join(', '))}</p>

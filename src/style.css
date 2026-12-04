@@ -1129,3 +1129,18 @@ body:not(.welkom-modus) .uitleg { display: none; }
 .stand-coureur > span { position: absolute; inset: 0; border-radius: 50%; }
 .stand-coureur img { position: absolute; inset: 0; }
 .stand-fotobron { white-space: nowrap; }
+
+/* Vrije foto's van stadions en circuits (Wikimedia Commons), met klein de bron erbij. */
+.race-volgend.met-foto > .sportfoto, .met-foto > .sportfoto, .sportfoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.met-foto::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.15) 35%, rgb(0 0 0 / 0.8)); }
+.met-foto > :not(.sportfoto) { position: relative; z-index: 2; }
+.met-foto > .sportkaart-beeld, .met-foto > .kijktip-tekst, .met-foto > .livery-merk { position: absolute; }
+.fotobron { position: absolute !important; left: 10px; top: 7px; max-width: 70%; font-size: 0.62rem; line-height: 1.2; color: rgb(255 255 255 / 0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgb(0 0 0 / 0.8); pointer-events: none; }
+.voetbalkaart.met-foto { background: #17191d; }
+.voetbalkaart.met-foto .embleem-groot { filter: drop-shadow(0 3px 8px rgb(0 0 0 / 0.7)); }
+/* Bij de eerstvolgende race: de foto als brede strook bovenaan, die naar beneden in het donker overloopt. */
+.race-volgend.met-foto { padding-top: 140px; }
+.race-volgend.met-foto > .sportfoto { height: 210px; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent); }
+.race-volgend.met-foto::before { background: linear-gradient(to bottom, rgb(0 0 0 / 0.3), transparent 30%, rgb(23 25 29 / 0.6) 55%, transparent); }
+.race-volgend.met-foto h3 { text-shadow: 0 2px 8px rgb(0 0 0 / 0.8); }
+.race-volgend.met-foto > .fotobron, .race-volgend.met-foto > .livery-merk { position: absolute; }
