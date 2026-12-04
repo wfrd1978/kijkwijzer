@@ -23,11 +23,14 @@ for (const s of Object.values((await lees('standen'))?.standen ?? {})) for (cons
 
 // Circuits van dit F1-seizoen (Jolpica noemt bij elk circuit de Wikipedia-pagina).
 let circuits = [];
-try {
-  const d = await (await fetch('https://api.jolpi.ca/ergast/f1/current.json', { signal: AbortSignal.timeout(30000) })).json();
-  circuits = (d.MRData?.RaceTable?.Races ?? []).map((r) => r.Circuit).filter(Boolean);
-} catch (fout) {
-  console.log(`F1-kalender niet opgehaald (${fout.message}).`);
+for (let poging = 1; poging <= 3 && !circuits.length; poging++) {
+  try {
+    const d = await (await fetch('https://api.jolpi.ca/ergast/f1/current.json', { signal: AbortSignal.timeout(30000) })).json();
+    circuits = (d.MRData?.RaceTable?.Races ?? []).map((r) => r.Circuit).filter(Boolean);
+  } catch (fout) {
+    console.log(`F1-kalender niet opgehaald, poging ${poging} (${fout.message}).`);
+    await wacht(10000);
+  }
 }
 
 let nieuw = 0;
