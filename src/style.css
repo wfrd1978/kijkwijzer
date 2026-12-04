@@ -1545,3 +1545,23 @@ a.kaart-link { display: block; color: inherit; text-decoration: none; }
 .liveblog-vak:empty { display: none; }
 .liveblog-vak .liveblog-link { margin: 0 0 12px; }
 .liveblog-link { margin-right: 14px; }
+
+/* Coureurs volgen (december 2026) */
+.keuze-foto { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 2px solid var(--team, var(--lijn)); background: var(--team, var(--lijn)); box-sizing: border-box; }
+.keuze-beeld:has(.keuze-foto) { width: 52px; height: 52px; }
+span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; place-items: center; color: #0f1013; font-family: var(--kop); font-weight: 800; font-size: 0.95rem; }
+.fotobronnen { margin-top: 8px; }
+.fotobronnen .bron a { color: inherit; }
+.mijn-coureurs { margin: 0 0 22px; }
+.mijn-coureurs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mijn-coureurs li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--vlak); border: 1px solid var(--lijn); border-left: 4px solid var(--accent); }
+.coureur-foto { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 3px solid var(--team, var(--lijn)); background: var(--team, var(--lijn)); box-sizing: border-box; }
+.coureur-wie { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.coureur-wie strong { font-family: var(--kop); font-weight: 800; font-size: 1.2rem; text-transform: uppercase; line-height: 1.05; }
+.coureur-wie .zacht { font-size: 0.8rem; }
+.coureur-cijfers { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.coureur-cijfers b { font-family: var(--kop); font-weight: 900; font-size: 1.7rem; line-height: 1; color: var(--accent); }
+.coureur-cijfers small { font-size: 0.72rem; color: var(--zacht); }
+/* Jouw coureur in uitslag en stand */
+.podium li.is-mijn strong { color: var(--accent); }
+.uitslag-lijst li.is-mijn .uitslag-naam, .f1-stand li.is-mijn .stand-club strong { color: var(--accent); font-weight: 700; }

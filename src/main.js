@@ -3020,6 +3020,93 @@ async function haalPerUur(sleutel, haal) {
   }
 }
 
+// Coureurs die je volgt: hun afkorting bij de F1 (VER, NOR …). Gaat mee in de backup.
+function leesCoureurs() {
+  try {
+    const x = JSON.parse(localStorage.getItem('f1Coureurs') || '[]');
+    return Array.isArray(x) ? x.filter((c) => typeof c === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+function zetCoureurs(lijst) {
+  try {
+    localStorage.setItem('f1Coureurs', JSON.stringify(lijst));
+  } catch {
+    // Geen opslag: dan alleen voor nu.
+  }
+}
+// Rond beeld van een coureur: vrije foto van Wikipedia, anders de afkorting in de teamkleur.
+function coureurBeeld(r, fotos, klasse = 'coureur-foto') {
+  const f = fotos[r.wiki];
+  const foto = f && veiligeUrl(f.foto);
+  return foto
+    ? `<img class="${klasse}" src="${foto}" alt="" loading="lazy" style="--team:${veilig(r.kleur)}" />`
+    : `<span class="${klasse} zonder-foto" style="--team:${veilig(r.kleur)}">${veilig(r.code)}</span>`;
+}
+// Maker en licentie van de getoonde foto's, zoals de licentie vraagt.
+function fotoCredits(rijen, fotos) {
+  return rijen
+    .filter((r) => fotos[r.wiki]?.foto)
+    .map((r) => {
+      const f = fotos[r.wiki];
+      const pagina = veiligeUrl(f.pagina);
+      const tekst = `${veilig(r.naam)}: ${veilig(f.maker)}, ${veilig(f.licentie)}`;
+      return pagina && /^https:\/\/commons\.wikimedia\.org\//.test(pagina) ? `<a href="${pagina}" target="_blank" rel="noopener noreferrer">${tekst}</a>` : tekst;
+    })
+    .join(' · ');
+}
+
+// Bovenaan Motorsport: je coureurs met hun plek in het kampioenschap en in de laatste uitslag.
+async function vulMijnCoureurs(nr, u) {
+  const vak = () => (nr === schermNr ? document.getElementById('mijn-coureurs') : null);
+  const codes = leesCoureurs();
+  if (!codes.length || !vak()) return;
+  const stand = await haalF1Stand();
+  const rijen = (stand?.tabel ?? []).filter((r) => codes.includes(r.code));
+  if (!rijen.length || !vak()) return;
+  const fotos = await haalCoureurFotos(rijen.map((r) => r.wiki));
+  if (!vak()) return;
+  vak().innerHTML = `
+    <section class="mijn-coureurs">
+      <h3 class="label sport-label">Jouw coureurs</h3>
+      <ul>${rijen
+        .map((r) => {
+          const laatst = u?.coureurs?.find((c) => c.code === r.code);
+          return `<li>
+            ${coureurBeeld(r, fotos)}
+            <div class="coureur-wie"><strong>${veilig(r.naam)}</strong><span class="zacht">${veilig(r.team)}</span></div>
+            <div class="coureur-cijfers">
+              <b>${r.positie}e</b><small>in het WK · ${r.punten} pt</small>
+              ${u ? `<small>${veilig(u.soort)} ${veilig(u.plaats || u.race)}: ${laatst ? `${laatst.positie}e` : 'buiten top tien'}</small>` : ''}
+            </div>
+          </li>`;
+        })
+        .join('')}</ul>
+      ${fotoCredits(rijen, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Wikimedia Commons: ${fotoCredits(rijen, fotos)}</p></details>` : ''}
+    </section>`;
+}
+
+// Kiezen in Instellingen: alle coureurs van dit seizoen als tegels met foto.
+async function toonCoureursKeuze(nr) {
+  const vak = () => (nr === schermNr ? document.getElementById('coureurs-keuze') : null);
+  const stand = await haalF1Stand();
+  if (!vak()) return;
+  if (!stand?.tabel?.length) {
+    vak().innerHTML = '<p class="zacht">De coureurs ophalen lukt nu niet. Heb je internet?</p>';
+    return;
+  }
+  const tabel = [...stand.tabel].sort((a, b) => a.naam.split(' ').pop().localeCompare(b.naam.split(' ').pop(), 'nl'));
+  const teken = (fotos) => {
+    const gekozen = leesCoureurs();
+    vak().innerHTML = `<div class="keuzes tegel-keuzes">${tabel.map((r) => keuzeTegel(`data-coureur="${veilig(r.code)}"`, gekozen.includes(r.code), coureurBeeld(r, fotos, 'keuze-foto'), r.naam)).join('')}</div>
+      ${fotoCredits(tabel, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Wikimedia Commons: ${fotoCredits(tabel, fotos)}</p></details>` : ''}`;
+  };
+  teken({});
+  const fotos = await haalCoureurFotos(tabel.map((r) => r.wiki));
+  if (vak()) teken(fotos);
+}
+
 async function haalF1Stand() {
   return haalPerUur('f1-stand-v2', async () => {
     const antwoord = await fetch('https://api.jolpi.ca/ergast/f1/current/driverStandings.json?limit=30');
@@ -3053,7 +3140,7 @@ async function toonStand(code) {
     vak().innerHTML = stand?.tabel?.length
       ? `<p class="zacht stand-uitleg">Na ronde ${stand.ronde}</p>
          <ol class="stand-tabel f1-stand">${stand.tabel
-           .map((r) => `<li class="${r.naam.includes('Verstappen') ? 'is-oranje-rij' : ''}"><span class="stand-pos">${r.positie}</span><span class="uitslag-stip" style="--team:${veilig(r.kleur)}"></span><span class="stand-club"><strong>${veilig(r.naam)}</strong><span class="zacht">${veilig(r.team)}${r.zeges ? ` · ${r.zeges} ${r.zeges === 1 ? 'zege' : 'zeges'}` : ''}</span></span><span class="stand-punten">${r.punten}</span></li>`)
+           .map((r) => `<li class="${leesCoureurs().length ? (leesCoureurs().includes(r.code) ? 'is-mijn' : '') : r.naam.includes('Verstappen') ? 'is-oranje-rij' : ''}"><span class="stand-pos">${r.positie}</span><span class="uitslag-stip" style="--team:${veilig(r.kleur)}"></span><span class="stand-club"><strong>${veilig(r.naam)}</strong><span class="zacht">${veilig(r.team)}${r.zeges ? ` · ${r.zeges} ${r.zeges === 1 ? 'zege' : 'zeges'}` : ''}</span></span><span class="stand-punten">${r.punten}</span></li>`)
            .join('')}</ol>
          <p class="bron" id="f1-stand-bron">Bron: Jolpica F1</p>`
       : '<p class="leeg">De stand ophalen lukt nu niet. Heb je internet?</p>';
@@ -3290,7 +3377,8 @@ async function toonSport() {
       'motor',
       `${
         f1Volgen()
-          ? `<section class="motor-serie">
+          ? `<div id="mijn-coureurs"></div>
+             <section class="motor-serie">
                <h3 class="label sport-label">Formule 1</h3>
                <div id="f1"><p class="bezig">Schema ophalen…</p></div>
              </section>`
@@ -3351,6 +3439,7 @@ async function toonSport() {
   if (nr !== schermNr) return;
   // Onderaan Motorsport: de nieuwste uitslag (race, sprint of kwalificatie).
   haalF1Uitslag(schema.races).then(async (u) => {
+    vulMijnCoureurs(nr, u);
     const vak = document.getElementById('f1-uitslag');
     if (!u || !vak || nr !== schermNr) return;
     vak.innerHTML = uitslagHtml(u);
@@ -3385,6 +3474,7 @@ async function toonSport() {
 
 // De laatste uitslag van de Formule 1: de top drie naast elkaar, de rest van de top tien in te klappen.
 function uitslagHtml(u, fotos = {}) {
+  const mijnC = leesCoureurs();
   const rondje = (c) => {
     const f = fotos[c.wiki];
     const foto = f && veiligeUrl(f.foto);
@@ -3409,7 +3499,7 @@ function uitslagHtml(u, fotos = {}) {
         .filter(Boolean)
         .map(
           (c) => `
-        <li>
+        <li class="${mijnC.includes(c.code) ? 'is-mijn' : ''}">
           <div class="podium-boven"><span class="podium-nr">${c.positie}</span>${rondje(c)}</div>
           <strong>${veilig(c.naam)}</strong>
           <span class="podium-tijd">${veilig(c.tijd)}</span>
@@ -3419,7 +3509,7 @@ function uitslagHtml(u, fotos = {}) {
       ${
         rest.length
           ? `<details class="uitslag-meer"><summary class="stil-link">Top tien ›</summary><ol class="uitslag-lijst">${rest
-              .map((c) => `<li><span class="uitslag-nr">${c.positie}</span><span class="uitslag-stip" style="--team:${veilig(c.kleur)}"></span><span class="uitslag-naam">${c.vlag} ${veilig(c.naam)}</span><span class="uitslag-tijd">${veilig(c.tijd)}</span></li>`)
+              .map((c) => `<li class="${mijnC.includes(c.code) ? 'is-mijn' : ''}"><span class="uitslag-nr">${c.positie}</span><span class="uitslag-stip" style="--team:${veilig(c.kleur)}"></span><span class="uitslag-naam">${c.vlag} ${veilig(c.naam)}</span><span class="uitslag-tijd">${veilig(c.tijd)}</span></li>`)
               .join('')}</ol></details>`
           : ''
       }
@@ -3981,7 +4071,8 @@ function fietsenStand() {
 }
 
 function motorStand() {
-  const k = [...(f1Volgen() ? ['Formule 1'] : []), ...leesMotorKeuzes().map((x) => SERIES[x].naam)];
+  const n = leesCoureurs().length;
+  const k = [...(f1Volgen() ? [`Formule 1${n ? ` (${n} ${n === 1 ? 'coureur' : 'coureurs'})` : ''}`] : []), ...leesMotorKeuzes().map((x) => SERIES[x].naam)];
   return k.length ? k.join(', ') : 'Nog niets gekozen';
 }
 
@@ -4140,6 +4231,11 @@ async function toonInstellingen({ welkom = null } = {}) {
             return keuzeTegel(`data-serie="${k}"`, aan, `<span class="keuze-merk livery-${k}">${veilig(RACE_MERK[k] ?? x.naam)}</span>`, x.naam);
           })
           .join('')}</div>
+        <div id="coureurs-blok"${f1Volgen() ? '' : ' hidden'}>
+          <p class="label clubs-kop voetbal-meer">Je coureurs</p>
+          <p class="zacht uitklap-uitleg uitleg">Je coureurs staan bovenaan Motorsport, met hun plek in het WK en de laatste uitslag, en vallen op in de uitslag en de stand.</p>
+          <div id="coureurs-keuze"><p class="zacht">Coureurs ophalen…</p></div>
+        </div>
         <p class="zacht klein">${Object.values(SERIES)
           .filter((x) => x.uitleg)
           .map((x) => `${veilig(x.naam)}: ${veilig(x.uitleg)}`)
@@ -4259,13 +4355,27 @@ async function toonInstellingen({ welkom = null } = {}) {
     document.getElementById('fietsen-stand').textContent = fietsenStand();
   });
 
+  document.getElementById('motorsport-uitklap').addEventListener('toggle', (e) => e.target.open && !document.getElementById('coureurs-blok').hidden && toonCoureursKeuze(nr), { once: true });
+  document.getElementById('coureurs-keuze').addEventListener('click', (e) => {
+    const knop = e.target.closest('[data-coureur]');
+    if (!knop) return;
+    const aan = !knop.classList.contains('actief');
+    knop.classList.toggle('actief', aan);
+    knop.setAttribute('aria-pressed', String(aan));
+    zetCoureurs([...document.querySelectorAll('#coureurs-keuze .actief')].map((k) => k.dataset.coureur));
+    document.getElementById('motorsport-stand').textContent = motorStand();
+  });
   document.getElementById('motorsport-keuze').addEventListener('click', (e) => {
     const knop = e.target.closest('[data-serie]');
     if (!knop) return;
     const aan = !knop.classList.contains('actief');
     knop.classList.toggle('actief', aan);
     knop.setAttribute('aria-pressed', String(aan));
-    if (knop.dataset.serie === 'f1') zetF1Volgen(aan);
+    if (knop.dataset.serie === 'f1') {
+      zetF1Volgen(aan);
+      document.getElementById('coureurs-blok').hidden = !aan;
+      if (aan && document.querySelector('#coureurs-keuze .zacht')) toonCoureursKeuze(nr);
+    }
     else zetMotorKeuzes([...document.querySelectorAll('#motorsport-keuze .actief')].map((k) => k.dataset.serie).filter((k) => k !== 'f1'));
     document.getElementById('motorsport-stand').textContent = motorStand();
   });
