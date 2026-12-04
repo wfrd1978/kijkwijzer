@@ -2647,17 +2647,22 @@ function kalenderHtml(kal, mijn, { tekening = BERGEN, kaartKlasse = 'koerskaart'
   if (!komend.length) return '<p class="leeg">De kalender voor het volgende seizoen volgt.</p>';
   // Begint het pas over meer dan een maand: zeggen dat het seizoen nog moet beginnen.
   const dagenTot = (Date.parse(`${komend[0].van}T12:00:00Z`) - Date.parse(`${vandaag()}T12:00:00Z`)) / 86400000;
-  const regel = (k) => {
+  const regel = (k, i, lijst) => {
     const kijk = mijn.length ? kanIkKijken(k, mijn) : '';
+    // Dezelfde serie als de regel ervoor (of de grote kaart): niet nog eens noemen.
+    const vorige = i === 0 ? komend[0] : lijst[i - 1];
+    // Zelfde serie, andere ronde: alleen 'Ronde 4'.
+    const serie = (x) => x.soort.split(' · ')[0];
+    const soort = vorige.soort === k.soort ? '' : serie(vorige) === serie(k) ? k.soort.split(' · ').slice(1).join(' · ') : k.soort;
     return `
       <li class="koers koers-${kijk || 'onbekend'}">
         <div class="koers-kop">
           <span class="koers-datum">${veilig(koersDatum(k))}</span>
-          <span class="koers-soort">${veilig(k.soort)}</span>
+          ${soort ? `<span class="koers-soort">${veilig(soort)}</span>` : ''}
         </div>
         <strong>${veilig(k.naam)}</strong>
         <div class="koers-zenders">${k.zenders
-          .map((z) => zenderChip(z, mijn))
+          .map((z) => zenderChip(z, mijn, true))
           .join('')}</div>
         ${kijk === 'misschien' ? '<span class="koers-kijk misschien">Misschien bij jouw zenders</span>' : ''}
         ${k.noot ? `<span class="zacht koers-noot">${veilig(k.noot)}</span>` : ''}
@@ -3166,7 +3171,7 @@ async function toonVoetbal(nr, mijn) {
           <strong class="met-emblemen">${embleem(w.thuis)}<span class="${mijnClub(w.thuis) ? 'mijn-club' : ''}">${veilig(w.thuis.naam)}</span> – ${embleem(w.uit)}<span class="${mijnClub(w.uit) ? 'mijn-club' : ''}">${veilig(w.uit.naam)}</span></strong>
           ${liveVak(w)}
           ${STAND_CODES.includes(w.competitie) ? `<a class="zacht stand-link" href="#/stand/${w.competitie}">${veilig(c.naam)} · stand ›</a>` : `<span class="zacht">${veilig(c.naam)}</span>`}
-          <div class="koers-zenders">${zenderChips(zenders, mijn)}</div>
+          <div class="koers-zenders">${zenders.map((z) => zenderChip(z, mijn, true)).join("")}</div>
           ${kijkTekst(zenders, mijn)}
         </div>
       </li>`;
@@ -3187,8 +3192,7 @@ async function toonVoetbal(nr, mijn) {
   const uitgelicht = volgendeVanMijnClub(schema.wedstrijden, keuzes);
   vak().innerHTML = `
     ${uitgelicht ? wedstrijdKaart(uitgelicht, zendersVan(uitgelicht, kanalen), mijn, `Jouw club · ${competitieVan(uitgelicht).naam}`) : ''}
-    ${standenKnoppen(schema.wedstrijden, keuzes, schema)}
-    <div class="keuzes week-keuze" id="voetbal-week">
+    <div class="keuzes klein week-keuze" id="voetbal-week">
       <button class="keuze${voetbalWeek === 'deze' ? ' actief' : ''}" data-week="deze">Deze week</button>
       <button class="keuze${voetbalWeek === 'volgende' ? ' actief' : ''}" data-week="volgende">Volgende week</button>
     </div>
@@ -3213,6 +3217,7 @@ async function toonVoetbal(nr, mijn) {
     }
     ${laterHtml}
     <div class="oranje-onder">${oranjeHtml}</div>
+    ${standenKnoppen(schema.wedstrijden, keuzes, schema)}
     <p class="bron">Bron: football-data.org en TheSportsDB · bijgewerkt ${veilig(new Date(schema.op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }))}</p>`;
   document.getElementById('voetbal-week').addEventListener('click', (e) => {
     const knop = e.target.closest('[data-week]');
@@ -3247,7 +3252,6 @@ async function toonSport() {
     <div class="segment ${tabs.length > 4 ? 'sport-tabs-veel' : `sport-tabs-${tabs.length}`}" id="sport-tabs" role="tablist">${tabs
       .map((k) => `<button role="tab" aria-selected="${k === sportTab}" data-tab="${k}">${SPORT_TABS[k]}</button>`)
       .join('')}</div>
-    ${mijn.length ? '' : '<p class="zacht sport-tip">Tip: kies in <a href="#/instellingen">Instellingen</a> je sportzenders, dan zie je wat jij live kunt volgen.</p>'}
     ${blok('voetbal', '<div id="voetbal"><p class="bezig">Schema ophalen…</p></div>')}
     ${blok(
       'motor',
@@ -3267,6 +3271,7 @@ async function toonSport() {
     ${tabs.includes('tennis') ? blok('tennis', kalenderHtml(TENNIS, mijn, { tekening: TENNISBAAN, kaartKlasse: 'tenniskaart' })) : ''}
     ${tabs.includes('darten') ? blok('darten', kalenderHtml(DARTEN, mijn, { tekening: DARTBORD, kaartKlasse: 'dartkaart' })) : ''}
     ${tabs.includes('vechtsport') ? blok('vechtsport', `<div id="vechtsport">${kalenderHtml(vechtKalender(null), mijn, { tekening: RING, kaartKlasse: 'vechtkaart' })}</div>`) : ''}
+    ${mijn.length ? '' : '<p class="bron sport-tip">Kies in <a href="#/instellingen">Instellingen</a> je sportzenders, dan zie je wat jij live kunt volgen.</p>'}
   `;
   // De eerstvolgende UFC-avond erbij zodra die binnen is.
   if (tabs.includes('vechtsport')) {

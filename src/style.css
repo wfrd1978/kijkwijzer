@@ -1441,3 +1441,23 @@ html.wn-open, html.wn-open body { overflow: hidden; }
 .beste-sterren { font-size: 0.75rem; color: var(--ster); letter-spacing: 1px; }
 .volg-regel { margin: 0 0 8px; font-family: var(--kop); font-weight: 700; font-size: 1.25rem; line-height: 1.25; text-transform: uppercase; }
 .profiel textarea { padding: 12px 14px; font-size: 16px; font-weight: 400; border: 1px solid var(--lijn); border-radius: 12px; background: var(--vlak); color: var(--tekst); resize: vertical; font-family: inherit; line-height: 1.4; }
+
+/* Sport rustiger (december 2026): minder kaders, minder kleuren, één accent */
+.segment.sport-tabs-veel { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent); padding: 0 14px; margin-left: -16px; margin-right: -16px; }
+.sport-blok { margin-top: 18px; }
+p.sport-tip { margin: 28px 0 0; }
+/* Zenders in lijsten: gewone tekst met een puntje ertussen, alleen jouw zenders in rood */
+.wedstrijden .koers-zenders, .koersen .koers-zenders { gap: 0; margin-top: 2px; }
+.wedstrijden .zender-chip, .koersen .zender-chip { border: 0; padding: 0; border-radius: 0; background: none; font-size: 0.8rem; color: var(--zacht); font-weight: 400; }
+.wedstrijden .zender-chip + .zender-chip::before, .koersen .zender-chip + .zender-chip::before { content: '·'; margin: 0 6px; color: var(--zacht); }
+.wedstrijden .zender-chip.mijn, .koersen .zender-chip.mijn { color: var(--accent); font-weight: 600; }
+.wedstrijden .stand-link { color: var(--zacht) !important; font-weight: 400; }
+.koersen .koers { padding: 12px 0; }
+/* Standen onderaan, als nette rij om te vegen */
+.oranje-onder + .standen-blok { margin-top: 26px; }
+/* F1-uitslag in de huisstijl: donker vlak met rode streep, geen groen meer */
+.uitslag-kaart { background: var(--vlak); border: 1px solid var(--lijn); border-top: 3px solid var(--accent); color: var(--tekst); }
+.uitslag-kaart .label.uitslag-kop, .uitslag-kaart .uitslag-sessie, .uitslag-kaart .podium-nr, .uitslag-kaart .podium li strong { color: var(--tekst); }
+.uitslag-kaart .uitslag-plaats, .uitslag-kaart .podium-tijd, .uitslag-kaart .uitslag-tijd, .uitslag-kaart .bron, .uitslag-kaart .stil-link { color: var(--zacht); }
+.uitslag-kaart .uitslag-lijst li { border-top-color: var(--lijn); }
+.uitslag-kaart .standen-knop.stand-f1 { background: var(--accent); color: var(--accent-tekst); }
