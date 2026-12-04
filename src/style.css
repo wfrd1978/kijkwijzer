@@ -1353,12 +1353,6 @@ html.wn-open, html.wn-open body { overflow: hidden; }
 /* ===== Bovenbalk: logo links, tandwiel en profiel rechts ===== */
 .topbalk { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0 0; min-height: 44px; }
 .logo { display: inline-flex; align-items: center; gap: 6px; color: var(--tekst); text-decoration: none; }
-.logo-spot { width: 34px; height: 34px; flex: none; }
-.logo-bundel { fill: currentColor; opacity: 0.22; }
-.logo-cirkel { fill: none; stroke: currentColor; stroke-width: 2.4; }
-.logo-stip { fill: var(--accent); }
-.logo-lamp { fill: currentColor; opacity: 0.85; }
-.logo-lens { fill: currentColor; }
 .logo-woord { font-family: var(--kop); font-weight: 900; font-size: 1.55rem; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; }
 .logo-woord b { color: var(--accent); }
 .topbalk-rechts { display: inline-flex; align-items: center; gap: 10px; }

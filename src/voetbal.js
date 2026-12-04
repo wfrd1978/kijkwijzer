@@ -189,4 +189,3 @@ export async function haalInterland(land = 'NL', { fetcher = fetch } = {}) {
     zenders: oranjeZender(e.strLeague, land),
   };
 }
-export const haalOranje = (opties) => haalInterland('NL', opties);

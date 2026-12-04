@@ -146,14 +146,6 @@ const BRON = '<p class="bron">Gegevens en posters van TMDB. Deze app gebruikt de
 const TANDWIEL =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>';
 
-// Het logo: een kleine spot die een lichtcirkel met rode middenstip werpt, en het woord SPOTLIGHT.
-const LOGO = `<svg class="logo-spot" viewBox="0 0 64 64" aria-hidden="true">
-    <path d="M24 27 L31 19 L56 49 L19 52 Z" class="logo-bundel"/>
-    <ellipse cx="37" cy="50" rx="17" ry="5.5" class="logo-cirkel"/>
-    <circle cx="37" cy="50" r="2.4" class="logo-stip"/>
-    <g transform="rotate(40 19 15)"><rect x="9" y="10" width="19" height="11" rx="2.5" class="logo-lamp"/><ellipse cx="30" cy="15.5" rx="1.6" ry="5.5" class="logo-lens"/></g>
-  </svg>`;
-
 // Je profielfoto (een klein plaatje, op deze telefoon en in je backup), of anders je eerste letter.
 function leesProfielFoto() {
   try {
@@ -1106,7 +1098,6 @@ function vandaagIndeling() {
     return { ...b, aan };
   });
 }
-const blokAan = (id) => vandaagIndeling().find((b) => b.id === id)?.aan !== false;
 // Alleen de blokken die er voor jou kunnen zijn (sportblokken alleen als je sport volgt, enz.).
 const beschikbareBlokken = () => vandaagIndeling().filter((b) => (!b.sport || sportOpVandaag()) && (!b.films || filmsAan()) && (!b.sleutel || leesSleutel()));
 function bewaarVandaagIndeling(lijst) {
@@ -1433,7 +1424,6 @@ async function toonVandaag({ plek = null } = {}) {
     }
     // Vandaag geen sport bij jouw keuzes: omslag en blok weg, en Vanavond op de NPO schuift omhoog naar die plek.
     document.getElementById('omslag')?.remove();
-    app.classList.remove('met-omslag');
     const blok = document.getElementById('sport-blok');
     if (!blok) return;
     blok.hidden = true;
@@ -5140,7 +5130,6 @@ function welkomSoort(kader) {
 async function route() {
   schermNr += 1;
   bevestigSluiten = null;
-  app.classList.remove('met-omslag');
   // Een notitie die nog niet bewaard is, eerst opslaan.
   if (toonTitel.bewaarOpenstaand) {
     await toonTitel.bewaarOpenstaand();
