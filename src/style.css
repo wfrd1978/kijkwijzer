@@ -340,7 +340,6 @@ a.titel { text-decoration: none; }
 .wedstrijd-tekst .zacht { font-size: 0.85rem; }
 .label.clubs-kop { margin: 12px 0 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--zacht); }
 #voetbal-alles .keuze { font-size: 0.88rem; padding: 6px 12px; }
-#clubs-uitklap { margin-top: 12px; }
 
 /* --- Acteur --- */
 
@@ -547,8 +546,6 @@ a.titel { text-decoration: none; }
 
 /* --- Instellingen in vier blokken --- */
 .instellingen { display: flex; flex-direction: column; }
-.instellingen.zonder-sleutel .blok:last-child { order: -1; margin-top: 0; padding-top: 0; border-top: 0; } /* eerst de sleutel instellen */
-.instellingen.zonder-sleutel .blok:first-child { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--lijn); }
 #competities-uitklap .keuzes { padding: 4px 0 12px; }
 
 /* Nieuwe afleveringen */
@@ -825,7 +822,7 @@ p.rij { display: block; }
 .knoppen-rij .tweede-knop { width: auto; padding: 9px 16px; }
 #welkom-opnieuw { display: block; margin: 14px auto 0; padding: 8px 0; text-align: center; font-size: 0.95rem; }
 /* Welkomststappen: alleen de hoofdzaken */
-.welkom-groepen #competities-uitklap, .welkom-groepen #tv-omroepen-uitklap { display: none; }
+.welkom-groepen .tv-omroepen-kop, .welkom-groepen #tv-omroepen { display: none; }
 .welkom-diensten { padding: 14px 0; }
 .welkom-antwoord { display: grid; gap: 10px; margin-top: 22px; }
 .welkom-antwoord .tweede-knop, .welkom-antwoord .hoofdknop { margin: 0; }
@@ -1278,3 +1275,10 @@ html.wn-open, html.wn-open body { overflow: hidden; }
 .soort-vink { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--lijn); }
 .soort-optie.actief .soort-vink { border-color: var(--accent); background: var(--accent) radial-gradient(circle, var(--accent-tekst) 0 3px, transparent 3.5px); }
 .welkom-soort .app-soort { margin: 20px 0 8px; }
+
+/* Over de app: links onder de kaart */
+.over-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; padding: 14px 0 0; }
+.over-links .link-knop { padding: 6px 0; font-size: 0.95rem; }
+.backup-inhoud { display: grid; gap: 10px; padding-bottom: 12px; }
+.backup-inhoud > * { margin: 0; }
+.voetbal-meer { margin-top: 18px; }

@@ -3727,7 +3727,7 @@ async function toonClubsKeuze(nr) {
     gekozen.has(id) ? gekozen.delete(id) : gekozen.add(id);
     vak.querySelectorAll(`[data-club="${id}"]`).forEach((k) => k.classList.toggle('actief', gekozen.has(id)));
     zetVoetbalKeuzes({ ...leesVoetbalKeuzes(), clubs: [...gekozen] });
-    document.getElementById('clubs-stand').textContent = gekozen.size ? `${gekozen.size} gekozen` : 'Nog geen clubs gekozen';
+    document.getElementById('voetbal-stand').textContent = voetbalStand();
   });
 }
 
@@ -3854,15 +3854,26 @@ function motorStand() {
   return k.length ? k.join(', ') : 'Nog niets gekozen';
 }
 
-function landenStand() {
+// Korte samenvattingen rechts in een regel van Instellingen.
+function voetbalStand() {
   const k = leesVoetbalKeuzes();
-  const namen = [...k.landen.map((c) => VOLG_LANDEN[c].naam), ...k.alles.filter((c) => COMPETITIES[c]?.landen).map((c) => COMPETITIES[c].naam)];
-  return namen.length ? namen.join(', ') : 'Geen landen';
+  const delen = [
+    k.clubs.length ? (k.clubs.length === 1 ? '1 club' : `${k.clubs.length} clubs`) : '',
+    ...k.alles.map((c) => COMPETITIES[c]?.kort ?? COMPETITIES[c]?.naam).filter(Boolean),
+    ...k.landen.map((c) => VOLG_LANDEN[c]?.naam).filter(Boolean),
+  ].filter(Boolean);
+  return delen.length ? delen.join(', ') : 'Nog niets gekozen';
 }
-
-function competitiesStand() {
-  const alles = leesVoetbalKeuzes().alles.filter((c) => !COMPETITIES[c]?.landen).map((c) => COMPETITIES[c]?.kort).filter(Boolean);
-  return alles.length ? alles.join(', ') : 'Alleen je clubs';
+function tvStandKort() {
+  const v = leesTvVoorkeuren();
+  const n = v.genres.length + v.omroepen.length;
+  return n ? [tvStand('genres'), tvStand('omroepen')].filter((t) => t !== 'Geen voorkeur').join(' · ') : 'Geen voorkeur';
+}
+function backupKort() {
+  const laatste = laatsteBackup();
+  if (!laatste) return 'Nog geen backup';
+  const dagen = dagenSinds(laatste);
+  return dagen === 0 ? 'Vandaag gemaakt' : dagen === 1 ? 'Gisteren gemaakt' : `${dagen} dagen geleden`;
 }
 
 async function toonInstellingen({ welkom = null } = {}) {
@@ -3873,7 +3884,7 @@ async function toonInstellingen({ welkom = null } = {}) {
   app.innerHTML = `
     <header class="kop">${terugKnop('#/')}</header>
     <header class="kop"><h1>Instellingen</h1></header>
-    <div class="instellingen${sleutel || !filmsAan() ? '' : ' zonder-sleutel'}">
+    <div class="instellingen">
 
     <section class="blok profiel-blok">
       <div data-groep="naam" class="kaart profiel-kaart">
@@ -3898,159 +3909,13 @@ async function toonInstellingen({ welkom = null } = {}) {
     <section class="blok"${filmsAan() ? '' : ' hidden'}>
       <h2>Kijken</h2>
       <div class="kaart">
-      <div data-groep="diensten">
-      ${
-        sleutel
-          ? `<details class="uitklap" id="diensten-uitklap">
-               <summary><span class="uitklap-kop">Streamingdiensten</span><span class="zacht uitklap-stand" id="diensten-stand">${veilig(dienstenStand())}</span></summary>
-               <p class="zacht uitklap-uitleg uitleg"><b>Abonnement</b> als je hem hebt, <b>Tonen</b> om hem bij een titel te zien, <b>Verbergen</b> als hij je niet interesseert.</p>
-               <div id="diensten-keuze"><p class="zacht">Diensten ophalen…</p></div>
-               <p class="zacht klein nieuw-uitleg">Eén keer per dag kijkt de app of titels op Wil ik zien nieuw bij je abonnementen te zien zijn. Je ziet dat op Vandaag.</p>
-               <button class="tweede-knop" id="nieuw-nu">Nu controleren</button>
-               <p class="zacht klein" id="nieuw-uitkomst" hidden></p>
-             </details>`
-          : '<p class="rij zacht">Streamingdiensten kies je zodra je TMDB-sleutel is ingesteld.</p>'
-      }
-      </div>
-      <div data-groep="tv">
-      <details class="uitklap" id="tv-genres-uitklap">
-        <summary><span class="uitklap-kop">Tv-tips: genres</span><span class="zacht uitklap-stand" id="tv-genres-stand">${veilig(tvStand('genres'))}</span></summary>
-        <p class="zacht uitklap-uitleg uitleg">Daar stemt Vanavond op de NPO de tips op af. Nieuws en jeugd worden nooit een tip.</p>
-        <div class="keuzes" id="tv-genres">${Object.entries(TV_GENRES)
-          .map(([k, g]) => `<button class="keuze${leesTvVoorkeuren().genres.includes(k) ? ' actief' : ''}" data-genre="${k}">${veilig(g.naam)}</button>`)
-          .join('')}</div>
-      </details>
-      <details class="uitklap" id="tv-omroepen-uitklap">
-        <summary><span class="uitklap-kop">Tv-tips: omroepen</span><span class="zacht uitklap-stand" id="tv-omroepen-stand">${veilig(tvStand('omroepen'))}</span></summary>
-        <div class="keuzes" id="tv-omroepen"><p class="zacht">Omroepen ophalen…</p></div>
-      </details>
-      </div>
-      </div>
-    </section>
-
-    <section class="blok"${sportOpVandaag() ? '' : ' hidden'}>
-      <h2>Sport</h2>
-      <div class="kaart">
-      <div data-groep="sportnieuws" class="rij">
-        <span><span class="rij-kop">Sportnieuws</span></span>
-        <div class="keuzes schakelaar" id="sportnieuws-keuze">
-          <button class="keuze${sportnieuwsAan() ? ' actief' : ''}" data-nieuws-keuze="aan">Aan</button>
-          <button class="keuze${sportnieuwsAan() ? '' : ' actief'}" data-nieuws-keuze="uit">Uit</button>
-        </div>
-      </div>
-      <div data-groep="live" class="rij">
-        <span><span class="rij-kop">Live standen</span></span>
-        <div class="keuzes schakelaar" id="live-standen">
-          <button class="keuze${liveAan() ? ' actief' : ''}" data-live-keuze="aan">Aan</button>
-          <button class="keuze${liveAan() ? '' : ' actief'}" data-live-keuze="uit">Uit</button>
-        </div>
-      </div>
-      <div data-groep="sportzenders">
-      <details class="uitklap" id="sportzenders-uitklap">
-        <summary><span class="uitklap-kop">Sportzenders</span><span class="zacht uitklap-stand" id="sportzenders-stand">${veilig(leesSportzenders().join(', ') || 'Nog niets gekozen')}</span></summary>
-        <p class="zacht uitklap-uitleg uitleg">Dan laat Sport zien wat jij live kunt volgen. NOS valt onder de gewone NPO-zenders.</p>
-        <div class="keuzes" id="sportzenders">${SPORTZENDERS.map(
-          (z) => `<button class="keuze${leesSportzenders().includes(z) ? ' actief' : ''}" data-zender="${z}" aria-pressed="${leesSportzenders().includes(z)}">${z}</button>`
-        ).join('')}</div>
-      </details>
-      </div>
-      <p class="label instel-sub">Voetbal</p>
-      <div data-groep="voetbal">
-      <details class="uitklap" id="clubs-uitklap">
-        <summary><span class="uitklap-kop">Voetbalclubs</span><span class="zacht uitklap-stand" id="clubs-stand">${leesVoetbalKeuzes().clubs.length ? `${leesVoetbalKeuzes().clubs.length} gekozen` : 'Nog geen clubs gekozen'}</span></summary>
-        <p class="zacht uitklap-uitleg uitleg">Van je clubs zie je in Sport alle wedstrijden, in elke competitie.</p>
-        <div id="clubs-keuze"><p class="zacht">Clubs ophalen…</p></div>
-      </details>
-      <details class="uitklap" id="competities-uitklap">
-        <summary><span class="uitklap-kop">Hele competities</span><span class="zacht uitklap-stand" id="competities-stand">${veilig(competitiesStand())}</span></summary>
-        <p class="zacht uitklap-uitleg uitleg">Zet een competitie aan om er álle wedstrijden van te zien.</p>
-        <div class="keuzes" id="voetbal-alles">${Object.entries(COMPETITIES)
-          .filter(([, x]) => !x.landen)
-          .map(([c, x]) => `<button class="keuze${leesVoetbalKeuzes().alles.includes(c) ? ' actief' : ''}" data-competitie="${c}">Alles ${veilig(x.naam)}</button>`)
-          .join('')}</div>
-      </details>
-      <details class="uitklap" id="landen-uitklap">
-        <summary><span class="uitklap-kop">Landen en toernooien</span><span class="zacht uitklap-stand" id="landen-stand">${veilig(landenStand())}</span></summary>
-        <p class="zacht uitklap-uitleg uitleg">Van je landen zie je de eerstvolgende interland, ook oefen- en kwalificatieduels.</p>
-        <div class="keuzes klein" id="voetbal-landen">${Object.entries(VOLG_LANDEN)
-          .map(([c, x]) => `<button class="keuze${leesVoetbalKeuzes().landen.includes(c) ? ' actief' : ''}" data-land="${c}">${veilig(x.naam)}</button>`)
-          .join('')}</div>
-        <p class="label clubs-kop">Alle wedstrijden van een toernooi</p>
-        <div class="keuzes" id="voetbal-toernooien">${Object.entries(COMPETITIES)
-          .filter(([, x]) => x.landen)
-          .map(([c, x]) => `<button class="keuze${leesVoetbalKeuzes().alles.includes(c) ? ' actief' : ''}" data-competitie="${c}">${veilig(x.naam)}</button>`)
-          .join('')}</div>
-      </details>
-      </div>
-      <p class="label instel-sub">Motorsport</p>
-      <div data-groep="motorsport">
-      <details class="uitklap" id="motorsport-uitklap">
-        <summary><span class="uitklap-kop">Raceklassen</span><span class="zacht uitklap-stand" id="motorsport-stand">${veilig(motorStand())}</span></summary>
-        <p class="zacht uitklap-uitleg uitleg">Welke raceklassen volg je? Die staan dan in Sport, op Vandaag en in Deze week.</p>
-        <div class="keuzes" id="motorsport-keuze">${[['f1', { naam: 'Formule 1' }], ...Object.entries(SERIES)]
-          .map(([k, x]) => {
-            const aan = k === 'f1' ? f1Volgen() : leesMotorKeuzes().includes(k);
-            return `<button class="keuze${aan ? ' actief' : ''}" data-serie="${k}" aria-pressed="${aan}">${veilig(x.naam)}</button>`;
-          })
-          .join('')}</div>
-        <p class="zacht klein">${Object.values(SERIES)
-          .filter((x) => x.uitleg)
-          .map((x) => `${veilig(x.naam)}: ${veilig(x.uitleg)}`)
-          .join(' · ')}</p>
-      </details>
-      </div>
-      <p class="label instel-sub">Andere sporten</p>
-      <div data-groep="fietsen">
-      <details class="uitklap" id="fietsen-uitklap">
-        <summary><span class="uitklap-kop">Welke sporten</span><span class="zacht uitklap-stand" id="fietsen-stand">${veilig(fietsenStand())}</span></summary>
-        <p class="zacht uitklap-uitleg uitleg">Wat je volgt, staat in Sport, op Vandaag en in Deze week.</p>
-        <div class="keuzes" id="fietsen-keuze">${[...Object.entries(FIETS_DELEN).map(([k, naam]) => [k, k === 'weg' ? 'Wielrennen (weg)' : k === 'veld' ? 'Veldrijden' : 'Mountainbiken']), ['schaatsen', 'Schaatsen'], ...Object.entries(ANDERE_SPORTEN)]
-          .map(([k, naam]) => {
-            const aan = k === 'schaatsen' ? schaatsenVolgen() : k in ANDERE_SPORTEN ? volgSport(k) : leesFietsKeuzes().includes(k);
-            return `<button class="keuze${aan ? ' actief' : ''}" data-volg="${k}" aria-pressed="${aan}">${veilig(naam)}</button>`;
-          })
-          .join('')}</div>
-      </details>
-      </div>
-      </div>
-    </section>
-
-    <section class="blok" id="backup-blok">
-      <h2>Backup</h2>
-      <div class="kaart kaart-ruim">
-        <p class="backup-status" id="backup-status">${backupTekst()}</p>
-        <button class="hoofdknop" id="backup-maken"${aantal ? '' : ' disabled'}>Backup maken</button>
-        <label class="tweede-knop bestand-knop">Backup terugzetten
-          <input type="file" id="backup-bestand" accept="application/json,.json" hidden />
-        </label>
-        <div id="terugzet-vak"></div>
-        <button class="link-knop wis-knop" id="kijkdata-wissen">Alle kijkdata wissen</button>
-        <details class="uitklap uitklap-klein">
-          <summary><span class="uitklap-kop">Hoe werkt het?</span></summary>
-          <p class="zacht">Je lijst staat alleen op deze telefoon. Tik op Backup maken en kies in het deelmenu <b>Bewaar in Bestanden</b> en dan iCloud Drive of Google Drive, of kies de <b>Drive</b>-app. De telefoon onthoudt de map. Je TMDB-sleutel zit niet in de backup; op een nieuwe telefoon plak je hem opnieuw.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="blok">
-      <h2>Weergave</h2>
-      <div class="kaart kaart-ruim" data-groep="weergave">
-        <div class="keuzes" id="weergave">
-          ${Object.entries(WEERGAVEN)
-            .map(([k, naam]) => `<button class="keuze${k === weergave() ? ' actief' : ''}" data-weergave="${k}">${naam}</button>`)
-            .join('')}
-        </div>
-        <p class="zacht klein uitleg">Donker 's avonds: van 20:00 tot 7:00 donker, en altijd als je iPhone op donker staat.</p>
-      </div>
-    </section>
-
-    <section class="blok">
-      <h2>Sleutel &amp; over</h2>
-      <div class="kaart kaart-ruim"${filmsAan() || location.hash.startsWith('#/welkom') ? '' : ' hidden'}>
       <div data-groep="sleutel">
+      <details class="uitklap" id="sleutel-uitklap"${sleutel ? '' : ' open'}>
+        <summary><span class="uitklap-kop">TMDB-sleutel</span><span class="zacht uitklap-stand">${sleutel ? `eindigt op ${veilig(sleutel.slice(-4))}` : 'Nog niet ingesteld'}</span></summary>
+        <div class="uitklap-inhoud">
       ${
         sleutel
-          ? `<p><span class="rij-kop">TMDB-sleutel</span><span class="zacht rij-stand">${soortSleutel(sleutel) === 'token' ? 'Read Access Token' : 'API Key'} · eindigt op ${veilig(sleutel.slice(-4))} · alleen op deze telefoon</span></p>
+          ? `<p><span class="zacht">${soortSleutel(sleutel) === 'token' ? 'Read Access Token' : 'API Key'} · eindigt op ${veilig(sleutel.slice(-4))} · alleen op deze telefoon</span></p>
              <div class="knoppen-rij">
                <button class="tweede-knop" id="sleutel-test">Test de sleutel</button>
                <button class="link-knop" id="sleutel-weg">Verwijderen</button>
@@ -4072,10 +3937,152 @@ async function toonInstellingen({ welkom = null } = {}) {
                <button class="hoofdknop" type="submit">Bewaar sleutel</button>
              </form>`
       }
+        </div>
+      </details>
+      </div>
+      <div data-groep="diensten">
+      ${
+        sleutel
+          ? `<details class="uitklap" id="diensten-uitklap">
+               <summary><span class="uitklap-kop">Streamingdiensten</span><span class="zacht uitklap-stand" id="diensten-stand">${veilig(dienstenStand())}</span></summary>
+               <p class="zacht uitklap-uitleg uitleg"><b>Abonnement</b> als je hem hebt, <b>Tonen</b> om hem bij een titel te zien, <b>Verbergen</b> als hij je niet interesseert.</p>
+               <div id="diensten-keuze"><p class="zacht">Diensten ophalen…</p></div>
+               <p class="zacht klein nieuw-uitleg">Eén keer per dag kijkt de app of titels op Wil ik zien nieuw bij je abonnementen te zien zijn. Je ziet dat op Vandaag.</p>
+               <button class="tweede-knop" id="nieuw-nu">Nu controleren</button>
+               <p class="zacht klein" id="nieuw-uitkomst" hidden></p>
+             </details>`
+          : '<p class="rij zacht">Streamingdiensten kies je zodra je TMDB-sleutel is ingesteld.</p>'
+      }
+      </div>
+      <div data-groep="tv">
+      <details class="uitklap" id="tv-uitklap">
+        <summary><span class="uitklap-kop">Tv-tips</span><span class="zacht uitklap-stand" id="tv-stand">${veilig(tvStandKort())}</span></summary>
+        <p class="zacht uitklap-uitleg uitleg">Daar stemt Vanavond op de NPO de tips op af. Nieuws en jeugd worden nooit een tip.</p>
+        <p class="label clubs-kop">Genres</p>
+        <div class="keuzes" id="tv-genres">${Object.entries(TV_GENRES)
+          .map(([k, g]) => `<button class="keuze${leesTvVoorkeuren().genres.includes(k) ? ' actief' : ''}" data-genre="${k}">${veilig(g.naam)}</button>`)
+          .join('')}</div>
+        <p class="label clubs-kop tv-omroepen-kop">Omroepen</p>
+        <div class="keuzes" id="tv-omroepen"><p class="zacht">Omroepen ophalen…</p></div>
+      </details>
       </div>
       </div>
-      <button class="link-knop" id="wat-is-nieuw">Wat is nieuw</button>
-      <button class="link-knop" id="welkom-opnieuw">Welkomststappen opnieuw doorlopen</button>
+    </section>
+
+    <section class="blok"${sportOpVandaag() ? '' : ' hidden'}>
+      <h2>Sport</h2>
+      <div class="kaart">
+      <div data-groep="voetbal">
+      <details class="uitklap" id="voetbal-uitklap">
+        <summary><span class="uitklap-kop">Voetbal</span><span class="zacht uitklap-stand" id="voetbal-stand">${veilig(voetbalStand())}</span></summary>
+        <p class="label clubs-kop">Je clubs</p>
+        <p class="zacht uitklap-uitleg uitleg">Van je clubs zie je in Sport alle wedstrijden, in elke competitie.</p>
+        <div id="clubs-keuze"><p class="zacht">Clubs ophalen…</p></div>
+      
+        <p class="label clubs-kop voetbal-meer">Hele competities</p>
+        <p class="zacht uitklap-uitleg uitleg">Zet een competitie aan om er álle wedstrijden van te zien.</p>
+        <div class="keuzes" id="voetbal-alles">${Object.entries(COMPETITIES)
+          .filter(([, x]) => !x.landen)
+          .map(([c, x]) => `<button class="keuze${leesVoetbalKeuzes().alles.includes(c) ? ' actief' : ''}" data-competitie="${c}">Alles ${veilig(x.naam)}</button>`)
+          .join('')}</div>
+      
+        <p class="label clubs-kop voetbal-meer">Landen en toernooien</p>
+        <p class="zacht uitklap-uitleg uitleg">Van je landen zie je de eerstvolgende interland, ook oefen- en kwalificatieduels.</p>
+        <div class="keuzes klein" id="voetbal-landen">${Object.entries(VOLG_LANDEN)
+          .map(([c, x]) => `<button class="keuze${leesVoetbalKeuzes().landen.includes(c) ? ' actief' : ''}" data-land="${c}">${veilig(x.naam)}</button>`)
+          .join('')}</div>
+        <p class="label clubs-kop">Alle wedstrijden van een toernooi</p>
+        <div class="keuzes" id="voetbal-toernooien">${Object.entries(COMPETITIES)
+          .filter(([, x]) => x.landen)
+          .map(([c, x]) => `<button class="keuze${leesVoetbalKeuzes().alles.includes(c) ? ' actief' : ''}" data-competitie="${c}">${veilig(x.naam)}</button>`)
+          .join('')}</div>
+      
+      </details>
+      </div>
+      <div data-groep="motorsport">
+      <details class="uitklap" id="motorsport-uitklap">
+        <summary><span class="uitklap-kop">Motorsport</span><span class="zacht uitklap-stand" id="motorsport-stand">${veilig(motorStand())}</span></summary>
+        <p class="zacht uitklap-uitleg uitleg">Welke raceklassen volg je? Die staan dan in Sport, op Vandaag en in Deze week.</p>
+        <div class="keuzes" id="motorsport-keuze">${[['f1', { naam: 'Formule 1' }], ...Object.entries(SERIES)]
+          .map(([k, x]) => {
+            const aan = k === 'f1' ? f1Volgen() : leesMotorKeuzes().includes(k);
+            return `<button class="keuze${aan ? ' actief' : ''}" data-serie="${k}" aria-pressed="${aan}">${veilig(x.naam)}</button>`;
+          })
+          .join('')}</div>
+        <p class="zacht klein">${Object.values(SERIES)
+          .filter((x) => x.uitleg)
+          .map((x) => `${veilig(x.naam)}: ${veilig(x.uitleg)}`)
+          .join(' · ')}</p>
+      </details>
+      </div>
+      <div data-groep="fietsen">
+      <details class="uitklap" id="fietsen-uitklap">
+        <summary><span class="uitklap-kop">Andere sporten</span><span class="zacht uitklap-stand" id="fietsen-stand">${veilig(fietsenStand())}</span></summary>
+        <p class="zacht uitklap-uitleg uitleg">Wat je volgt, staat in Sport, op Vandaag en in Deze week.</p>
+        <div class="keuzes" id="fietsen-keuze">${[...Object.entries(FIETS_DELEN).map(([k, naam]) => [k, k === 'weg' ? 'Wielrennen (weg)' : k === 'veld' ? 'Veldrijden' : 'Mountainbiken']), ['schaatsen', 'Schaatsen'], ...Object.entries(ANDERE_SPORTEN)]
+          .map(([k, naam]) => {
+            const aan = k === 'schaatsen' ? schaatsenVolgen() : k in ANDERE_SPORTEN ? volgSport(k) : leesFietsKeuzes().includes(k);
+            return `<button class="keuze${aan ? ' actief' : ''}" data-volg="${k}" aria-pressed="${aan}">${veilig(naam)}</button>`;
+          })
+          .join('')}</div>
+      </details>
+      </div>
+      <div data-groep="sportzenders">
+      <details class="uitklap" id="sportzenders-uitklap">
+        <summary><span class="uitklap-kop">Sportzenders</span><span class="zacht uitklap-stand" id="sportzenders-stand">${veilig(leesSportzenders().join(', ') || 'Nog niets gekozen')}</span></summary>
+        <p class="zacht uitklap-uitleg uitleg">Dan laat Sport zien wat jij live kunt volgen. NOS valt onder de gewone NPO-zenders.</p>
+        <div class="keuzes" id="sportzenders">${SPORTZENDERS.map(
+          (z) => `<button class="keuze${leesSportzenders().includes(z) ? ' actief' : ''}" data-zender="${z}" aria-pressed="${leesSportzenders().includes(z)}">${z}</button>`
+        ).join('')}</div>
+      </details>
+      </div>
+      <div data-groep="live" class="rij">
+        <span><span class="rij-kop">Live standen</span></span>
+        <div class="keuzes schakelaar" id="live-standen">
+          <button class="keuze${liveAan() ? ' actief' : ''}" data-live-keuze="aan">Aan</button>
+          <button class="keuze${liveAan() ? '' : ' actief'}" data-live-keuze="uit">Uit</button>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="blok" id="over-blok">
+      <h2>Over de app</h2>
+      <div class="kaart">
+      <details class="uitklap" id="backup-blok">
+        <summary><span class="uitklap-kop">Backup</span><span class="zacht uitklap-stand" id="backup-stand">${veilig(backupKort())}</span></summary>
+        <div class="uitklap-inhoud backup-inhoud">
+        <p class="backup-status" id="backup-status">${backupTekst()}</p>
+        <button class="hoofdknop" id="backup-maken"${aantal ? '' : ' disabled'}>Backup maken</button>
+        <label class="tweede-knop bestand-knop">Backup terugzetten
+          <input type="file" id="backup-bestand" accept="application/json,.json" hidden />
+        </label>
+        <div id="terugzet-vak"></div>
+        <button class="link-knop wis-knop" id="kijkdata-wissen">Alle kijkdata wissen</button>
+        <details class="uitklap uitklap-klein">
+          <summary><span class="uitklap-kop">Hoe werkt het?</span></summary>
+          <p class="zacht">Je lijst staat alleen op deze telefoon. Tik op Backup maken en kies in het deelmenu <b>Bewaar in Bestanden</b> en dan iCloud Drive of Google Drive, of kies de <b>Drive</b>-app. De telefoon onthoudt de map. Je TMDB-sleutel zit niet in de backup; op een nieuwe telefoon plak je hem opnieuw.</p>
+        </details>
+        </div>
+      </details>
+      <div data-groep="weergave">
+      <details class="uitklap" id="weergave-uitklap">
+        <summary><span class="uitklap-kop">Weergave</span><span class="zacht uitklap-stand" id="weergave-stand">${veilig(WEERGAVEN[weergave()])}</span></summary>
+        <div class="uitklap-inhoud">
+        <div class="keuzes" id="weergave">
+          ${Object.entries(WEERGAVEN)
+            .map(([k, naam]) => `<button class="keuze${k === weergave() ? ' actief' : ''}" data-weergave="${k}">${naam}</button>`)
+            .join('')}
+        </div>
+        <p class="zacht klein uitleg">Donker 's avonds: van 20:00 tot 7:00 donker, en altijd als je iPhone op donker staat.</p>
+        </div>
+      </details>
+      </div>
+      </div>
+      <div class="over-links">
+        <button class="link-knop" id="wat-is-nieuw">Wat is nieuw</button>
+        <button class="link-knop" id="welkom-opnieuw">Welkomststappen opnieuw doorlopen</button>
+      </div>
       ${BRON}
       <p class="versie">Versie van ${__VERSIE__}</p>
     </section>
@@ -4137,8 +4144,7 @@ async function toonInstellingen({ welkom = null } = {}) {
     knop.classList.toggle('actief');
     const k = leesVoetbalKeuzes();
     zetVoetbalKeuzes({ ...k, alles: [...document.querySelectorAll('[data-competitie].actief')].map((x) => x.dataset.competitie) });
-    document.getElementById('competities-stand').textContent = competitiesStand();
-    document.getElementById('landen-stand').textContent = landenStand();
+    document.getElementById('voetbal-stand').textContent = voetbalStand();
   };
   document.getElementById('voetbal-alles').addEventListener('click', competitieKlik);
   document.getElementById('voetbal-toernooien').addEventListener('click', competitieKlik);
@@ -4147,19 +4153,19 @@ async function toonInstellingen({ welkom = null } = {}) {
     if (!knop) return;
     knop.classList.toggle('actief');
     zetVoetbalKeuzes({ ...leesVoetbalKeuzes(), landen: [...document.querySelectorAll('#voetbal-landen .actief')].map((x) => x.dataset.land) });
-    document.getElementById('landen-stand').textContent = landenStand();
+    document.getElementById('voetbal-stand').textContent = voetbalStand();
   });
-  document.getElementById('clubs-uitklap').addEventListener('toggle', (e) => e.target.open && toonClubsKeuze(nr), { once: true });
+  document.getElementById('voetbal-uitklap').addEventListener('toggle', (e) => e.target.open && toonClubsKeuze(nr), { once: true });
 
   document.getElementById('tv-genres').addEventListener('click', (e) => {
     const knop = e.target.closest('[data-genre]');
     if (!knop) return;
     knop.classList.toggle('actief');
     zetTvVoorkeuren({ ...leesTvVoorkeuren(), genres: [...document.querySelectorAll('#tv-genres .actief')].map((x) => x.dataset.genre) });
-    document.getElementById('tv-genres-stand').textContent = tvStand('genres');
+    document.getElementById('tv-stand').textContent = tvStandKort();
   });
   // De omroepen komen uit de gids zelf, zodat de lijst altijd klopt.
-  document.getElementById('tv-omroepen-uitklap').addEventListener(
+  document.getElementById('tv-uitklap').addEventListener(
     'toggle',
     async (e) => {
       if (!e.target.open) return;
@@ -4177,7 +4183,7 @@ async function toonInstellingen({ welkom = null } = {}) {
         if (!knop) return;
         knop.classList.toggle('actief');
         zetTvVoorkeuren({ ...leesTvVoorkeuren(), omroepen: [...vak.querySelectorAll('.actief')].map((x) => x.dataset.omroep) });
-        document.getElementById('tv-omroepen-stand').textContent = tvStand('omroepen');
+        document.getElementById('tv-stand').textContent = tvStandKort();
       });
     },
     { once: true }
@@ -4197,16 +4203,6 @@ async function toonInstellingen({ welkom = null } = {}) {
   koppelInrichten(inrichtVak, (focus) => {
     inrichtVak.innerHTML = inrichtenHtml();
     if (focus) inrichtVak.querySelector(focus)?.focus();
-    // De schakelaar Sportnieuws hieronder loopt mee.
-    document.querySelectorAll('#sportnieuws-keuze .keuze').forEach((k) => k.classList.toggle('actief', (k.dataset.nieuwsKeuze === 'aan') === sportnieuwsAan()));
-  });
-
-  document.getElementById('sportnieuws-keuze').addEventListener('click', (e) => {
-    const knop = e.target.closest('[data-nieuws-keuze]');
-    if (!knop) return;
-    bewaarKeuze('sportnieuws', knop.dataset.nieuwsKeuze);
-    document.querySelectorAll('#sportnieuws-keuze .keuze').forEach((k) => k.classList.toggle('actief', k === knop));
-    inrichtVak.innerHTML = inrichtenHtml();
   });
 
   document.getElementById('live-standen').addEventListener('click', (e) => {
@@ -4228,6 +4224,7 @@ async function toonInstellingen({ welkom = null } = {}) {
     bewaarKeuze('weergave', knop.dataset.weergave);
     window.kijkThema?.toepassen();
     document.querySelectorAll('#weergave .keuze').forEach((k) => k.classList.toggle('actief', k === knop));
+    document.getElementById('weergave-stand').textContent = WEERGAVEN[weergave()];
   });
 
   // Het deelmenu van de iPhone opent alleen direct na een tik. Daarom maakt de app de backup
@@ -4283,6 +4280,7 @@ async function toonInstellingen({ welkom = null } = {}) {
       if (await bewaarBackup(bestand)) {
         maakKnop.textContent = 'Backup maken';
         document.getElementById('backup-status').textContent = backupTekst();
+        document.getElementById('backup-stand').textContent = backupKort();
         melding('Backup bewaard');
         bestand = null;
         klaarmaken(); // een verse voor de volgende keer
@@ -4435,7 +4433,7 @@ const WELKOM_STAPPEN = [
     id: 'sportzenders',
     titel: 'Waar kijk je sport?',
     uitleg: 'Kies wat je hebt. Dan zie je bij elke wedstrijd of je hem live kunt volgen. Volg je een voetbalclub, land of motorsport, kies die dan ook; dat mag ook later.',
-    groepen: ['sportzenders', 'motorsport', 'voetbal'],
+    groepen: ['voetbal', 'motorsport', 'fietsen', 'sportzenders'],
     open: ['sportzenders-uitklap'],
     nodig: () => sportOpVandaag(),
   },
@@ -4444,7 +4442,7 @@ const WELKOM_STAPPEN = [
     titel: 'Wat zie je graag op tv?',
     uitleg: 'Daaruit kiest de app elke avond een paar tips voor Vanavond op de NPO. Kies er een paar, of ga gewoon verder.',
     groepen: ['tv'],
-    open: ['tv-genres-uitklap'],
+    open: ['tv-uitklap'],
     nodig: () => filmsAan(),
   },
   { id: 'klaar' },
@@ -4537,7 +4535,12 @@ function leesOpenBlokken() {
 function klapInstellingenIn() {
   const open = new Set(leesOpenBlokken());
   // Via 'Backup maken' (of 'Ik heb een backup') binnenkomen: dat blok gaat open.
-  if (location.hash === '#/instellingen/backup') open.add('Backup');
+  if (location.hash === '#/instellingen/backup') {
+    open.add('Over de app');
+    app.querySelector('#backup-blok')?.setAttribute('open', '');
+  }
+  // Nog geen sleutel (en wel films): dan staat Kijken open, met de sleutel bovenaan.
+  if (filmsAan() && !leesSleutel()) open.add('Kijken');
   for (const blok of app.querySelectorAll('.instellingen > section.blok')) {
     const kop = blok.querySelector(':scope > h2');
     if (!kop) continue;
