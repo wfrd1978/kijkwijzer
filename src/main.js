@@ -149,12 +149,48 @@ const BRON = '<p class="bron">Gegevens en posters van TMDB. Deze app gebruikt de
 const TANDWIEL =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>';
 
-// Kop van de drie hoofdschermen: grote titel, eventueel een regel erboven, en het tandwiel naar Instellingen.
-function schermKop(titel, boven = '', onder = '') {
+// Het logo: een kleine spot die een lichtcirkel met rode middenstip werpt, en het woord SPOTLIGHT.
+const LOGO = `<svg class="logo-spot" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M24 27 L31 19 L56 49 L19 52 Z" class="logo-bundel"/>
+    <ellipse cx="37" cy="50" rx="17" ry="5.5" class="logo-cirkel"/>
+    <circle cx="37" cy="50" r="2.4" class="logo-stip"/>
+    <g transform="rotate(40 19 15)"><rect x="9" y="10" width="19" height="11" rx="2.5" class="logo-lamp"/><ellipse cx="30" cy="15.5" rx="1.6" ry="5.5" class="logo-lens"/></g>
+  </svg>`;
+
+// Je profielfoto (een klein plaatje, op deze telefoon en in je backup), of anders je eerste letter.
+function leesProfielFoto() {
+  try {
+    const f = localStorage.getItem('profielFoto') || '';
+    return f.startsWith('data:image/') ? f : '';
+  } catch {
+    return '';
+  }
+}
+function avatarHtml(klasse) {
+  const foto = leesProfielFoto();
+  if (foto) return `<img class="${klasse} met-foto" src="${foto}" alt="" />`;
+  const letter = (leesNaam()[0] || '').toUpperCase();
+  return `<span class="${klasse}">${letter ? veilig(letter) : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}</span>`;
+}
+
+// Kop van de hoofdschermen: grote titel, eventueel een regel erboven. Op de hoofdschermen ('balk')
+// daarboven een smalle balk met het logo, je profiel en het tandwiel; elders alleen het tandwiel.
+function schermKop(titel, boven = '', onder = '', { balk = false } = {}) {
   return `
-    <header class="schermkop">
+    ${
+      balk
+        ? `<div class="topbalk">
+             <a class="logo" href="#/" aria-label="Spotlight, naar Vandaag">${LOGO}<span class="logo-woord">Spotlight<b>.</b></span></a>
+             <span class="topbalk-rechts">
+               <a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>
+               <a class="profiel-knop" href="#/profiel" aria-label="Je profiel">${avatarHtml('avatar-klein')}</a>
+             </span>
+           </div>`
+        : ''
+    }
+    <header class="schermkop${balk ? ' onder-balk' : ''}">
       <div>${boven ? `<p class="schermkop-boven">${veilig(boven)}</p>` : ''}<h1>${veilig(titel)}</h1>${onder ? `<p class="groet">${veilig(onder)}</p>` : ''}</div>
-      <a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>
+      ${balk ? '' : `<a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>`}
     </header>`;
 }
 
@@ -211,13 +247,6 @@ function leesNaam() {
 }
 
 // Zoals in de boekenapp: 'Goedemorgen, Sanne' onder de kop van Vandaag (zonder naam niets).
-function groet() {
-  const naam = leesNaam();
-  if (!naam) return '';
-  const uur = new Date().getHours();
-  const tijd = uur < 6 ? 'Goedenacht' : uur < 12 ? 'Goedemorgen' : uur < 18 ? 'Goedemiddag' : 'Goedenavond';
-  return `${tijd}, ${naam}`;
-}
 let soort = onthoud('soort', 'alle', Object.keys(SOORTEN));
 let sortering = onthoud('sortering', 'toegevoegd', Object.keys(SORTERINGEN));
 // Mijn lijst: per tabblad een eigen volgorde.
@@ -960,7 +989,7 @@ async function toonWeek() {
   const nr = schermNr;
   const titels = await alleTitels();
   if (nr !== schermNr) return;
-  app.innerHTML = `${schermKop(welkeWeek === 'deze' ? 'Deze week' : 'Volgende week', weekTekst(weekDagen(gekozenWeekDag())))}
+  app.innerHTML = `${schermKop(welkeWeek === 'deze' ? 'Deze week' : 'Volgende week', weekTekst(weekDagen(gekozenWeekDag())), '', { balk: true })}
     <div class="keuzes week-keuze week-wissel" id="week-wissel">
       <button class="keuze${welkeWeek === 'deze' ? ' actief' : ''}" data-week="deze">Deze week</button>
       <button class="keuze${welkeWeek === 'volgende' ? ' actief' : ''}" data-week="volgende">Volgende week</button>
@@ -1237,7 +1266,7 @@ async function toonVandaag({ plek = null } = {}) {
   const nr = schermNr;
   const titels = await alleTitels();
   if (nr !== schermNr) return;
-  const kop = schermKop('Vandaag', new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }), groet());
+  const kop = schermKop('Vandaag', new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }), '', { balk: true });
   // De allereerste keer: eerst de welkomststappen.
   if (!titels.length && !welkomGedaan()) {
     location.replace('#/welkom');
@@ -1745,7 +1774,7 @@ async function toonFilms() {
   const titels = await alleTitels();
   if (nr !== schermNr) return;
   app.innerHTML = `
-    ${schermKop('Mijn lijst', aantalTekst(titels.length) + ' · films en series')}
+    ${schermKop('Mijn lijst', aantalTekst(titels.length) + ' · films en series', '', { balk: true })}
     <form class="films-zoek" id="films-zoek-form" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
       <input id="films-zoek" type="search" placeholder="Zoek een film of serie" autocomplete="off" enterkeyhint="search" value="${veilig(filmsZoek)}" aria-label="Zoek een film, serie of acteur" />
@@ -3214,7 +3243,7 @@ async function toonSport() {
   if (!tabs.includes(sportTab)) sportTab = 'voetbal';
   const blok = (k, inhoud) => `<section class="sport-blok" data-sport="${k}"${k === sportTab ? '' : ' hidden'}>${inhoud}</section>`;
   app.innerHTML = `
-    ${schermKop('Sport')}
+    ${schermKop('Sport', '', '', { balk: true })}
     <div class="segment ${tabs.length > 4 ? 'sport-tabs-veel' : `sport-tabs-${tabs.length}`}" id="sport-tabs" role="tablist">${tabs
       .map((k) => `<button role="tab" aria-selected="${k === sportTab}" data-tab="${k}">${SPORT_TABS[k]}</button>`)
       .join('')}</div>
@@ -3921,13 +3950,13 @@ async function toonInstellingen({ welkom = null } = {}) {
 
     <section class="blok profiel-blok">
       <div data-groep="naam" class="kaart profiel-kaart">
-        <span class="profiel-letter" id="profiel-letter" aria-hidden="true">${veilig((leesNaam()[0] || '?').toUpperCase())}</span>
+        <a class="profiel-knop" href="#/profiel" aria-label="Je profiel" id="profiel-letter">${avatarHtml('avatar-middel')}</a>
         <label class="profiel-naam">
           <span class="zacht klein-label">Je naam</span>
           <input id="naam-veld" value="${veilig(leesNaam())}" maxlength="40" placeholder="Je voornaam" autocomplete="given-name" />
         </label>
       </div>
-      <p class="zacht onder-kaart uitleg">Alleen op deze telefoon en in je backup. De app gebruikt hem om je te begroeten.</p>
+      <p class="zacht onder-kaart uitleg">Alleen op deze telefoon en in je backup. Hij staat bij je profiel, rechtsboven.</p>
       <p class="label instel-sub">Wat wil je volgen?</p>
       ${appSoortHtml()}
       <p class="zacht onder-kaart uitleg">Wat je niet kiest, verdwijnt uit beeld. Je lijst en keuzes blijven bewaard, ook als je wisselt.</p>
@@ -4429,13 +4458,155 @@ async function toonInstellingen({ welkom = null } = {}) {
 
   document.getElementById('naam-veld').addEventListener('input', (e) => {
     bewaarKeuze('naam', e.target.value.trim());
-    document.getElementById('profiel-letter').textContent = (leesNaam()[0] || '?').toUpperCase();
+    if (!leesProfielFoto()) document.getElementById('profiel-letter').innerHTML = avatarHtml('avatar-middel');
   });
   document.getElementById('welkom-opnieuw').addEventListener('click', () => (location.hash = '#/welkom'));
   document.getElementById('wat-is-nieuw').addEventListener('click', laatWatIsNieuwZien);
 
   if (welkom) richtInAlsWelkomststap(welkom);
   else klapInstellingenIn();
+}
+
+// --- Profiel: je foto, je naam en wat je graag kijkt (zoals in de boekenapp) ---
+
+// Een profielfoto: vierkant uit het midden, 400 bij 400 pixels, als klein plaatje in tekstvorm
+// (zo gaat hij gewoon mee in de backup). Via een gewoon plaatje ingelezen, zodat hij rechtop blijft.
+async function vierkanteFoto(bestand, maat = 400) {
+  const url = URL.createObjectURL(bestand);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const kant = Math.min(img.naturalWidth, img.naturalHeight);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = Math.min(maat, kant);
+    canvas.getContext('2d').drawImage(img, (img.naturalWidth - kant) / 2, (img.naturalHeight - kant) / 2, kant, kant, 0, 0, canvas.width, canvas.height);
+    const tekst = canvas.toDataURL('image/jpeg', 0.85);
+    if (!tekst.startsWith('data:image/jpeg')) throw new Error('Foto niet te lezen');
+    return tekst;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+// Je beste titels: gezien, vier of vijf sterren, de hoogste en meest recente eerst.
+function besteTitels(titels, soortTitel) {
+  return titels
+    .filter((t) => t.soort === soortTitel && t.status === 'Gezien' && (t.sterren || 0) >= 4)
+    .sort((a, b) => (b.sterren || 0) - (a.sterren || 0) || (b.kijkdatum || '').localeCompare(a.kijkdatum || '') || a.titel.localeCompare(b.titel, 'nl'))
+    .slice(0, 15);
+}
+function besteRij(kop, lijst, leeg) {
+  return `<section class="profiel-sectie">
+      <h2 class="vak-kop">${veilig(kop)}</h2>
+      ${
+        lijst.length
+          ? `<ul class="beste-rij">${lijst
+              .map(
+                (t) => `<li><a href="#/titel/${t.id}">${posterHtml(t, 'poster-rij')}<span class="beste-titel">${veilig(t.titel)}</span><span class="beste-sterren" aria-label="${t.sterren} sterren">${'★'.repeat(t.sterren || 0)}</span></a></li>`
+              )
+              .join('')}</ul>`
+          : `<p class="zacht klein">${leeg}</p>`
+      }
+    </section>`;
+}
+function leesKijkprofiel() {
+  try {
+    return localStorage.getItem('kijkprofiel') || '';
+  } catch {
+    return '';
+  }
+}
+
+async function toonProfiel() {
+  const nr = schermNr;
+  const titels = filmsAan() ? await alleTitels() : [];
+  if (nr !== schermNr) return;
+  const gezien = titels.filter((t) => t.status === 'Gezien');
+  const films = gezien.filter((t) => t.soort === 'film').length;
+  const series = gezien.filter((t) => t.soort === 'serie').length;
+  const vijf = gezien.filter((t) => t.sterren === 5).length;
+  const foto = leesProfielFoto();
+  const naam = leesNaam();
+  const volg = sportOpVandaag()
+    ? [voetbalStand(), motorStand(), fietsenStand()].filter((x) => !/^(Nog niets gekozen|Nog niets|Niets gekozen|Geen)/.test(x))
+    : [];
+  app.innerHTML = `
+    <header class="kop">${terugKnop('#/')}</header>
+    <section class="profiel">
+      <div class="profiel-kop">
+        <label class="profiel-foto-kiezen" aria-label="Kies een profielfoto">
+          ${avatarHtml('avatar-groot')}
+          <input type="file" accept="image/*" id="p-foto" hidden />
+        </label>
+        <div class="profiel-wie">
+          <h1 id="profiel-naam-kop">${veilig(naam || 'Mijn profiel')}</h1>
+          ${filmsAan() ? `<p class="zacht">${films === 1 ? '1 film' : `${films} films`} en ${series === 1 ? '1 serie' : `${series} series`} gezien · ${vijf} met vijf sterren</p>` : ''}
+          <div class="foto-knoppen">
+            <label class="link-knop" for="p-foto">${foto ? 'Andere foto' : 'Foto toevoegen'}</label>
+            ${foto ? '<button class="link-knop zacht" id="p-foto-weg">Weghalen</button>' : ''}
+          </div>
+        </div>
+      </div>
+      ${
+        filmsAan()
+          ? besteRij('Mijn beste films', besteTitels(titels, 'film'), 'Geef een film die je zag vier of vijf sterren, dan staat hij hier.') +
+            besteRij('Mijn beste series', besteTitels(titels, 'serie'), 'Geef een serie die je zag vier of vijf sterren, dan staat hij hier.')
+          : ''
+      }
+      ${
+        sportOpVandaag()
+          ? `<section class="profiel-sectie">
+               <h2 class="vak-kop">Wat je volgt</h2>
+               ${volg.length ? `<p class="volg-regel">${volg.map((x) => veilig(x)).join(' · ')}</p>` : '<p class="zacht klein">Nog niets gekozen.</p>'}
+               <a class="stil-link" href="#/instellingen">Aanpassen in Instellingen ›</a>
+             </section>`
+          : ''
+      }
+      <section class="profiel-sectie">
+        <h2 class="vak-kop">Over jou</h2>
+        <label class="veld">Naam<input id="p-naam" value="${veilig(naam)}" maxlength="40" placeholder="Je voornaam" autocomplete="given-name" /></label>
+        <label class="veld">${filmsAan() ? 'Wat kijk je graag?' : 'Wat volg je graag?'}<textarea id="p-kijkprofiel" rows="5" maxlength="2000" placeholder="${filmsAan() ? 'Bijvoorbeeld: spannende series uit Scandinavië, films van Christopher Nolan, sportdocumentaires' : 'Bijvoorbeeld: Feyenoord, de klassiekers en de Formule 1'}">${veilig(leesKijkprofiel())}</textarea></label>
+        <p class="zacht klein" id="p-opgeslagen">Alleen op deze telefoon en in je backup.</p>
+      </section>
+    </section>`;
+  const opgeslagen = document.getElementById('p-opgeslagen');
+  let timer;
+  const bewaar = () => {
+    clearTimeout(timer);
+    bewaarKeuze('naam', document.getElementById('p-naam').value.trim());
+    bewaarKeuze('kijkprofiel', document.getElementById('p-kijkprofiel').value.trim());
+    document.getElementById('profiel-naam-kop').textContent = leesNaam() || 'Mijn profiel';
+    opgeslagen.textContent = 'Opgeslagen';
+  };
+  for (const id of ['p-naam', 'p-kijkprofiel']) {
+    const veld = document.getElementById(id);
+    veld.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(bewaar, 600);
+    });
+    veld.addEventListener('blur', bewaar);
+  }
+  document.getElementById('p-foto').addEventListener('change', async (e) => {
+    const bestand = e.target.files?.[0];
+    if (!bestand) return;
+    try {
+      bewaarKeuze('profielFoto', await vierkanteFoto(bestand));
+    } catch {
+      melding('Deze foto kan ik niet lezen. Kies een andere.');
+      return;
+    }
+    melding('Profielfoto bewaard');
+    toonProfiel();
+  });
+  document.getElementById('p-foto-weg')?.addEventListener('click', () => {
+    try {
+      localStorage.removeItem('profielFoto');
+    } catch {
+      // Geen opslag: dan blijft hij staan.
+    }
+    toonProfiel();
+  });
 }
 
 // --- Welkom: de eerste keer de app in een paar stappen op jou instellen ---
@@ -4540,7 +4711,7 @@ function toonWelkom(id) {
       <h1>Welkom bij Spotlight</h1>
       <p>Je films, series en sport, rustig op één plek. In een paar korte stappen stel je de app op jou in.</p>
       <label class="veld">Hoe heet je?<input id="welkom-naam" value="${veilig(leesNaam())}" maxlength="40" placeholder="Je voornaam" autocomplete="given-name" enterkeyhint="next" /></label>
-      <p class="zacht klein">Je naam blijft op deze telefoon. De app gebruikt hem alleen om je te begroeten.</p>
+      <p class="zacht klein">Je naam blijft op deze telefoon. Hij staat bij je profiel, rechtsboven.</p>
       <button class="hoofdknop" id="welkom-verder">Verder</button>
       <p class="welkom-onder"><a href="#/instellingen/backup">Ik heb een backup</a> · <button class="link-knop" id="welkom-later">Later instellen</button></p>
     </section>`;
@@ -4700,7 +4871,7 @@ async function route() {
   if (location.hash === '#/sport' && !sportOpVandaag()) history.replaceState(null, '', '#/');
   if (['#/films', '#/ontdekken', '#/opmaat'].includes(location.hash) && !filmsAan()) history.replaceState(null, '', '#/');
   const plek =
-    { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen' }[location.hash] || (standCode ? 'stand' : titelId || acteurId ? 'films' : 'vandaag');
+    { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen', '#/profiel': 'profiel' }[location.hash] || (standCode ? 'stand' : titelId || acteurId ? 'films' : 'vandaag');
   document.querySelectorAll('.balk a').forEach((a) => a.classList.toggle('actief', a.dataset.plek === (['ontdekken', 'opmaat'].includes(plek) ? 'films' : plek === 'stand' ? 'sport' : plek)));
   // Naar een ander tabblad onderin: een openstaande zoekterm vergeten, zodat je bij terugkomen je lijst ziet.
   // (Een titel of acteur openen vanuit het zoeken hoort bij Mijn lijst; dan blijft hij staan.)
@@ -4709,6 +4880,7 @@ async function route() {
     laatsteZoekterm = '';
   }
   if (welkomStap) toonWelkom(welkomStap[1] ?? 'naam');
+  else if (location.hash === '#/profiel') toonProfiel();
   else if (plek === 'instellingen') toonInstellingen().then(() => location.hash === '#/instellingen/backup' && document.getElementById('backup-blok')?.scrollIntoView());
   else if (plek === 'sport') toonSport();
   else if (plek === 'week') toonWeek();
