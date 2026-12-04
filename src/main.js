@@ -4274,6 +4274,7 @@ async function toonInstellingen({ welkom = null } = {}) {
   document.getElementById('wat-is-nieuw').addEventListener('click', laatWatIsNieuwZien);
 
   if (welkom) richtInAlsWelkomststap(welkom);
+  else klapInstellingenIn();
 }
 
 // --- Welkom: de eerste keer de app in een paar stappen op jou instellen ---
@@ -4391,6 +4392,56 @@ function toonWelkom(id) {
 }
 
 // Laat van Instellingen alleen de onderdelen van deze stap zien, met een kop en Verder.
+// Instellingen: elk blok (Vandaag, Kijken, Sport, …) in en uit te klappen met een tik op de kop.
+// Standaard ingeklapt, zodat je in één oogopslag alles ziet; wat je openklapt, onthoudt de telefoon.
+function leesOpenBlokken() {
+  try {
+    const d = JSON.parse(localStorage.getItem('instellingenOpen') || '[]');
+    return Array.isArray(d) ? d : [];
+  } catch {
+    return [];
+  }
+}
+function klapInstellingenIn() {
+  const open = new Set(leesOpenBlokken());
+  // Via 'Backup maken' (of 'Ik heb een backup') binnenkomen: dat blok gaat open.
+  if (location.hash === '#/instellingen/backup') open.add('Backup');
+  for (const blok of app.querySelectorAll('.instellingen > section.blok')) {
+    const kop = blok.querySelector(':scope > h2');
+    if (!kop) continue;
+    const naam = kop.textContent.trim();
+    const id = `blok-${naam.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+    const inhoud = document.createElement('div');
+    inhoud.className = 'blok-inhoud';
+    inhoud.id = id;
+    inhoud.append(...[...blok.childNodes].filter((n) => n !== kop));
+    blok.append(inhoud);
+    const knop = document.createElement('button');
+    knop.className = 'blok-klap';
+    knop.setAttribute('aria-controls', id);
+    knop.innerHTML = `<span>${veilig(naam)}</span><span class="blok-klap-pijl" aria-hidden="true">›</span>`;
+    kop.replaceChildren(knop);
+    const zet = (aan) => {
+      knop.setAttribute('aria-expanded', String(aan));
+      inhoud.hidden = !aan;
+      blok.classList.toggle('is-open', aan);
+    };
+    zet(open.has(naam));
+    knop.addEventListener('click', () => {
+      const aan = knop.getAttribute('aria-expanded') !== 'true';
+      zet(aan);
+      const lijst = new Set(leesOpenBlokken());
+      if (aan) lijst.add(naam);
+      else lijst.delete(naam);
+      try {
+        localStorage.setItem('instellingenOpen', JSON.stringify([...lijst]));
+      } catch {
+        // Geen opslag: dan alleen voor nu.
+      }
+    });
+  }
+}
+
 function richtInAlsWelkomststap(stap) {
   const groepen = stap.groepen.map((g) => app.querySelector(`[data-groep="${g}"]`)).filter(Boolean);
   for (const details of app.querySelectorAll('[data-groep] details.uitklap')) {

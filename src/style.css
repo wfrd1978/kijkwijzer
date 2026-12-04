@@ -1222,3 +1222,13 @@ html.wn-open, html.wn-open body { overflow: hidden; }
 .wn-kop i { width: 46px; height: 46px; border-radius: 10px; background: rgb(255 255 255 / 0.3); }
 .wn-kop.kort span { max-width: 60%; }
 @media (prefers-reduced-motion: reduce) { .wn-laag, .wn-venster, .wn-opgetild { animation: none; } }
+
+/* Instellingen: blokken in- en uitklappen */
+.instellingen .blok > h2 { margin: 0; }
+.blok-klap { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--vlak); color: var(--tekst); font: inherit; font-family: var(--kop); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; cursor: pointer; }
+.blok-klap-pijl { font-size: 1.5rem; line-height: 1; color: var(--zacht); transition: transform 0.2s; }
+.blok.is-open .blok-klap { background: transparent; padding-left: 4px; }
+.blok.is-open .blok-klap-pijl { transform: rotate(90deg); color: var(--accent); }
+.blok-inhoud { padding-top: 10px; }
+.instellingen .blok + .blok { margin-top: 10px; }
+.instellingen .profiel-blok + .blok { margin-top: 22px; }
