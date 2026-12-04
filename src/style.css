@@ -1259,3 +1259,22 @@ html.wn-open, html.wn-open body { overflow: hidden; }
 .later-regel strong { color: var(--tekst); }
 .later-regel a { color: var(--accent); text-decoration: none; margin-left: 4px; }
 .beker-score small { font-weight: 500; font-size: 0.7em; opacity: 0.75; }
+
+/* --- Soort app: drie grote keuzes (Instellingen en welkomststappen) --- */
+.app-soort { display: grid; gap: 8px; margin-top: 6px; }
+.soort-optie { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border-radius: 14px; border: 2px solid transparent; background: var(--vlak); color: var(--tekst); text-align: left; font: inherit; cursor: pointer; }
+.soort-optie.actief { border-color: var(--accent); background: var(--accent-zacht); }
+.soort-optie:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.soort-icoon { flex: none; width: 44px; height: 44px; border-radius: 11px; background: var(--bg); display: grid; place-items: center; }
+.soort-icoon svg { width: 26px; height: 26px; }
+.soort-icoon .vlak { fill: var(--tekst); }
+.soort-icoon .lijn { fill: none; stroke: var(--tekst); stroke-width: 2.4; stroke-linecap: round; }
+.soort-icoon .lijn.rood { stroke: var(--accent); }
+.soort-icoon .lijn.donker { stroke: var(--bg); }
+.soort-icoon .stip { fill: var(--accent); }
+.soort-wat { flex: 1; display: grid; gap: 2px; }
+.soort-wat b { font-family: var(--kop); font-size: 1.35rem; font-weight: 800; text-transform: uppercase; line-height: 1; letter-spacing: 0.01em; }
+.soort-wat small { color: var(--zacht); font-size: 0.85rem; }
+.soort-vink { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--lijn); }
+.soort-optie.actief .soort-vink { border-color: var(--accent); background: var(--accent) radial-gradient(circle, var(--accent-tekst) 0 3px, transparent 3.5px); }
+.welkom-soort .app-soort { margin: 20px 0 8px; }

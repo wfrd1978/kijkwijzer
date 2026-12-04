@@ -909,7 +909,7 @@ async function weekHtml(titels, stand) {
   // In het weekoverzicht bij de Formule 1 alleen wat telt: kwalificatie, sprint en race.
   // Sport volgen uit: dan geen sport in de week.
   const metSport = sportOpVandaag();
-  const items = (await agendaItems(titels, stand, dagen, { sport: metSport })).filter((x) => (x.soort === 'f1' ? !isTraining(x.sessie) : x.soort === 'motor' ? /^(Race|Sprintrace)/.test(x.sessie) : true));
+  const items = (await agendaItems(filmsAan() ? titels : [], stand, dagen, { sport: metSport })).filter((x) => (x.soort === 'f1' ? !isTraining(x.sessie) : x.soort === 'motor' ? /^(Race|Sprintrace)/.test(x.sessie) : true));
   const voorbij = dagen.filter((d) => d < vandaag());
   const telling = [
     [items.filter((x) => x.soort === 'voetbal' || x.soort === 'oranje').length, 'wedstrijd', 'wedstrijden'],
@@ -937,7 +937,7 @@ async function weekHtml(titels, stand) {
   return `
     ${telling.length ? `<div class="week-telling">${telling.map(([n, een, meer]) => `<span><strong>${n}</strong> ${n === 1 ? een : meer}</span>`).join('')}</div>` : ''}
     ${kaarten.join('')}
-    ${metSport ? '' : '<p class="bron">Sport staat uit; aanzetten kan in Instellingen.</p>'}`;
+    ${metSport ? '' : '<p class="bron">Je hebt gekozen voor Films &amp; series. Sport erbij? Kies Alles in Instellingen.</p>'}`;
 }
 
 // --- Deze week: eigen scherm, maandag tot en met zondag ---
@@ -962,7 +962,7 @@ async function toonWeek() {
   if (nr !== schermNr) return;
   document.getElementById('week').innerHTML = html;
   // Daarna (hooguit één keer per dag) de afleveringen bijwerken en de week opnieuw tekenen.
-  if (!leesSleutel()) return;
+  if (!leesSleutel() || !filmsAan()) return;
   const stand = await werkAfleveringenBij(titels, vandaag(), haalAfleveringen);
   await werkSeizoenenBij(titels, stand);
   if (nr === schermNr) document.getElementById('week').innerHTML = await weekHtml(titels, stand);
@@ -988,23 +988,45 @@ function nieuwVoorJouHtml(tips) {
     .join('')}</ul>`;
 }
 
-// Sport volgen aan of uit (in Instellingen, bij Sport). Uit: nergens sport in de app (geen Sport-knop,
-// niets op Vandaag en in Deze week, niets ophalen), en op Vandaag kijktips op die plek.
-const sportOpVandaag = () => onthoud('vandaagSport', 'aan', ['aan', 'uit']) === 'aan';
+// Soort app: Alles, alleen Films & series, of alleen Sport. Gekozen in de welkomststappen en bovenaan
+// Instellingen. Wat je niet kiest, verdwijnt uit beeld (knoppen, blokken, instellingen); je gegevens blijven.
+// Nog niet gekozen: afgeleid van de oude schakelaar Sport volgen (uit = Films & series).
+const APP_SOORTEN = {
+  alles: { naam: 'Alles', uitleg: 'Films, series én sport' },
+  films: { naam: 'Films & series', uitleg: 'Je lijst, tips en waar je kijkt' },
+  sport: { naam: 'Sport', uitleg: "Schema's, standen en nieuws" },
+};
+function appSoort() {
+  const gekozen = onthoud('appSoort', '', Object.keys(APP_SOORTEN));
+  if (gekozen) return gekozen;
+  return onthoud('vandaagSport', 'aan', ['aan', 'uit']) === 'uit' ? 'films' : 'alles';
+}
+function zetAppSoort(waarde) {
+  bewaarKeuze('appSoort', waarde);
+  // De oude schakelaar loopt mee, zodat een oudere backup of versie hetzelfde ziet.
+  bewaarKeuze('vandaagSport', waarde === 'films' ? 'uit' : 'aan');
+}
+const sportOpVandaag = () => appSoort() !== 'films';
+const filmsAan = () => appSoort() !== 'sport';
+// De knoppen onderin volgen de soort app.
+function zetBalk() {
+  document.querySelector('.balk a[data-plek="sport"]')?.toggleAttribute('hidden', !sportOpVandaag());
+  document.querySelector('.balk a[data-plek="films"]')?.toggleAttribute('hidden', !filmsAan());
+}
 const sportnieuwsAan = () => onthoud('sportnieuws', 'aan', ['aan', 'uit']) === 'aan';
 
 // --- Vandaag inrichten: welke blokken je ziet, en in welke volgorde ---
 // Bewaard op de telefoon (en in de backup) als [{ id, aan }]. Niets ingericht: de vaste volgorde,
 // waarin Vanavond op de NPO omhoog schuift als er vandaag geen sport is.
 const VANDAAG_BLOKKEN = [
-  { id: 'verder', naam: 'Verder kijken', uitleg: 'Series waar je mee bezig bent' },
-  { id: 'afleveringen', naam: 'Nieuwe afleveringen', uitleg: 'Van series op je lijst' },
+  { id: 'verder', naam: 'Verder kijken', uitleg: 'Series waar je mee bezig bent', films: true },
+  { id: 'afleveringen', naam: 'Nieuwe afleveringen', uitleg: 'Van series op je lijst', films: true },
   { id: 'sport', naam: 'Sport vandaag', uitleg: 'Wedstrijden, races en koersen die je volgt', sport: true },
   { id: 'sportnieuws', naam: 'Sportnieuws', uitleg: 'Koppen van NOS Sport', sport: true },
-  { id: 'kijktips', naam: 'Kijktips', uitleg: 'Uit je lijst, bij jouw diensten', sleutel: true },
-  { id: 'npo', naam: 'Vanavond op de NPO', uitleg: 'Tips voor vanavond, en nieuw op NPO Plus' },
+  { id: 'kijktips', naam: 'Kijktips', uitleg: 'Uit je lijst, bij jouw diensten', sleutel: true, films: true },
+  { id: 'npo', naam: 'Vanavond op de NPO', uitleg: 'Tips voor vanavond, en nieuw op NPO Plus', films: true },
   { id: 'stand', naam: 'De stand', uitleg: 'Top drie van je competities', sport: true },
-  { id: 'nieuw', naam: 'Nieuw voor jou', uitleg: 'Elke dag een nieuwe film of serie', sleutel: true },
+  { id: 'nieuw', naam: 'Nieuw voor jou', uitleg: 'Elke dag een nieuwe film of serie', sleutel: true, films: true },
 ];
 function leesVandaagIndeling() {
   try {
@@ -1027,7 +1049,7 @@ function vandaagIndeling() {
 }
 const blokAan = (id) => vandaagIndeling().find((b) => b.id === id)?.aan !== false;
 // Alleen de blokken die er voor jou kunnen zijn (sportblokken alleen als je sport volgt, enz.).
-const beschikbareBlokken = () => vandaagIndeling().filter((b) => (!b.sport || sportOpVandaag()) && (!b.sleutel || leesSleutel()));
+const beschikbareBlokken = () => vandaagIndeling().filter((b) => (!b.sport || sportOpVandaag()) && (!b.films || filmsAan()) && (!b.sleutel || leesSleutel()));
 function bewaarVandaagIndeling(lijst) {
   const sn = lijst.find((b) => b.id === 'sportnieuws');
   if (sn) bewaarKeuze('sportnieuws', sn.aan ? 'aan' : 'uit');
@@ -1207,7 +1229,7 @@ async function toonVandaag({ plek = null } = {}) {
     location.replace('#/welkom');
     return;
   }
-  if (!leesSleutel() && !titels.length) {
+  if (filmsAan() && !leesSleutel() && !titels.length) {
     app.innerHTML = `
       ${kop}
       <section class="welkom">
@@ -1224,7 +1246,7 @@ async function toonVandaag({ plek = null } = {}) {
     ${kop}
     ${titels.length && moetHerinneren(titels.length) ? herinneringHtml() : ''}
     ${
-      titels.length
+      titels.length || !filmsAan()
         ? ''
         : '<section class="welkom"><p class="zacht">Je lijst is nog leeg. Zoek een film of serie om te beginnen.</p><a class="hoofdknop" href="#/films">Zoek een titel</a></section>'
     }
@@ -1269,7 +1291,7 @@ async function toonVandaag({ plek = null } = {}) {
         : ''
     }
     </div>
-    ${nieuwHtml(titels)}
+    ${filmsAan() ? nieuwHtml(titels) : ''}
     <div class="inrichten-onder">
       <button class="stil-link" id="inrichten-knop" aria-expanded="${vandaagInrichtenOpen}">${vandaagInrichtenOpen ? 'Klaar met inrichten' : 'Vandaag inrichten ›'}</button>
       <div class="kaart inrichten-vak" id="inrichten"${vandaagInrichtenOpen ? '' : ' hidden'}>
@@ -1285,7 +1307,7 @@ async function toonVandaag({ plek = null } = {}) {
   for (const b of vandaagIndeling()) {
     const sectie = document.getElementById(SECTIE[b.id]);
     if (!sectie) continue;
-    if (!b.aan) sectie.remove();
+    if (!b.aan || (b.films && !filmsAan())) sectie.remove();
     else if (ingericht) blokVak.append(sectie);
   }
   document.getElementById('inrichten-knop').addEventListener('click', () => {
@@ -1355,7 +1377,7 @@ async function toonVandaag({ plek = null } = {}) {
   };
   // Kijktips en Nieuw voor jou na elkaar: ze delen de genres van je smaak.
   const tipsBlokken = async () => {
-    if (!leesSleutel() || !eigen.length) return;
+    if (!leesSleutel() || !eigen.length || !filmsAan()) return;
     if (document.getElementById('kijktips')) {
       const tips = await kijktipsVanDag({ titels, diensten: eigen, dag: vandaag(), haalGenres, haalTop: haalTopOpDiensten }).catch(() => []);
       if (nr === schermNr && tips.length) {
@@ -1437,7 +1459,7 @@ async function toonVandaag({ plek = null } = {}) {
     if (bron) bron.textContent = "Foto's: Wikimedia Commons";
   };
   const afleveringenBlok = async () => {
-    if (!leesSleutel()) return;
+    if (!leesSleutel() || !filmsAan()) return;
     const stand = await werkAfleveringenBij(titels, vandaag(), haalAfleveringen);
     await werkSeizoenenBij(titels, stand);
     if (nr !== schermNr) return;
@@ -3788,8 +3810,37 @@ function tvStand(soort) {
   return soort === 'genres' ? v.map((k) => TV_GENRES[k].naam).join(', ') : v.join(', ');
 }
 
-function sportStand() {
-  return sportOpVandaag() ? 'Op Vandaag, in Deze week en onderin' : 'Uit: nergens sport, wel extra kijktips';
+// De drie soorten app als grote keuzes, met een eigen beeldje (ook in de welkomststappen).
+const SOORT_ICOON = {
+  alles: '<svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="13" height="16" rx="2" class="vlak"/><circle cx="19" cy="13" r="5.5" class="lijn rood"/></svg>',
+  films: '<svg viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="3" width="16" height="20" rx="2" class="vlak"/><path d="M9 8h8" class="lijn donker"/></svg>',
+  sport: '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="9" class="lijn"/><path d="M13 4v18" class="lijn"/><circle cx="13" cy="13" r="2.6" class="stip"/></svg>',
+};
+function appSoortHtml() {
+  const nu = appSoort();
+  return `<div class="app-soort" data-groep="soort" role="radiogroup" aria-label="Soort app">${Object.entries(APP_SOORTEN)
+    .map(
+      ([k, x]) => `<button class="soort-optie${k === nu ? ' actief' : ''}" data-app-soort="${k}" role="radio" aria-checked="${k === nu}">
+        <span class="soort-icoon">${SOORT_ICOON[k]}</span>
+        <span class="soort-wat"><b>${veilig(x.naam)}</b><small>${veilig(x.uitleg)}</small></span>
+        <i class="soort-vink" aria-hidden="true"></i>
+      </button>`
+    )
+    .join('')}</div>`;
+}
+function koppelAppSoort(vak, naWijziging) {
+  vak?.addEventListener('click', (e) => {
+    const knop = e.target.closest('[data-app-soort]');
+    if (!knop || knop.dataset.appSoort === appSoort()) return;
+    zetAppSoort(knop.dataset.appSoort);
+    for (const k of vak.querySelectorAll('[data-app-soort]')) {
+      k.classList.toggle('actief', k === knop);
+      k.setAttribute('aria-checked', String(k === knop));
+    }
+    zetBalk();
+    if (sportOpVandaag()) werkExtraWedstrijdenBij();
+    naWijziging?.();
+  });
 }
 
 function fietsenStand() {
@@ -3822,7 +3873,7 @@ async function toonInstellingen({ welkom = null } = {}) {
   app.innerHTML = `
     <header class="kop">${terugKnop('#/')}</header>
     <header class="kop"><h1>Instellingen</h1></header>
-    <div class="instellingen${sleutel ? '' : ' zonder-sleutel'}">
+    <div class="instellingen${sleutel || !filmsAan() ? '' : ' zonder-sleutel'}">
 
     <section class="blok profiel-blok">
       <div data-groep="naam" class="kaart profiel-kaart">
@@ -3833,6 +3884,9 @@ async function toonInstellingen({ welkom = null } = {}) {
         </label>
       </div>
       <p class="zacht onder-kaart uitleg">Alleen op deze telefoon en in je backup. De app gebruikt hem om je te begroeten.</p>
+      <p class="label instel-sub">Wat wil je volgen?</p>
+      ${appSoortHtml()}
+      <p class="zacht onder-kaart uitleg">Wat je niet kiest, verdwijnt uit beeld. Je lijst en keuzes blijven bewaard, ook als je wisselt.</p>
     </section>
 
     <section class="blok">
@@ -3841,7 +3895,7 @@ async function toonInstellingen({ welkom = null } = {}) {
       <p class="zacht onder-kaart uitleg">Welke blokken je op Vandaag ziet, en in welke volgorde. Dit kan ook onderaan Vandaag zelf.</p>
     </section>
 
-    <section class="blok">
+    <section class="blok"${filmsAan() ? '' : ' hidden'}>
       <h2>Kijken</h2>
       <div class="kaart">
       <div data-groep="diensten">
@@ -3874,16 +3928,9 @@ async function toonInstellingen({ welkom = null } = {}) {
       </div>
     </section>
 
-    <section class="blok">
+    <section class="blok"${sportOpVandaag() ? '' : ' hidden'}>
       <h2>Sport</h2>
       <div class="kaart">
-      <div data-groep="sportvandaag" class="rij">
-        <span><span class="rij-kop">Sport volgen</span><span class="zacht rij-stand uitleg" id="sport-stand">${sportStand()}</span></span>
-        <div class="keuzes schakelaar" id="vandaag-sport">
-          <button class="keuze${sportOpVandaag() ? ' actief' : ''}" data-sport="aan">Aan</button>
-          <button class="keuze${sportOpVandaag() ? '' : ' actief'}" data-sport="uit">Uit</button>
-        </div>
-      </div>
       <div data-groep="sportnieuws" class="rij">
         <span><span class="rij-kop">Sportnieuws</span></span>
         <div class="keuzes schakelaar" id="sportnieuws-keuze">
@@ -3999,7 +4046,7 @@ async function toonInstellingen({ welkom = null } = {}) {
 
     <section class="blok">
       <h2>Sleutel &amp; over</h2>
-      <div class="kaart kaart-ruim">
+      <div class="kaart kaart-ruim"${filmsAan() || location.hash.startsWith('#/welkom') ? '' : ' hidden'}>
       <div data-groep="sleutel">
       ${
         sleutel
@@ -4169,15 +4216,10 @@ async function toonInstellingen({ welkom = null } = {}) {
     document.querySelectorAll('#live-standen .keuze').forEach((k) => k.classList.toggle('actief', k === knop));
   });
 
-  document.getElementById('vandaag-sport').addEventListener('click', (e) => {
-    const knop = e.target.closest('[data-sport]');
-    if (!knop) return;
-    bewaarKeuze('vandaagSport', knop.dataset.sport);
-    document.querySelectorAll('#vandaag-sport .keuze').forEach((k) => k.classList.toggle('actief', k === knop));
-    inrichtVak.innerHTML = inrichtenHtml();
-    document.getElementById('sport-stand').textContent = sportStand();
-    document.querySelector('.balk a[data-plek="sport"]')?.toggleAttribute('hidden', !sportOpVandaag());
-    if (sportOpVandaag()) werkExtraWedstrijdenBij();
+  // Andere soort app: Instellingen opnieuw opbouwen, zodat alleen de passende blokken er staan.
+  koppelAppSoort(app.querySelector('.instellingen .app-soort'), () => {
+    const plek = window.scrollY;
+    toonInstellingen().then(() => window.scrollTo(0, plek));
   });
 
   document.getElementById('weergave').addEventListener('click', (e) => {
@@ -4370,23 +4412,24 @@ async function toonInstellingen({ welkom = null } = {}) {
 const WELKOM_STAPPEN = [
   { id: 'naam' },
   {
+    id: 'soort',
+    titel: 'Wat wil je volgen?',
+    uitleg: 'De app richt zich daarnaar: wat je niet kiest, zie je niet. Je kunt dit altijd veranderen in Instellingen.',
+    eigen: welkomSoort,
+  },
+  {
     id: 'sleutel',
     titel: 'Je sleutel voor films en series',
     uitleg: 'Titels, posters en waar je iets kunt kijken komen van TMDB, een gratis filmdatabase.',
     groepen: ['sleutel'],
-    nodig: () => welkomZonderSleutel,
+    nodig: () => welkomZonderSleutel && filmsAan(),
   },
   {
     id: 'diensten',
     titel: 'Welke streamingdiensten heb je?',
     uitleg: 'Tik aan wat je hebt. Dan zie je bij elke film en serie meteen of je hem kunt kijken, en krijg je tips die bij jou te zien zijn.',
     eigen: welkomDiensten,
-  },
-  {
-    id: 'sport',
-    titel: 'Volg je sport?',
-    uitleg: 'Dan zie je op Vandaag welke wedstrijden, races en koersen er zijn, en waar je ze kunt kijken. Zo niet, dan staan daar kijktips.',
-    eigen: welkomSportVraag,
+    nodig: () => filmsAan(),
   },
   {
     id: 'sportzenders',
@@ -4402,6 +4445,7 @@ const WELKOM_STAPPEN = [
     uitleg: 'Daaruit kiest de app elke avond een paar tips voor Vanavond op de NPO. Kies er een paar, of ga gewoon verder.',
     groepen: ['tv'],
     open: ['tv-genres-uitklap'],
+    nodig: () => filmsAan(),
   },
   { id: 'klaar' },
 ];
@@ -4448,10 +4492,10 @@ function toonWelkom(id) {
     app.innerHTML = `
       <section class="welkom-stap welkom-klaar">
         <h1>${naam ? `Klaar, ${veilig(naam)}!` : 'Klaar!'}</h1>
-        <p>Kijkwijzer staat op jou ingesteld. Zoek je eerste film of serie, of kijk wat er vandaag is.</p>
+        <p>${filmsAan() ? 'Kijkwijzer staat op jou ingesteld. Zoek je eerste film of serie, of kijk wat er vandaag is.' : 'Kijkwijzer staat op jou ingesteld. Kijk wat er vandaag is, of bekijk het hele schema in Sport.'}</p>
         <p class="zacht">Alles wat je net koos, pas je later aan via het tandwiel rechtsboven.</p>
-        <a class="hoofdknop" href="#/films" id="welkom-zoek">Zoek een film of serie</a>
-        <button class="tweede-knop" id="welkom-vandaag">Naar Vandaag</button>
+        ${filmsAan() ? '<a class="hoofdknop" href="#/films" id="welkom-zoek">Zoek een film of serie</a>' : ''}
+        <button class="${filmsAan() ? 'tweede-knop' : 'hoofdknop'}" id="welkom-vandaag">Naar Vandaag</button>
       </section>`;
     bewaarKeuze('welkomKlaar', 'ja');
     markeerWatIsNieuw();
@@ -4584,19 +4628,16 @@ async function welkomDiensten(kader, nr) {
   });
 }
 
-// Eén vraag: ja of nee. Bij nee slaat de app de sportvragen over.
-function welkomSportVraag(kader) {
-  kader.querySelector('.welkom-groepen').outerHTML = `
-    <div class="welkom-antwoord">
-      <button class="hoofdknop" data-antwoord="aan">Ja, graag</button>
-      <button class="tweede-knop" data-antwoord="uit">Nee, niet zo</button>
-    </div>`;
-  kader.querySelector('#welkom-verder').remove();
-  kader.querySelector('.welkom-antwoord').addEventListener('click', (e) => {
-    const knop = e.target.closest('[data-antwoord]');
-    if (!knop) return;
-    bewaarKeuze('vandaagSport', knop.dataset.antwoord);
-    location.hash = welkomVolgende('sport');
+// Soort app: drie grote keuzes. De stappen hierna (en de teller) passen zich meteen aan.
+function welkomSoort(kader) {
+  const vak = kader.querySelector('.welkom-groepen');
+  vak.outerHTML = appSoortHtml();
+  const keuze = kader.querySelector('.app-soort');
+  // Nog nooit gekozen: dan geldt Alles, en dat staat dan ook echt vast.
+  if (!onthoud('appSoort', '', Object.keys(APP_SOORTEN))) zetAppSoort(appSoort());
+  koppelAppSoort(keuze, () => {
+    toonWelkom('soort');
+    document.querySelector(`[data-app-soort="${appSoort()}"]`)?.focus();
   });
 }
 
@@ -4618,9 +4659,10 @@ async function route() {
   document.body.classList.toggle('welkom-modus', Boolean(welkomStap));
   // Oude adressen (van voor de nieuwe indeling) komen uit bij Mijn lijst.
   if (location.hash === '#/zoek') history.replaceState(null, '', '#/films');
-  // Sport uit: dan nergens sport, behalve in Instellingen (daar zet je het weer aan).
-  document.querySelector('.balk a[data-plek="sport"]')?.toggleAttribute('hidden', !sportOpVandaag());
+  // Wat niet bij je soort app hoort, is nergens te zien (behalve in Instellingen, waar je wisselt).
+  zetBalk();
   if (location.hash === '#/sport' && !sportOpVandaag()) history.replaceState(null, '', '#/');
+  if (['#/films', '#/ontdekken', '#/opmaat'].includes(location.hash) && !filmsAan()) history.replaceState(null, '', '#/');
   const plek =
     { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen' }[location.hash] || (standCode ? 'stand' : titelId || acteurId ? 'films' : 'vandaag');
   document.querySelectorAll('.balk a').forEach((a) => a.classList.toggle('actief', a.dataset.plek === (['ontdekken', 'opmaat'].includes(plek) ? 'films' : plek === 'stand' ? 'sport' : plek)));
