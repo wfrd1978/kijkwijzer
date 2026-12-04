@@ -36,6 +36,20 @@ import {
 
 const app = document.getElementById('app');
 
+// Openingsscherm (in index.html): weg zodra het is uitgespeeld, of meteen bij een tik.
+const opening = document.getElementById('opening');
+if (opening) {
+  // De bundel richten op het midden van dit scherm (waar de naam staat), en net zo lang maken.
+  const [b, h] = [innerWidth, innerHeight * 0.47];
+  const midden = (Math.atan2(h, b / 2) * 180) / Math.PI;
+  opening.style.setProperty('--bundel-hoek', `${(midden - 18).toFixed(1)}deg`); // de bundel loopt schuin; zo valt hij op de naam
+  opening.style.setProperty('--bundel-lengte', `${Math.round(Math.hypot(b / 2, h) * 1.12)}px`);
+  const weg = () => opening.remove();
+  opening.addEventListener('animationend', (e) => e.target === opening && weg());
+  opening.addEventListener('click', weg);
+  setTimeout(weg, 3500); // voor de zekerheid, als een animatie niet afloopt
+}
+
 // Elk verzoek van de app krijgt hooguit 12 seconden. Een trage bron geeft dan een gewone fout
 // (en het blok blijft weg of toont een melding) in plaats van eeuwig 'Ophalen…'.
 if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
@@ -3939,13 +3953,13 @@ async function toonInstellingen({ welkom = null } = {}) {
                <button class="tweede-knop" id="sleutel-test">Test de sleutel</button>
                <button class="link-knop" id="sleutel-weg">Verwijderen</button>
              </div>`
-          : `<p>Kijkwijzer haalt titels, posters en waar je iets kunt kijken op bij TMDB, een gratis filmdatabase. Daarvoor heb je een eigen, gratis sleutel nodig. Dat is eenmalig ongeveer vijf minuten werk.</p>
+          : `<p>Spotlight haalt titels, posters en waar je iets kunt kijken op bij TMDB, een gratis filmdatabase. Daarvoor heb je een eigen, gratis sleutel nodig. Dat is eenmalig ongeveer vijf minuten werk.</p>
              <details class="uitklap stappen" open>
                <summary><span class="uitklap-kop">Zo vraag je de sleutel aan</span></summary>
                <ol>
                  <li>Maak een gratis account op <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener noreferrer">themoviedb.org</a> en bevestig je e-mailadres.</li>
                  <li>Ga naar <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">Instellingen → API</a> en kies <b>Een API-sleutel aanvragen</b> (Create / Request an API key) en dan <b>Developer</b>.</li>
-                 <li>Vul het formulier in. Gebruik: <b>persoonlijk</b>. Naam van de app: <b>Kijkwijzer</b>. Adres: <b>${veilig(location.origin + import.meta.env.BASE_URL)}</b>. Omschrijving: <b>Mijn eigen kijklijst</b>.</li>
+                 <li>Vul het formulier in. Gebruik: <b>persoonlijk</b>. Naam van de app: <b>Spotlight</b>. Adres: <b>${veilig(location.origin + import.meta.env.BASE_URL)}</b>. Omschrijving: <b>Mijn eigen kijklijst</b>.</li>
                  <li>Kopieer daarna op dezelfde pagina het <b>API Read Access Token</b> (een lange tekst die begint met eyJ) en plak het hieronder.</li>
                </ol>
              </details>
@@ -4509,7 +4523,7 @@ function toonWelkom(id) {
     app.innerHTML = `
       <section class="welkom-stap welkom-klaar">
         <h1>${naam ? `Klaar, ${veilig(naam)}!` : 'Klaar!'}</h1>
-        <p>${filmsAan() ? 'Kijkwijzer staat op jou ingesteld. Zoek je eerste film of serie, of kijk wat er vandaag is.' : 'Kijkwijzer staat op jou ingesteld. Kijk wat er vandaag is, of bekijk het hele schema in Sport.'}</p>
+        <p>${filmsAan() ? 'Spotlight staat op jou ingesteld. Zoek je eerste film of serie, of kijk wat er vandaag is.' : 'Spotlight staat op jou ingesteld. Kijk wat er vandaag is, of bekijk het hele schema in Sport.'}</p>
         <p class="zacht">Alles wat je net koos, pas je later aan via het tandwiel rechtsboven.</p>
         ${filmsAan() ? '<a class="hoofdknop" href="#/films" id="welkom-zoek">Zoek een film of serie</a>' : ''}
         <button class="${filmsAan() ? 'tweede-knop' : 'hoofdknop'}" id="welkom-vandaag">Naar Vandaag</button>
@@ -4523,7 +4537,7 @@ function toonWelkom(id) {
   app.innerHTML = `
     <section class="welkom-stap">
       ${welkomTeller('naam')}
-      <h1>Welkom bij Kijkwijzer</h1>
+      <h1>Welkom bij Spotlight</h1>
       <p>Je films, series en sport, rustig op één plek. In een paar korte stappen stel je de app op jou in.</p>
       <label class="veld">Hoe heet je?<input id="welkom-naam" value="${veilig(leesNaam())}" maxlength="40" placeholder="Je voornaam" autocomplete="given-name" enterkeyhint="next" /></label>
       <p class="zacht klein">Je naam blijft op deze telefoon. De app gebruikt hem alleen om je te begroeten.</p>
@@ -4773,5 +4787,5 @@ async function laatWatIsNieuwZien() {
 if (welkomGedaan() && moetWatIsNieuwTonen()) {
   setTimeout(() => {
     if (['', '#/'].includes(location.hash) && !document.querySelector('.wn-laag')) laatWatIsNieuwZien();
-  }, 1200);
+  }, 2600); // na het openingsscherm
 }

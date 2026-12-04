@@ -14,14 +14,24 @@
     <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Kijkwijzer" />
+    <meta name="apple-mobile-web-app-title" content="Spotlight" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-    <title>Kijkwijzer</title>
+    <title>Spotlight</title>
     <script src="thema.js"></script>
   </head>
   <body>
+    <!-- Openingsscherm: de lichtbundel gaat aan, de naam licht op. Alleen bij het opstarten.
+         Werkt met alleen CSS; de app haalt het daarna weg (of je tikt het weg). -->
+    <div id="opening" aria-hidden="true">
+      <div class="opening-bundel"></div>
+      <div class="opening-poel"></div>
+      <div class="opening-tekst">
+        <p class="opening-naam">Spotlight</p>
+        <p class="opening-payoff">Van aftrap tot aftiteling</p>
+      </div>
+    </div>
     <main id="app"></main>
     <div id="melding" role="status" aria-live="polite"></div>
     <nav class="balk" aria-label="Hoofdmenu">
