@@ -169,7 +169,7 @@ function schermKop(titel, boven = '', onder = '', { balk = false, merk = false }
     ${
       balk
         ? `<div class="topbalk${merk ? ' met-merk' : ''}">
-             ${merk ? '<a class="logo" href="#/" aria-label="Spotlight"><span class="logo-woord">Spotlight<b>.</b></span></a>' : ''}
+             ${merk ? '<a class="logo" href="#/" aria-label="Kijkwijzer"><span class="logo-woord">Kijkwijzer<b>.</b></span></a>' : ''}
              <span class="topbalk-rechts">
                <a class="profiel-knop" href="#/profiel" aria-label="Je profiel">${avatarHtml('avatar-klein')}</a>
                <a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>
@@ -4214,13 +4214,13 @@ async function toonInstellingen({ welkom = null } = {}) {
                <button class="tweede-knop" id="sleutel-test">Test de sleutel</button>
                <button class="link-knop" id="sleutel-weg">Verwijderen</button>
              </div>`
-          : `<p>Spotlight haalt titels, posters en waar je iets kunt kijken op bij TMDB, een gratis filmdatabase. Daarvoor heb je een eigen, gratis sleutel nodig. Dat is eenmalig ongeveer vijf minuten werk.</p>
+          : `<p>Kijkwijzer haalt titels, posters en waar je iets kunt kijken op bij TMDB, een gratis filmdatabase. Daarvoor heb je een eigen, gratis sleutel nodig. Dat is eenmalig ongeveer vijf minuten werk.</p>
              <details class="uitklap stappen" open>
                <summary><span class="uitklap-kop">Zo vraag je de sleutel aan</span></summary>
                <ol>
                  <li>Maak een gratis account op <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener noreferrer">themoviedb.org</a> en bevestig je e-mailadres.</li>
                  <li>Ga naar <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">Instellingen → API</a> en kies <b>Een API-sleutel aanvragen</b> (Create / Request an API key) en dan <b>Developer</b>.</li>
-                 <li>Vul het formulier in. Gebruik: <b>persoonlijk</b>. Naam van de app: <b>Spotlight</b>. Adres: <b>${veilig(location.origin + import.meta.env.BASE_URL)}</b>. Omschrijving: <b>Mijn eigen kijklijst</b>.</li>
+                 <li>Vul het formulier in. Gebruik: <b>persoonlijk</b>. Naam van de app: <b>Kijkwijzer</b>. Adres: <b>${veilig(location.origin + import.meta.env.BASE_URL)}</b>. Omschrijving: <b>Mijn eigen kijklijst</b>.</li>
                  <li>Kopieer daarna op dezelfde pagina het <b>API Read Access Token</b> (een lange tekst die begint met eyJ) en plak het hieronder.</li>
                </ol>
              </details>
@@ -4357,7 +4357,7 @@ async function toonInstellingen({ welkom = null } = {}) {
 
     <section class="blok" id="over-blok">
       <h2>Over de app</h2>
-      <p class="payoff-regel"><strong>Spotlight<b>.</b></strong> Van aftrap tot aftiteling.</p>
+      <p class="payoff-regel"><strong>Kijkwijzer<b>.</b></strong> Van aftrap tot aftiteling.</p>
       <div class="kaart">
       <details class="uitklap" id="backup-blok">
         <summary><span class="uitklap-kop">Backup</span><span class="zacht uitklap-stand" id="backup-stand">${veilig(backupKort())}</span></summary>
@@ -4971,7 +4971,7 @@ function toonWelkom(id) {
     app.innerHTML = `
       <section class="welkom-stap welkom-klaar">
         <h1>${naam ? `Klaar, ${veilig(naam)}!` : 'Klaar!'}</h1>
-        <p>${filmsAan() ? 'Spotlight staat op jou ingesteld. Zoek je eerste film of serie, of kijk wat er vandaag is.' : 'Spotlight staat op jou ingesteld. Kijk wat er vandaag is, of bekijk het hele schema in Sport.'}</p>
+        <p>${filmsAan() ? 'Kijkwijzer staat op jou ingesteld. Zoek je eerste film of serie, of kijk wat er vandaag is.' : 'Kijkwijzer staat op jou ingesteld. Kijk wat er vandaag is, of bekijk het hele schema in Sport.'}</p>
         <p class="zacht">Alles wat je net koos, pas je later aan via het tandwiel rechtsboven.</p>
         ${filmsAan() ? '<a class="hoofdknop" href="#/films" id="welkom-zoek">Zoek een film of serie</a>' : ''}
         <button class="${filmsAan() ? 'tweede-knop' : 'hoofdknop'}" id="welkom-vandaag">Naar Vandaag</button>
@@ -4985,7 +4985,7 @@ function toonWelkom(id) {
   app.innerHTML = `
     <section class="welkom-stap">
       ${welkomTeller('naam')}
-      <h1>Welkom bij Spotlight</h1>
+      <h1>Welkom bij Kijkwijzer</h1>
       <p>Je films, series en sport, rustig op één plek. In een paar korte stappen stel je de app op jou in.</p>
       <label class="veld">Hoe heet je?<input id="welkom-naam" value="${veilig(leesNaam())}" maxlength="40" placeholder="Je voornaam" autocomplete="given-name" enterkeyhint="next" /></label>
       <p class="zacht klein">Je naam blijft op deze telefoon. Hij staat bij je profiel, rechtsboven.</p>

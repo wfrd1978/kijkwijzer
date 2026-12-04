@@ -35,7 +35,7 @@ Geen betaalde diensten, geen eigen server en geen sleutels in de code. De TMDB-s
 
 Adres van de app: https://wfrd1978.github.io/kijkwijzer/
 
-Naam in de app (proef sinds december 2026): **Spotlight** — *Van aftrap tot aftiteling.* De repository, het webadres, de database en de backup heten nog Kijkwijzer.
+Naam in de app: **Kijkwijzer** — *Van aftrap tot aftiteling.* (Op 4 december 2026 een paar uur Spotlight geheten; op verzoek van de eigenaar terug naar Kijkwijzer, met de rode tv als icoon.)
 
 ## De gedeelde app (apart project)
 
