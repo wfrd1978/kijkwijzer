@@ -180,10 +180,9 @@ function schermKop(titel, boven = '', onder = '', { balk = false } = {}) {
     ${
       balk
         ? `<div class="topbalk">
-             <a class="logo" href="#/" aria-label="Spotlight, naar Vandaag">${LOGO}<span class="logo-woord">Spotlight<b>.</b></span></a>
              <span class="topbalk-rechts">
-               <a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>
                <a class="profiel-knop" href="#/profiel" aria-label="Je profiel">${avatarHtml('avatar-klein')}</a>
+               <a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>
              </span>
            </div>`
         : ''
@@ -3767,6 +3766,17 @@ async function toonTitel(id, { naarSterren = false } = {}) {
 
 // --- Instellingen ---
 
+// Keuzetegel met beeld (logo, vlag of teken) en naam, naar het voorbeeld van Sofascore.
+// Gewoon een .keuze-knop, zodat aan- en uitzetten precies werkt als voorheen.
+function keuzeTegel(data, aan, beeld, naam) {
+  return `<button class="keuze keuze-tegel${aan ? ' actief' : ''}" ${data} aria-pressed="${aan}"><span class="keuze-beeld">${beeld}</span><span class="keuze-naam">${veilig(naam)}</span></button>`;
+}
+const VLAG = { EN: '🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}', SC: '🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}' };
+const vlag = (c) => VLAG[c] ?? [...c].map((l) => String.fromCodePoint(0x1f1e6 + l.charCodeAt(0) - 65)).join('');
+const competitieBeeld = (c) =>
+  COMPETITIE_LOGO[c] ? `<img src="https://crests.football-data.org/${COMPETITIE_LOGO[c]}.png" alt="" loading="lazy" />` : `<span class="keuze-teken">${c === 'EC' || c === 'WC' || c === 'UNL' ? '🌍' : '🏆'}</span>`;
+const SPORT_TEKEN = { weg: '🚴', veld: '🚲', mtb: '🚵', schaatsen: '⛸️', tennis: '🎾', darten: '🎯', vechtsport: '🥊' };
+
 async function toonClubsKeuze(nr) {
   const schema = await haalVoetbalSchema();
   const vak = nr === schermNr ? document.getElementById('clubs-keuze') : null;
@@ -3777,15 +3787,29 @@ async function toonClubsKeuze(nr) {
   }
   const per = ploegenPerCompetitie(schema.wedstrijden);
   const gekozen = new Set(leesVoetbalKeuzes().clubs);
-  vak.innerHTML = Object.entries(per)
+  vak.innerHTML = '<input type="search" class="club-zoek" id="club-zoek" placeholder="Zoek een club" autocomplete="off" />' + Object.entries(per)
     .map(
       ([c, ploegen]) => `
-      <p class="label clubs-kop">${veilig(COMPETITIES[c].naam)}</p>
-      <div class="keuzes klein">${ploegen
-        .map((p) => `<button class="keuze${gekozen.has(p.id) ? ' actief' : ''}" data-club="${p.id}">${veilig(p.naam)}</button>`)
+      <p class="label clubs-kop" data-kop-van="${c}">${veilig(COMPETITIES[c].naam)}</p>
+      <div class="keuzes tegel-keuzes" data-clubs-van="${c}">${ploegen
+        .map((p) => keuzeTegel(`data-club="${p.id}"`, gekozen.has(p.id), embleem(p, 'keuze-logo'), p.naam))
         .join('')}</div>`
     )
     .join('') + '<p class="zacht klein">Je ziet ploegen die de komende twee weken spelen. Een club in meerdere competities kies je één keer.</p>';
+  // Zoeken: alleen de clubs met die letters, lege competities verdwijnen.
+  document.getElementById('club-zoek').addEventListener('input', (e) => {
+    const z = e.target.value.trim().toLowerCase();
+    for (const groep of vak.querySelectorAll('[data-clubs-van]')) {
+      let iets = false;
+      for (const k of groep.querySelectorAll('[data-club]')) {
+        const ja = !z || k.textContent.toLowerCase().includes(z);
+        k.hidden = !ja;
+        iets ||= ja;
+      }
+      groep.hidden = !iets;
+      vak.querySelector(`[data-kop-van="${groep.dataset.clubsVan}"]`).hidden = !iets;
+    }
+  });
   vak.addEventListener('click', (e) => {
     const knop = e.target.closest('[data-club]');
     if (!knop) return;
@@ -4047,20 +4071,20 @@ async function toonInstellingen({ welkom = null } = {}) {
       
         <p class="label clubs-kop voetbal-meer">Hele competities</p>
         <p class="zacht uitklap-uitleg uitleg">Zet een competitie aan om er álle wedstrijden van te zien.</p>
-        <div class="keuzes" id="voetbal-alles">${Object.entries(COMPETITIES)
+        <div class="keuzes tegel-keuzes" id="voetbal-alles">${Object.entries(COMPETITIES)
           .filter(([, x]) => !x.landen)
-          .map(([c, x]) => `<button class="keuze${leesVoetbalKeuzes().alles.includes(c) ? ' actief' : ''}" data-competitie="${c}">Alles ${veilig(x.naam)}</button>`)
+          .map(([c, x]) => keuzeTegel(`data-competitie="${c}"`, leesVoetbalKeuzes().alles.includes(c), competitieBeeld(c), x.naam))
           .join('')}</div>
       
         <p class="label clubs-kop voetbal-meer">Landen en toernooien</p>
         <p class="zacht uitklap-uitleg uitleg">Van je landen zie je de eerstvolgende interland, ook oefen- en kwalificatieduels.</p>
-        <div class="keuzes klein" id="voetbal-landen">${Object.entries(VOLG_LANDEN)
-          .map(([c, x]) => `<button class="keuze${leesVoetbalKeuzes().landen.includes(c) ? ' actief' : ''}" data-land="${c}">${veilig(x.naam)}</button>`)
+        <div class="keuzes tegel-keuzes" id="voetbal-landen">${Object.entries(VOLG_LANDEN)
+          .map(([c, x]) => keuzeTegel(`data-land="${c}"`, leesVoetbalKeuzes().landen.includes(c), `<span class="keuze-teken">${vlag(c)}</span>`, x.naam))
           .join('')}</div>
         <p class="label clubs-kop">Alle wedstrijden van een toernooi</p>
-        <div class="keuzes" id="voetbal-toernooien">${Object.entries(COMPETITIES)
+        <div class="keuzes tegel-keuzes" id="voetbal-toernooien">${Object.entries(COMPETITIES)
           .filter(([, x]) => x.landen)
-          .map(([c, x]) => `<button class="keuze${leesVoetbalKeuzes().alles.includes(c) ? ' actief' : ''}" data-competitie="${c}">${veilig(x.naam)}</button>`)
+          .map(([c, x]) => keuzeTegel(`data-competitie="${c}"`, leesVoetbalKeuzes().alles.includes(c), competitieBeeld(c), x.naam))
           .join('')}</div>
       
       </details>
@@ -4069,10 +4093,10 @@ async function toonInstellingen({ welkom = null } = {}) {
       <details class="uitklap" id="motorsport-uitklap">
         <summary><span class="uitklap-kop">Motorsport</span><span class="zacht uitklap-stand" id="motorsport-stand">${veilig(motorStand())}</span></summary>
         <p class="zacht uitklap-uitleg uitleg">Welke raceklassen volg je? Die staan dan in Sport, op Vandaag en in Deze week.</p>
-        <div class="keuzes" id="motorsport-keuze">${[['f1', { naam: 'Formule 1' }], ...Object.entries(SERIES)]
+        <div class="keuzes tegel-keuzes" id="motorsport-keuze">${[['f1', { naam: 'Formule 1' }], ...Object.entries(SERIES)]
           .map(([k, x]) => {
             const aan = k === 'f1' ? f1Volgen() : leesMotorKeuzes().includes(k);
-            return `<button class="keuze${aan ? ' actief' : ''}" data-serie="${k}" aria-pressed="${aan}">${veilig(x.naam)}</button>`;
+            return keuzeTegel(`data-serie="${k}"`, aan, `<span class="keuze-merk livery-${k}">${veilig(RACE_MERK[k] ?? x.naam)}</span>`, x.naam);
           })
           .join('')}</div>
         <p class="zacht klein">${Object.values(SERIES)
@@ -4085,10 +4109,10 @@ async function toonInstellingen({ welkom = null } = {}) {
       <details class="uitklap" id="fietsen-uitklap">
         <summary><span class="uitklap-kop">Andere sporten</span><span class="zacht uitklap-stand" id="fietsen-stand">${veilig(fietsenStand())}</span></summary>
         <p class="zacht uitklap-uitleg uitleg">Wat je volgt, staat in Sport, op Vandaag en in Deze week.</p>
-        <div class="keuzes" id="fietsen-keuze">${[...Object.entries(FIETS_DELEN).map(([k, naam]) => [k, k === 'weg' ? 'Wielrennen (weg)' : k === 'veld' ? 'Veldrijden' : 'Mountainbiken']), ['schaatsen', 'Schaatsen'], ...Object.entries(ANDERE_SPORTEN)]
+        <div class="keuzes tegel-keuzes" id="fietsen-keuze">${[...Object.entries(FIETS_DELEN).map(([k, naam]) => [k, k === 'weg' ? 'Wielrennen (weg)' : k === 'veld' ? 'Veldrijden' : 'Mountainbiken']), ['schaatsen', 'Schaatsen'], ...Object.entries(ANDERE_SPORTEN)]
           .map(([k, naam]) => {
             const aan = k === 'schaatsen' ? schaatsenVolgen() : k in ANDERE_SPORTEN ? volgSport(k) : leesFietsKeuzes().includes(k);
-            return `<button class="keuze${aan ? ' actief' : ''}" data-volg="${k}" aria-pressed="${aan}">${veilig(naam)}</button>`;
+            return keuzeTegel(`data-volg="${k}"`, aan, `<span class="keuze-teken">${SPORT_TEKEN[k] ?? '🏅'}</span>`, naam);
           })
           .join('')}</div>
       </details>

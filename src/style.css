@@ -1506,3 +1506,31 @@ span.tegel-embleem { display: grid; place-items: center; border-radius: 50%; bac
 .wedstrijd.tegel { gap: 6px; }
 .tegel .live-stand.is-live::after { content: none; }
 .tegel .live-stand { position: static; }
+
+/* Kopbalk zonder logo: profiel en tandwiel rechts */
+.topbalk { justify-content: flex-end; min-height: 40px; }
+
+/* Kiezen wat je volgt met tegels: logo, vlag of teken met de naam eronder (naar het voorbeeld van Sofascore) */
+.keuzes.tegel-keuzes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.keuze.keuze-tegel {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
+  min-height: 104px; padding: 14px 6px 10px; border-radius: 16px; border: 1px solid var(--lijn); background: var(--vlak);
+  color: var(--tekst); font-size: 0.78rem; font-weight: 600; line-height: 1.2; text-align: center; white-space: normal;
+}
+.keuze.keuze-tegel.actief { border: 2px solid var(--accent); padding: 13px 5px 9px; background: var(--accent-zacht); color: var(--tekst); }
+.keuze.keuze-tegel.actief::after {
+  content: '✓'; position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-tekst); font-size: 0.7rem; line-height: 18px; text-align: center;
+}
+.keuze-beeld { display: grid; place-items: center; width: 44px; height: 44px; flex: none; }
+.keuze-beeld img, .keuze-logo { width: 40px; height: 40px; object-fit: contain; }
+:root:not([data-thema="licht"]) .keuze-beeld img[src*="crests.football-data.org"] { background: #fff; border-radius: 50%; padding: 5px; box-sizing: border-box; width: 44px; height: 44px; }
+span.keuze-logo { display: grid; place-items: center; border-radius: 50%; background: var(--lijn); font-family: var(--kop); font-weight: 800; font-size: 1.2rem; }
+.keuze-teken { font-size: 2rem; line-height: 1; }
+.keuze-merk { display: grid; place-items: center; min-width: 44px; height: 30px; padding: 0 6px; border-radius: 6px; background: #16171b; color: #fff; font-family: var(--kop); font-weight: 800; font-size: 0.95rem; letter-spacing: 0.02em; }
+.keuze-merk.livery-f1 { background: #e10600; }
+.keuze-naam { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 100%; }
+.keuze-merk { background: var(--streep, #16171b); }
+.keuze-merk.livery-gtwc { color: #111; }
+.keuze.keuze-tegel[hidden] { display: none; }
+.club-zoek { width: 100%; box-sizing: border-box; margin: 4px 0 6px; padding: 12px 14px; font-size: 16px; border-radius: 12px; border: 1px solid var(--lijn); background: var(--bg); color: var(--tekst); font-family: inherit; }
