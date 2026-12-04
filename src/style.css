@@ -1087,3 +1087,45 @@ body:not(.welkom-modus) .uitleg { display: none; }
 .sportnieuws .nieuws-regel { gap: 12px; padding: 14px 0; align-items: stretch; }
 .sportnieuws .nieuws-regel::before { content: ''; flex: none; width: 3px; border-radius: 2px; background: var(--accent); opacity: 0.85; }
 .sportnieuws .nieuws-bron { color: var(--accent); }
+
+/* --- De stand op Vandaag: kaarten om opzij te vegen, in de kleuren van de competitie --- */
+.stand-veeg { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+.stand-veeg::-webkit-scrollbar { display: none; }
+.stand-kaart {
+  flex: none; width: calc(100% - 28px); scroll-snap-align: center; position: relative; overflow: hidden;
+  padding: 16px 16px 14px; border-radius: 22px; color: #ffffff; text-decoration: none;
+  background: radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.18), transparent 55%), linear-gradient(150deg, var(--van), var(--tot));
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.28);
+}
+.stand-kaart::after { content: ''; position: absolute; right: -40px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; border: 22px solid rgb(255 255 255 / 0.07); pointer-events: none; }
+.stand-kaart-kop { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.stand-kaart-kop strong { display: block; font-family: var(--kop); font-weight: 800; font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; }
+.stand-kaart-kop small { display: block; margin-top: 3px; font-size: 0.75rem; opacity: 0.8; }
+.stand-kaart .standen-logo { width: 38px; height: 38px; }
+.stand-kaart .standen-logo img { width: 28px; height: 28px; }
+.stand-kaart-merk { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #ffffff; color: #e10600; font-family: var(--kop); font-weight: 800; font-style: italic; }
+.stand-podium { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: end; }
+.stand-podium li { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; text-align: center; }
+.stand-podium .plek-1 { order: 2; }
+.stand-podium .plek-2 { order: 1; padding-top: 14px; }
+.stand-podium .plek-3 { order: 3; padding-top: 22px; }
+.stand-nr { font-family: var(--kop); font-weight: 800; font-size: 1.6rem; line-height: 1; opacity: 0.9; }
+.stand-podium .plek-1 .stand-nr { font-size: 2.1rem; }
+.stand-embleem, .stand-coureur { position: relative; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #ffffff; box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); color: #222; font-family: var(--kop); font-weight: 800; }
+.stand-podium .plek-1 .stand-embleem, .stand-podium .plek-1 .stand-coureur { width: 72px; height: 72px; }
+.stand-embleem img { width: 70%; height: 70%; object-fit: contain; }
+.stand-coureur { background: var(--team); color: #0f1013; }
+.stand-coureur > span { display: grid; place-items: center; width: 100%; height: 100%; }
+.stand-coureur img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 3px solid var(--team); box-sizing: border-box; }
+.stand-coureur i { position: absolute; right: -4px; bottom: -3px; font-style: normal; font-size: 1.1rem; }
+.stand-podium strong { font-size: 0.85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.stand-pt { font-family: var(--kop); font-weight: 700; font-size: 1rem; padding: 1px 8px; border-radius: 999px; background: rgb(0 0 0 / 0.22); }
+.stand-jouw { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / 0.2); font-size: 0.85rem; font-weight: 600; }
+.stand-fotobron { margin: 10px 0 0; font-size: 0.62rem; opacity: 0.65; }
+.stand-stippen { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.stand-stippen span { width: 7px; height: 7px; border-radius: 50%; background: var(--lijn); transition: width 0.2s; }
+.stand-stippen span.aan { width: 20px; border-radius: 4px; background: var(--accent); }
+
+.stand-coureur > span { position: absolute; inset: 0; border-radius: 50%; }
+.stand-coureur img { position: absolute; inset: 0; }
+.stand-fotobron { white-space: nowrap; }

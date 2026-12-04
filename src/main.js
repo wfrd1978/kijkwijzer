@@ -6,7 +6,7 @@ import { kiesFavorieten, combineerTips } from './tips.js';
 import { haalF1, komendeRaces, nlTijd, F1_ZENDERS, ZENDER_GIDS, SPORTZENDERS, leesSportzenders, zetSportzenders } from './sport.js';
 import { WIELRENNEN, VELDRIJDEN, MOUNTAINBIKE, FIETS_DELEN, leesFietsKeuzes, zetFietsKeuzes, komendeKoersen, kanIkKijken, koersDatum } from './wielrennen.js';
 import { SCHAATSEN, schaatsenVolgen } from './schaatsen.js';
-import { haalF1Uitslag, haalCoureurFotos, TEAMKLEUR } from './uitslag.js';
+import { haalF1Uitslag, haalCoureurFotos, TEAMKLEUR, wikiTitel, vlagVan } from './uitslag.js';
 import { TENNIS, DARTEN, GLORY, naarUfc, ANDERE_SPORTEN, volgSport } from './sporten.js';
 import {
   COMPETITIES, COMPETITIE_PER_NAAM, leesVoetbalKeuzes, zetVoetbalKeuzes, mijnWedstrijden, ploegenPerCompetitie,
@@ -1095,6 +1095,7 @@ async function toonVandaag({ plek = null } = {}) {
       <div id="npo"></div>
       <div id="npo-plus" class="npo-plus" hidden></div>
     </section>
+    ${sportOpVandaag() ? `<section class="vandaag-blok" id="stand-blok" hidden>${blokKop('De stand', { href: '#/sport', tekst: 'Sport' })}<div id="stand-vandaag"></div></section>` : ''}
     ${
       leesSleutel()
         ? `<section class="vandaag-blok" id="nieuw-voor-jou-blok"${eigen.length ? ' hidden' : ''}>
@@ -1156,6 +1157,9 @@ async function toonVandaag({ plek = null } = {}) {
     const blok = document.getElementById('sport-blok');
     blok.hidden = true;
     blok.before(document.getElementById('npo-blok'));
+    // 'De stand' blijft direct onder de NPO staan.
+    const stand = document.getElementById('stand-blok');
+    if (stand) document.getElementById('npo-blok').after(stand);
   };
   // Kijktips en Nieuw voor jou na elkaar: ze delen de genres van je smaak.
   const tipsBlokken = async () => {
@@ -1216,6 +1220,29 @@ async function toonVandaag({ plek = null } = {}) {
       if (knop) toonBevestigen(tips[Number(knop.dataset.tip)], null, { naam: 'Vandaag', toon: terugNaarVandaag() });
     });
   };
+  // De stand: per gevolgde competitie (en het F1-kampioenschap) de top drie, om opzij te vegen.
+  const standBlok = async () => {
+    const html = await standVandaagHtml();
+    if (nr !== schermNr || !html) return;
+    const vak = document.getElementById('stand-vandaag');
+    vak.innerHTML = html;
+    document.getElementById('stand-blok').hidden = false;
+    koppelStandVeeg(vak);
+    // Daarna de vrije foto's van de top drie in de F1 (Wikipedia), als die er zijn.
+    const f1 = vak.querySelector('[data-f1-wiki]');
+    if (!f1) return;
+    const titels = f1.dataset.f1Wiki.split('|').filter(Boolean);
+    const fotos = await haalCoureurFotos(titels);
+    if (nr !== schermNr || !Object.keys(fotos).length) return;
+    for (const el of vak.querySelectorAll('[data-wiki]')) {
+      const f = fotos[el.dataset.wiki];
+      const foto = f && veiligeUrl(f.foto);
+      if (foto) el.innerHTML = `<img src="${foto}" alt="" loading="lazy" />`;
+    }
+    // Kort op de kaart; wie de foto's maakte staat bij de hele stand (een tik verder).
+    const bron = vak.querySelector('.stand-fotobron');
+    if (bron) bron.textContent = "Foto's: Wikimedia Commons";
+  };
   const afleveringenBlok = async () => {
     if (!leesSleutel()) return;
     const stand = await werkAfleveringenBij(titels, vandaag(), haalAfleveringen);
@@ -1232,7 +1259,7 @@ async function toonVandaag({ plek = null } = {}) {
     document.getElementById('sportnieuws').innerHTML = html;
     document.getElementById('sportnieuws-blok').hidden = false;
   };
-  await Promise.allSettled([sportOpVandaag() ? sportBlok() : null, sportOpVandaag() && sportnieuwsAan() ? nieuwsBlok() : null, tipsBlokken(), npoBlok(), npoPlusBlok(), afleveringenBlok()].map((b) => b?.finally(() => zetPlek())));
+  await Promise.allSettled([sportOpVandaag() ? sportBlok() : null, sportOpVandaag() && sportnieuwsAan() ? nieuwsBlok() : null, tipsBlokken(), npoBlok(), npoPlusBlok(), sportOpVandaag() ? standBlok() : null, afleveringenBlok()].map((b) => b?.finally(() => zetPlek())));
   zetPlek(true);
 }
 
@@ -2457,6 +2484,81 @@ const STAND_CODES = ['DED', 'CL', 'PL', 'BL1', 'PD', 'SA'];
 // Logo's van de competities bij football-data (de Eredivisie heet daar 'ED').
 const COMPETITIE_LOGO = { DED: 'ED', CL: 'CL', PL: 'PL', BL1: 'BL1', PD: 'PD', SA: 'SA' };
 
+// Kleuren per competitie voor de kaarten op Vandaag.
+const STAND_KLEUR = {
+  DED: ['#ff7a1a', '#a8360c'], CL: ['#1d3fa0', '#0b1e5b'], PL: ['#8a2bb5', '#3d0b5c'], BL1: ['#d3172e', '#5a0410'],
+  PD: ['#ff5a4e', '#8a1d1d'], SA: ['#1a64d6', '#0a1f4d'], f1: ['#e10600', '#2a0606'],
+};
+
+// Welke competities op Vandaag: die je helemaal volgt, en die waarin je clubs staan.
+function gevolgdeStanden(standen) {
+  const keuzes = leesVoetbalKeuzes();
+  const clubs = new Set(keuzes.clubs);
+  return STAND_CODES.filter((c) => standen?.[c]?.tabel?.length && (keuzes.alles.includes(c) || standen[c].tabel.some((r) => clubs.has(r.club.id))));
+}
+
+async function standVandaagHtml() {
+  const [data, f1] = await Promise.all([
+    haalPerUur('standen', async () => {
+      const antwoord = await fetch(`${import.meta.env.BASE_URL}standen.json`, { cache: 'no-cache' });
+      return antwoord.ok ? antwoord.json() : null;
+    }),
+    f1Volgen() ? haalF1Stand() : null,
+  ]);
+  const clubs = new Set(leesVoetbalKeuzes().clubs);
+  const kaart = (code, kop, sub, podium, onder, extra = '') => {
+    const [a, b] = STAND_KLEUR[code];
+    return `<a class="stand-kaart" href="#/stand/${code}" style="--van:${a};--tot:${b}"${extra}>
+      <div class="stand-kaart-kop">${code === 'f1' ? '<span class="stand-kaart-merk">F1</span>' : `<span class="standen-logo"><img src="https://crests.football-data.org/${COMPETITIE_LOGO[code]}.png" alt="" loading="lazy" /></span>`}<span><strong>${veilig(kop)}</strong><small>${veilig(sub)}</small></span></div>
+      <ol class="stand-podium">${podium}</ol>
+      ${onder}
+    </a>`;
+  };
+  const plek = (r, beeld, naam, punten) => `<li class="plek-${r.positie}"><span class="stand-nr">${r.positie}</span>${beeld}<strong>${veilig(naam)}</strong><span class="stand-pt">${punten} pt</span></li>`;
+  const kaarten = gevolgdeStanden(data?.standen).map((code) => {
+    const st = data.standen[code];
+    const top = st.tabel.slice(0, 3);
+    const jouw = st.tabel.filter((r) => clubs.has(r.club.id) && r.positie > 3);
+    return kaart(
+      code,
+      COMPETITIES[code].naam,
+      st.speelronde ? `Speelronde ${st.speelronde}` : 'Stand',
+      top.map((r) => plek(r, `<span class="stand-embleem">${r.club.logo && veiligeUrl(r.club.logo) ? `<img src="${veiligeUrl(r.club.logo)}" alt="" loading="lazy" />` : veilig(r.club.naam.slice(0, 1))}</span>`, r.club.naam, r.punten)).join(''),
+      jouw.length ? `<p class="stand-jouw">${jouw.map((r) => `${veilig(r.club.naam)} · ${r.positie}e · ${r.punten} pt`).join('<br />')}</p>` : ''
+    );
+  });
+  if (f1?.tabel?.length >= 3) {
+    const top = f1.tabel.slice(0, 3);
+    kaarten.push(
+      kaart(
+        'f1',
+        'Formule 1',
+        `Kampioenschap · na ronde ${f1.ronde}`,
+        top.map((r) => plek(r, `<span class="stand-coureur" style="--team:${veilig(r.kleur)}"><span data-wiki="${veilig(r.wiki)}">${veilig(r.code || r.kort.slice(3, 6).toUpperCase())}</span>${r.vlag ? `<i>${r.vlag}</i>` : ''}</span>`, r.kort.replace(/^.\. /, ''), r.punten)).join(''),
+        '<p class="stand-fotobron"></p>',
+        ` data-f1-wiki="${veilig(top.map((r) => r.wiki).join('|'))}"`
+      )
+    );
+  }
+  if (!kaarten.length) return '';
+  return `<div class="stand-veeg">${kaarten.join('')}</div>${kaarten.length > 1 ? `<div class="stand-stippen" aria-hidden="true">${kaarten.map((_, i) => `<span${i ? '' : ' class="aan"'}></span>`).join('')}</div>` : ''}`;
+}
+
+// De stippen onder de kaarten volgen het vegen.
+function koppelStandVeeg(vak) {
+  const rij = vak.querySelector('.stand-veeg');
+  const stippen = [...vak.querySelectorAll('.stand-stippen span')];
+  if (!rij || !stippen.length) return;
+  rij.addEventListener(
+    'scroll',
+    () => {
+      const i = Math.round(rij.scrollLeft / (rij.firstElementChild.offsetWidth + 12));
+      stippen.forEach((s, j) => s.classList.toggle('aan', j === i));
+    },
+    { passive: true }
+  );
+}
+
 // Bovenaan Voetbal: een knop naar de stand van elke competitie die bij jou voorkomt (je clubs of
 // hele competities), in de volgorde van de lijst.
 function standenKnoppen(wedstrijden, keuzes) {
@@ -2494,14 +2596,18 @@ async function haalPerUur(sleutel, haal) {
 }
 
 async function haalF1Stand() {
-  return haalPerUur('f1-stand', async () => {
+  return haalPerUur('f1-stand-v2', async () => {
     const antwoord = await fetch('https://api.jolpi.ca/ergast/f1/current/driverStandings.json?limit=30');
     if (!antwoord.ok) throw new Error(`status ${antwoord.status}`);
     const lijst = (await antwoord.json())?.MRData?.StandingsTable?.StandingsLists?.[0];
     if (!lijst) return null;
     return {
       ronde: Number(lijst.round),
-      tabel: (lijst.DriverStandings ?? []).map((r) => ({ positie: Number(r.position), naam: `${r.Driver.givenName} ${r.Driver.familyName}`, team: r.Constructors?.[0]?.name ?? '', kleur: TEAMKLEUR[r.Constructors?.[0]?.constructorId] ?? '#888', punten: Number(r.points), zeges: Number(r.wins) })),
+      tabel: (lijst.DriverStandings ?? []).map((r) => ({
+        positie: Number(r.position), naam: `${r.Driver.givenName} ${r.Driver.familyName}`, kort: `${(r.Driver.givenName ?? '').slice(0, 1)}. ${r.Driver.familyName}`,
+        code: r.Driver.code ?? '', wiki: wikiTitel(r.Driver.url), vlag: vlagVan(r.Driver.nationality),
+        team: r.Constructors?.[0]?.name ?? '', kleur: TEAMKLEUR[r.Constructors?.[0]?.constructorId] ?? '#888', punten: Number(r.points), zeges: Number(r.wins),
+      })),
     };
   }).catch(() => null);
 }
@@ -2523,8 +2629,19 @@ async function toonStand(code) {
          <ol class="stand-tabel f1-stand">${stand.tabel
            .map((r) => `<li class="${r.naam.includes('Verstappen') ? 'is-oranje-rij' : ''}"><span class="stand-pos">${r.positie}</span><span class="uitslag-stip" style="--team:${veilig(r.kleur)}"></span><span class="stand-club"><strong>${veilig(r.naam)}</strong><span class="zacht">${veilig(r.team)}${r.zeges ? ` · ${r.zeges} ${r.zeges === 1 ? 'zege' : 'zeges'}` : ''}</span></span><span class="stand-punten">${r.punten}</span></li>`)
            .join('')}</ol>
-         <p class="bron">Bron: Jolpica F1</p>`
+         <p class="bron" id="f1-stand-bron">Bron: Jolpica F1</p>`
       : '<p class="leeg">De stand ophalen lukt nu niet. Heb je internet?</p>';
+    // Maker en licentie van de foto's op de kaart 'De stand' (top drie), zoals de licentie vraagt.
+    const top = (stand?.tabel ?? []).slice(0, 3);
+    const fotos = await haalCoureurFotos(top.map((r) => r.wiki));
+    const bron = document.getElementById('f1-stand-bron');
+    const credits = top.filter((r) => fotos[r.wiki]).map((r) => {
+      const f = fotos[r.wiki];
+      const pagina = veiligeUrl(f.pagina);
+      const tekst = `${veilig(r.naam)}: ${veilig(f.maker)}, ${veilig(f.licentie)}`;
+      return pagina && /^https:\/\/commons\.wikimedia\.org\//.test(pagina) ? `<a href="${pagina}" target="_blank" rel="noopener noreferrer">${tekst}</a>` : tekst;
+    });
+    if (bron && nr === schermNr && credits.length) bron.innerHTML = `Bron: Jolpica F1 · Foto's (Wikimedia Commons): ${credits.join(' · ')}`;
     return;
   }
   // GitHub zet de standen elk uur klaar; de app kijkt bij het openen of er een nieuwere is (hooguit één keer per uur).
