@@ -1345,55 +1345,6 @@ html.wn-open, html.wn-open body { overflow: hidden; }
 .weekdag.is-vandaag { box-shadow: inset 4px 0 0 var(--accent); }
 .race-volgend.met-foto { background: linear-gradient(180deg, #ff4d3d 0, #7a140c 150px, #141416 240px) !important; }
 
-/* ===== Openingsscherm: de spot gaat aan =====
-   Een lichtbundel zwaait van linksboven naar het midden, daar ontstaat een lichtcirkel en licht
-   SPOTLIGHT op als een lamp die aanspringt. Daaronder de pay-off. Na ongeveer twee seconden weg. */
-#opening {
-  position: fixed; inset: 0; z-index: 1000; overflow: hidden;
-  display: grid; place-items: center; background: #0b0b0c; color: #f2efe8;
-  animation: opening-weg 0.45s ease-in 1.85s forwards;
-}
-@keyframes opening-weg { to { opacity: 0; visibility: hidden; } }
-.opening-bundel {
-  position: absolute; left: 0; top: 0; width: var(--bundel-lengte, 110vmax); height: var(--bundel-lengte, 110vmax); transform-origin: 0 0;
-  filter: blur(10px); opacity: 0; transform: rotate(calc(var(--bundel-hoek, 46deg) - 40deg));
-  animation: bundel-aan 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s forwards;
-}
-/* De bundel zelf: smal bij de lamp (linksboven), breed waar hij op de naam valt. */
-.opening-bundel::before {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to right, rgb(242 239 232 / 0.1), rgb(242 239 232 / 0.32));
-  clip-path: polygon(0 0, 100% 9%, 100% 41%, 0 2%);
-}
-@keyframes bundel-aan { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 1; transform: rotate(var(--bundel-hoek, 46deg)); } }
-.opening-poel {
-  position: absolute; left: 50%; top: 50%; width: min(120vw, 680px); height: min(52vw, 300px); transform: translate(-50%, -38%);
-  border-radius: 50%; background: radial-gradient(ellipse at center, rgb(242 239 232 / 0.2), rgb(242 239 232 / 0.06) 55%, transparent 70%);
-  opacity: 0; animation: poel-aan 0.5s ease-out 0.6s forwards;
-}
-@keyframes poel-aan { to { opacity: 1; } }
-.opening-tekst { position: relative; text-align: center; padding: 0 16px; }
-.opening-naam {
-  margin: 0; font-family: var(--kop); font-weight: 900; text-transform: uppercase; line-height: 0.9;
-  font-size: clamp(64px, 21vw, 132px); letter-spacing: 0.01em;
-  text-shadow: 0 0 24px rgb(242 239 232 / 0.45), 0 0 60px rgb(255 77 61 / 0.25);
-  opacity: 0; animation: naam-aan 0.55s steps(1, end) 0.55s forwards, naam-gloed 0.6s ease-out 1.1s forwards;
-}
-.opening-naam::after { content: '.'; color: #ff4d3d; text-shadow: 0 0 18px rgb(255 77 61 / 0.7); }
-/* Als een lamp die aanspringt: even flikkeren, dan vol aan. */
-@keyframes naam-aan { 0% { opacity: 0.6; } 25% { opacity: 0.15; } 45% { opacity: 1; } 60% { opacity: 0.35; } 75%, 100% { opacity: 1; } }
-@keyframes naam-gloed { from { text-shadow: 0 0 40px rgb(242 239 232 / 0.8), 0 0 90px rgb(255 77 61 / 0.4); } }
-.opening-payoff {
-  margin: 14px 0 0; font-family: var(--schreefloos); font-weight: 500; font-size: clamp(16px, 4.6vw, 22px); letter-spacing: 0.03em; color: rgb(242 239 232 / 0.85);
-  opacity: 0; transform: translateY(6px); animation: payoff-in 0.5s ease-out 1.05s forwards;
-}
-@keyframes payoff-in { to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  #opening { animation-delay: 1.3s; }
-  .opening-bundel { animation: none; opacity: 1; transform: rotate(var(--bundel-hoek, 46deg)); }
-  .opening-poel, .opening-naam, .opening-payoff { animation: none; opacity: 1; transform: none; }
-}
-
 /* ===== Balk onderin: leesbaar in licht én donker ===== */
 .balk { background: color-mix(in srgb, var(--vlak) 94%, transparent); border-color: var(--lijn); }
 .balk a:not(.actief) { color: var(--tekst); opacity: 0.68; }
@@ -1565,3 +1516,6 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 /* Jouw coureur in uitslag en stand */
 .podium li.is-mijn strong { color: var(--accent); }
 .uitslag-lijst li.is-mijn .uitslag-naam, .f1-stand li.is-mijn .stand-club strong { color: var(--accent); font-weight: 700; }
+.payoff-regel { margin: 0 2px 12px; color: var(--zacht); font-size: 0.9rem; }
+.payoff-regel strong { font-family: var(--kop); font-weight: 900; text-transform: uppercase; color: var(--tekst); margin-right: 6px; letter-spacing: 0.02em; }
+.payoff-regel b { color: var(--accent); }

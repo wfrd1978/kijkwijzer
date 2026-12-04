@@ -36,20 +36,6 @@ import {
 
 const app = document.getElementById('app');
 
-// Openingsscherm (in index.html): weg zodra het is uitgespeeld, of meteen bij een tik.
-const opening = document.getElementById('opening');
-if (opening) {
-  // De bundel richten op het midden van dit scherm (waar de naam staat), en net zo lang maken.
-  const [b, h] = [innerWidth, innerHeight * 0.47];
-  const midden = (Math.atan2(h, b / 2) * 180) / Math.PI;
-  opening.style.setProperty('--bundel-hoek', `${(midden - 18).toFixed(1)}deg`); // de bundel loopt schuin; zo valt hij op de naam
-  opening.style.setProperty('--bundel-lengte', `${Math.round(Math.hypot(b / 2, h) * 1.12)}px`);
-  const weg = () => opening.remove();
-  opening.addEventListener('animationend', (e) => e.target === opening && weg());
-  opening.addEventListener('click', weg);
-  setTimeout(weg, 3500); // voor de zekerheid, als een animatie niet afloopt
-}
-
 // Elk verzoek van de app krijgt hooguit 12 seconden. Een trage bron geeft dan een gewone fout
 // (en het blok blijft weg of toont een melding) in plaats van eeuwig 'Ophalen…'.
 if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
@@ -4275,6 +4261,7 @@ async function toonInstellingen({ welkom = null } = {}) {
 
     <section class="blok" id="over-blok">
       <h2>Over de app</h2>
+      <p class="payoff-regel"><strong>Spotlight<b>.</b></strong> Van aftrap tot aftiteling.</p>
       <div class="kaart">
       <details class="uitklap" id="backup-blok">
         <summary><span class="uitklap-kop">Backup</span><span class="zacht uitklap-stand" id="backup-stand">${veilig(backupKort())}</span></summary>
@@ -5138,5 +5125,5 @@ async function laatWatIsNieuwZien() {
 if (welkomGedaan() && moetWatIsNieuwTonen()) {
   setTimeout(() => {
     if (['', '#/'].includes(location.hash) && !document.querySelector('.wn-laag')) laatWatIsNieuwZien();
-  }, 2600); // na het openingsscherm
+  }, 1200);
 }
