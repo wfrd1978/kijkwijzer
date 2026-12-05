@@ -1,6 +1,167 @@
 {
-  "gemaakt": "2026-12-05T10:15",
+  "gemaakt": "2026-12-05T23:46",
   "verhalen": [
+    {
+      "id": "2026-12-05-psv-wint-laat-bij-az",
+      "datum": "2026-12-05",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "PSV wint in blessuretijd bij AZ, Echteld ziet rood",
+      "intro": "Koploper PSV heeft in Alkmaar met 1-2 van AZ gewonnen. Het winnende doelpunt viel in de 98ste minuut, kort nadat AZ dacht een punt te hebben gered.",
+      "artikel": [
+        "De topper begon zo'n tien minuten later door het vele vuurwerk bij de opkomst. AZ kreeg via Ayoub Oufkir direct grote kansen, maar PSV-doelman Matej Kovár hield zijn ploeg overeind. Bij de eerste echte aanval van PSV was het wel raak: Sven Mijnans, oud-speler van AZ, schoot een voorzet van Ruben van Bommel hoog binnen. Kort daarna moest hij op het spekgladde, net nieuw aangelegde veld in tranen naar de kant, vermoedelijk met een kuitblessure.",
+        "AZ zag twee goals van Wouter Goes afgekeurd worden voor buitenspel. In de slotfase leek invaller Calvin Stengs zijn ploeg toch een punt te bezorgen: zijn steekpass bereikte Peer Koopmeiners, die Mexx Meerdink de gelijkmaker liet binnenlopen. Maar uit een laatste hoekschop in de 98ste minuut ging de bal via Armando Obispo en een kluwen spelers alsnog over de lijn.",
+        "Bij AZ vonden ze dat doelman Jari De Busser werd gehinderd. Trainer Leeroy Echteld kreeg na het tegendoelpunt zijn tweede gele kaart. \"Keeper wordt altijd beschermd, vandaag niet\", vond Goes. Voor PSV is het de vijfde competitiezege op rij. PSV speelt woensdag in de Champions League tegen Atlético Madrid, AZ donderdag in Europa tegen Sturm Graz."
+      ],
+      "namen": [
+        "PSV",
+        "AZ",
+        "Sven Mijnans",
+        "Calvin Stengs",
+        "Armando Obispo",
+        "Leeroy Echteld",
+        "Peter Bosz"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642479"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/psv-steelt-diep-in-blessuretijd-zege-bij-az"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-feyenoord-verliest-bij-willem-ii",
+      "datum": "2026-12-05",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Feyenoord verliest bij hekkensluiter Willem II",
+      "intro": "Feyenoord is ook in Tilburg niet tot winst gekomen: Willem II won met 1-0 en boekte zijn eerste zege van het seizoen. Voor de Rotterdammers is het de negende wedstrijd op rij zonder overwinning.",
+      "artikel": [
+        "Willem II speelde met lef en was voor rust de gevaarlijkste ploeg. Ruim vijf minuten voor de pauze sloeg de thuisploeg toe na balverlies van Feyenoord: oud-Feyenoorder Tonny Vilhena stuurde Devin Haen weg, die in de korte hoek binnenschoot.",
+        "Trainer Giovanni van Bronckhorst wisselde in de rust drie keer: Gijs Smal, Reiss Nelson en Shaqueel van Persie kwamen erin. Feyenoord kreeg daarna kansen via Sem Steijn en een omhaal van Van Persie, maar Willem II-doelman Karst de Leeuw hield stand. In de slotfase was Willem II zelfs dichter bij de 2-0 dan Feyenoord bij de gelijkmaker.",
+        "Het is voor Willem II de eerste overwinning in 32 eredivisieduels. De Tilburgers blijven wel laatste, met zeven punten. Feyenoord won sinds de zege op Telstar in oktober niet meer en staat zesde."
+      ],
+      "namen": [
+        "Feyenoord",
+        "Willem II",
+        "Devin Haen",
+        "Tonny Vilhena",
+        "Giovanni van Bronckhorst",
+        "Sem Steijn"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642441"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/dolend-feyenoord-zakt-door-het-ijs-in-tilburg-eerste-zege-voor-willem-ii"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-oranje-vrouwen-naar-wk-2027",
+      "datum": "2026-12-05",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Oranje-vrouwen plaatsen zich voor WK 2027",
+      "intro": "De Nederlandse voetbalsters gaan volgend jaar naar het WK in Brazilië. Na de 1-4 in Slovenië won Oranje de return in Utrecht met 3-0.",
+      "artikel": [
+        "Esmee Brugts schoot Oranje met een fraai schot in de verre hoek op voorsprong, Victoria Pelova maakte voor rust de 2-0. Na de pauze liep het stroef, tot een Sloveense verdedigster de bal ongelukkig in eigen doel tikte. De 19-jarige Sophie Proost maakte als invaller haar debuut. Bondscoach Arjan Veurink gaf Liz Rijsbergen haar eerste basisplaats en koos voor Renee van Asten in plaats van aanvoerder Dominique Janssen.",
+        "Het is de vierde keer op rij dat Nederland zich plaatst voor een WK. De beste prestatie blijft de finale van 2019. Ook Engeland, met de Nederlandse bondscoach Sarina Wiegman, gaat naar Brazilië.",
+        "De plaatsing sloot een roerige week af. Oude Instagramberichten uit 2017 doken op, waarin enkele internationals het n-woord gebruikten onder een foto van Lynn Wilms. Marisa Olislagers bood excuses aan: \"Ik heb er erg veel spijt van dat ik het heb gedaan.\" Brugts zei dat het hard binnenkwam, maar dat ze oprechte excuses had gezien."
+      ],
+      "namen": [
+        "Oranje",
+        "Esmee Brugts",
+        "Victoria Pelova",
+        "Arjan Veurink",
+        "Marisa Olislagers",
+        "Sarina Wiegman"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642457"
+        },
+        {
+          "naam": "NOS Sport (reacties)",
+          "url": "https://nos.nl/l/2642473"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-hadjar-pole-abu-dhabi",
+      "datum": "2026-12-05",
+      "tijd": "23:46",
+      "sport": "f1",
+      "titel": "Hadjar op pole in Abu Dhabi, Verstappen start als vierde",
+      "intro": "Isack Hadjar heeft in de laatste kwalificatie van het seizoen zijn eerste pole in de Formule 1 gepakt. Zijn Red Bull-teamgenoot Max Verstappen begint zondag vanaf plek vier.",
+      "artikel": [
+        "De 22-jarige Fransman was in alle drie de delen van de kwalificatie de snelste en klokte in Q3 1.23,956. Kimi Antonelli, de nieuwe wereldkampioen, kwam ruim een tiende tekort en start als tweede, voor Mercedes-teamgenoot George Russell. Het is voor het eerst sinds Miami 2023 dat een teamgenoot van Verstappen op pole staat.",
+        "Verstappen klaagde in Q3 over te weinig grip en onderstuur; volgens hem blijven de balansproblemen aan zijn kant van de garage aanhouden. McLaren had moeite met de koelere baan: Oscar Piastri werd vijfde en Lando Norris, favoriet na de trainingen, zevende.",
+        "Voor Red Bull is de pole belangrijk. Het team staat met McLaren gelijk op 456 punten in de strijd om de derde plaats bij de constructeurs, goed voor zo'n 10 miljoen euro extra prijzengeld. De race begint zondag om 14.00 uur. Verstappen eindigt het seizoen hoe dan ook als tweede, achter Antonelli."
+      ],
+      "namen": [
+        "Isack Hadjar",
+        "Max Verstappen",
+        "Kimi Antonelli",
+        "Lando Norris",
+        "Red Bull Racing",
+        "McLaren"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642418"
+        },
+        {
+          "naam": "Motorsport.com",
+          "url": "https://nl.motorsport.com/f1/news/gp-van-abu-dhabi-isack-hadjar-klopt-kimi-antonelli-voor-eerste-f1-pole/10880716/"
+        },
+        {
+          "naam": "Motorsport.com (Verstappen)",
+          "url": "https://nl.motorsport.com/f1/news/max-verstappen-baalt-van-balansproblemen-bij-mij-werkte-het-weer-niet/10880779/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-jilek-wereldrecord-thialf",
+      "datum": "2026-12-05",
+      "tijd": "23:46",
+      "sport": "schaatsen",
+      "titel": "Jílek rijdt wereldrecord 10.000 meter in Thialf",
+      "intro": "De Tsjech Metoděj Jílek heeft bij de wereldbeker in Heerenveen het wereldrecord op de 10.000 meter verbeterd tot 12.23,47. Joep Wennemars pakte zijn tweede zilver van het weekend.",
+      "artikel": [
+        "De 20-jarige olympisch kampioen was ruim twee seconden sneller dan het oude record van Davide Ghiotto (12.25,69). Halverwege besloot hij nog te versnellen. Het is het eerste wereldrecord in Thialf sinds Nils van der Poel er in februari 2021 op dezelfde afstand reed. \"Ik ben heel blij, maar het is een bijvangst voor mij dit seizoen\", zei Jílek. Vladimir Semirunniy werd tweede, Ghiotto derde. Jasper Krommenhoek en Marcel Bosker werden zevende en negende; Wisse Slendebroek reed in de B-groep 12.37,92.",
+        "Bij de vrouwen won Ragne Wiklund ook in Thialf de 1.500 meter, haar derde zege op rij deze winter. Gioya Lancee verraste met zilver, haar eerste wereldbekermedaille, in een persoonlijk record. Joy Beune werd derde, één honderdste achter Lancee.",
+        "Jordan Stolz won de 1.000 meter, een dag nadat hij op de 1.500 meter was ingestort. Joep Wennemars werd tweede, net als vrijdag op de 1.500 meter."
+      ],
+      "namen": [
+        "Metoděj Jílek",
+        "Davide Ghiotto",
+        "Ragne Wiklund",
+        "Gioya Lancee",
+        "Joy Beune",
+        "Jordan Stolz",
+        "Joep Wennemars"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642415"
+        },
+        {
+          "naam": "NOS Sport (1.500 en 1.000 meter)",
+          "url": "https://nos.nl/l/2642427"
+        }
+      ]
+    },
     {
       "id": "2026-12-05-conijn-en-grevelt-winnen-in-thialf",
       "datum": "2026-12-05",
@@ -13,11 +174,29 @@
         "Op de 1.000 meter zorgde Isabel Grevelt voor een verrassing. Ze reed 1.14,51 en bleef Angel Daleman, die alle zes eerdere wereldbekerwedstrijden won, 0,09 seconde voor. Wiklund werd derde, Femke Kok vierde. Kok is door een heupblessure nog niet op haar best. Daleman nam het sportief op: \"Je kunt niet altijd zes gooien.\"",
         "Bij de mannen won de Chinees Ning Zhongyan de 1.500 meter met ruime voorsprong, in een baanrecord van 1.42,40. Joep Wennemars werd tweede in 1.43,96: zijn eerste wereldbekermedaille op deze afstand. Jordan Stolz begon razendsnel, maar zakte terug naar de vierde plaats. De wereldbeker in Thialf gaat dit weekend verder."
       ],
-      "namen": ["Merel Conijn", "Isabel Grevelt", "Angel Daleman", "Ragne Wiklund", "Femke Kok", "Joep Wennemars", "Ning Zhongyan", "Jordan Stolz"],
+      "namen": [
+        "Merel Conijn",
+        "Isabel Grevelt",
+        "Angel Daleman",
+        "Ragne Wiklund",
+        "Femke Kok",
+        "Joep Wennemars",
+        "Ning Zhongyan",
+        "Jordan Stolz"
+      ],
       "bronnen": [
-        {"naam": "NOS Sport", "url": "https://nos.nl/l/2642301"},
-        {"naam": "NOS Sport", "url": "https://nos.nl/l/2642312"},
-        {"naam": "Schaatsen.nl", "url": "https://www.schaatsen.nl/nieuws/merel-conijn-wint-maar-wk-nog-onduidelijk/"}
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642301"
+        },
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642312"
+        },
+        {
+          "naam": "Schaatsen.nl",
+          "url": "https://www.schaatsen.nl/nieuws/merel-conijn-wint-maar-wk-nog-onduidelijk/"
+        }
       ]
     },
     {
@@ -32,10 +211,23 @@
         "Het is de negende World Tour-zege van Van 't Wout dit seizoen. Hij leidt ruim in het klassement van de 500 meter en heeft in de algemene stand bijna twee keer zoveel punten als de nummer twee. Later op de dag plaatste hij zich ook voor de finale van de 1.500 meter.",
         "Bij de vrouwen kwam Xandra Velzeboer op de 1.000 meter halverwege aan de leiding, maar de Canadese Courtney Sarault ging haar in de laatste ronde nog voorbij. De Zuid-Koreaanse Choi Min-jeong, die de vorige vier 1.000 meters won, strandde al in de halve finale. De Nederlandse vrouwen plaatsten zich voor de finale van de aflossing; de mannen zijn op dat onderdeel al uitgeschakeld."
       ],
-      "namen": ["Jens van 't Wout", "William Dandjinou", "Kay Huisman", "Xandra Velzeboer", "Courtney Sarault", "Choi Min-jeong"],
+      "namen": [
+        "Jens van 't Wout",
+        "William Dandjinou",
+        "Kay Huisman",
+        "Xandra Velzeboer",
+        "Courtney Sarault",
+        "Choi Min-jeong"
+      ],
       "bronnen": [
-        {"naam": "NOS Sport", "url": "https://nos.nl/l/2642358"},
-        {"naam": "NOS Sport", "url": "https://nos.nl/l/2642361"}
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642358"
+        },
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642361"
+        }
       ]
     },
     {
@@ -51,11 +243,27 @@
         "Het is ook het laatste weekend van Verstappen met race-engineer Gianpiero Lambiase. Na bijna tien jaar samen vertrekt Lambiase naar McLaren; volgend jaar praat Tom Hart met Verstappen over de radio. \"Onze vriendschap blijft bestaan\", zei Verstappen tegen de pers.",
         "De derde training begint vandaag om 11.30 uur, de kwalificatie om 15.00 uur Nederlandse tijd. Zondag volgt de race."
       ],
-      "namen": ["Max Verstappen", "Lando Norris", "Charles Leclerc", "Gianpiero Lambiase", "Red Bull Racing", "McLaren"],
+      "namen": [
+        "Max Verstappen",
+        "Lando Norris",
+        "Charles Leclerc",
+        "Gianpiero Lambiase",
+        "Red Bull Racing",
+        "McLaren"
+      ],
       "bronnen": [
-        {"naam": "NOS Sport", "url": "https://nos.nl/l/2642240"},
-        {"naam": "GPblog", "url": "https://www.gpblog.com/nl/nieuws/hoe-laat-rijdt-verstappen-vandaag-de-kwalificatie-in-abu-dhabi"},
-        {"naam": "Sporza", "url": "https://sporza.be/nl/2026/12/04/max-verstappen-staat-na-10-jaar-voor-laatste-race-met-zijn-vaste-race-engineer-onze-vriendschap-blijft-bestaan~1796372935545/"}
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642240"
+        },
+        {
+          "naam": "GPblog",
+          "url": "https://www.gpblog.com/nl/nieuws/hoe-laat-rijdt-verstappen-vandaag-de-kwalificatie-in-abu-dhabi"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/04/max-verstappen-staat-na-10-jaar-voor-laatste-race-met-zijn-vaste-race-engineer-onze-vriendschap-blijft-bestaan~1796372935545/"
+        }
       ]
     },
     {
@@ -70,10 +278,23 @@
         "Willumsson scoorde in alle zeven uitduels van dit seizoen. Alleen Ove Kindvall (1967/68) en Luuk de Jong (2015/16) deden dat eerder in de eredivisie. Met tien goals deelt hij de topscorerslijst met ploeggenoot Thom van Bergen.",
         "Toch blijft Groningen steken: het won zijn zevende eredivisieduel op rij niet en staat elfde. \"We laten het liggen. We hebben de totale controle en krijgen dan weer zo'n goal tegen\", zei trainer Dick Lukkien. Telstar blijft zestiende. Volgende week speelt Groningen thuis tegen Feyenoord."
       ],
-      "namen": ["FC Groningen", "Telstar", "Brynjólfur Willumsson", "Rui Mendes", "Thom van Bergen", "Dick Lukkien"],
+      "namen": [
+        "FC Groningen",
+        "Telstar",
+        "Brynjólfur Willumsson",
+        "Rui Mendes",
+        "Thom van Bergen",
+        "Dick Lukkien"
+      ],
       "bronnen": [
-        {"naam": "NOS Sport", "url": "https://nos.nl/l/2642320"},
-        {"naam": "Voetbal International", "url": "https://www.vi.nl/nieuws/willumsson-evenaart-kindvall-en-de-jong-maar-baalt-van-achtste-duel-zonder-zege"}
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642320"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/willumsson-evenaart-kindvall-en-de-jong-maar-baalt-van-achtste-duel-zonder-zege"
+        }
       ]
     },
     {
@@ -88,11 +309,27 @@
         "Trainer Gian Piero Gasperini was niet ontevreden over het spel. \"We creëerden veel kansen, maar konden ze niet afmaken\", zei hij bij DAZN. Hij gaf wel toe dat de gemiste penalty veel verschil maakte.",
         "Roma blijft op 33 punten, twee achter koploper Lazio. Wint Lazio zondag van Atalanta, dan gaat het met vijf punten voorsprong de stadsderby van 13 december in. Eerst speelt Roma in de Champions League tegen Sporting Lissabon."
       ],
-      "namen": ["AS Roma", "Bologna", "Donyell Malen", "Łukasz Skorupski", "Gian Piero Gasperini", "Marten de Roon"],
+      "namen": [
+        "AS Roma",
+        "Bologna",
+        "Donyell Malen",
+        "Łukasz Skorupski",
+        "Gian Piero Gasperini",
+        "Marten de Roon"
+      ],
       "bronnen": [
-        {"naam": "NOS Sport", "url": "https://nos.nl/l/2642334"},
-        {"naam": "Voetbal International", "url": "https://www.vi.nl/nieuws/missende-malen-mag-zich-richting-lazio-clash-eerste-nederlaag-as-roma-aanrekenen"},
-        {"naam": "Voetbal International", "url": "https://www.vi.nl/nieuws/malen-stuit-op-penaltykiller-gasperini-mild-na-eerste-nederlaag-roma"}
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642334"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/missende-malen-mag-zich-richting-lazio-clash-eerste-nederlaag-as-roma-aanrekenen"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/malen-stuit-op-penaltykiller-gasperini-mild-na-eerste-nederlaag-roma"
+        }
       ]
     },
     {
@@ -107,10 +344,21 @@
         "Op Instagram schrijft de renner dat hij positief blijft en zo snel mogelijk terug wil in het peloton. \"Mijn belangrijkste zorg is vandaag om beter te worden.\" Algemeen directeur Dominique Serieys liet weten dat de ploeg vol achter hem staat.",
         "Paret-Peintre won in 2023 een etappe in de Giro d'Italia en reed vier keer de Tour de France, met een vijftiende plaats in 2021 als beste uitslag. Afgelopen zomer reed hij de Tour in dienst van Paul Seixas. Zijn laatste koers was in september de Ronde van Luxemburg, waar hij vierde werd. Zijn broer Valentin is ook prof."
       ],
-      "namen": ["Aurélien Paret-Peintre", "Decathlon CMA CGM", "Valentin Paret-Peintre", "Paul Seixas"],
+      "namen": [
+        "Aurélien Paret-Peintre",
+        "Decathlon CMA CGM",
+        "Valentin Paret-Peintre",
+        "Paul Seixas"
+      ],
       "bronnen": [
-        {"naam": "NOS Sport", "url": "https://nos.nl/l/2642217"},
-        {"naam": "Sporza", "url": "https://sporza.be/nl/2026/12/04/-mijn-belangrijkste-zorg-is-om-weer-beter-te-worden-aurelien-paret-peintre-getroffen-door-lymfeklierkanker~1796381112311/"}
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642217"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/04/-mijn-belangrijkste-zorg-is-om-weer-beter-te-worden-aurelien-paret-peintre-getroffen-door-lymfeklierkanker~1796381112311/"
+        }
       ]
     }
   ]
