@@ -1,4 +1,5 @@
-// Wat is nieuw: één keer na een update een venster met een paar schermen om opzij te vegen.
+// Wat is nieuw: één keer na een update een venster met een paar schermen om opzij te vegen,
+// en in Instellingen een pagina met alle rondes (toonWatIsNieuwOverzicht in main.js).
 // Verander UITGAVE als er een nieuwe ronde is; wie de vorige al zag, krijgt de nieuwe dan één keer.
 // Nieuwe gebruikers krijgen hem niet: die zien alles meteen in de welkomststappen.
 export const UITGAVE = '2026-12';
@@ -19,9 +20,60 @@ export function markeerWatIsNieuw() {
   }
 }
 
-// De schermen. 'beeld' is een kleine nagebouwde schets van het onderdeel (geen echte gegevens).
-const SCHERMEN = ({ foto }) => [
+// Een eenvoudige schets: een groot teken met een paar labels eronder (geen echte gegevens).
+const teken = (symbool, labels = []) => `
+      <div class="wn-schets wn-teken"><span class="wn-symbool" aria-hidden="true">${symbool}</span>${
+        labels.length ? `<div class="wn-pillen">${labels.map((l) => `<span>${l}</span>`).join('')}</div>` : ''
+      }</div>`;
+
+// Alle rondes, de nieuwste bovenaan. 'beeld' is een kleine nagebouwde schets van het onderdeel.
+// De nieuwste ronde verschijnt één keer vanzelf; alle rondes staan in Instellingen → Wat is nieuw.
+export const RONDES = ({ foto = '' } = {}) => [
   {
+    uitgave: '2026-12',
+    maand: 'December 2026',
+    schermen: [
+      {
+        label: 'Kijkwijzer',
+        titel: 'Een echt startscherm',
+        tekst: 'Bij het openen verschijnt <b>Kijkwijzer</b> letter voor letter op een wit scherm. Daarna vliegt de naam naar boven en wordt hij de kop van Vandaag. Tik erop om het over te slaan.',
+        waar: 'Elke keer dat je de app opent',
+        beeld: teken('K', ['Van aftrap tot aftiteling']),
+        kleur: ['#e63b2e', '#5a0f09'],
+      },
+      {
+        label: 'Sport',
+        titel: 'Volg je eigen sporters',
+        tekst: 'Kies je <b>coureurs, renners, vechters, tennissers, darters en schaatsers</b>. Ze staan met foto bovenaan hun sport, met hun nieuwste kop en bij vechters hun volgende gevecht.',
+        waar: 'Instellingen, bij Sport',
+        beeld: teken('🏁', ['Coureurs', 'Renners', 'Tennissers', 'Darters', 'Schaatsers']),
+        kleur: ['#1f5aa0', '#0a1f4d'],
+      },
+      {
+        label: 'Sport',
+        titel: 'Ook Wielerflits',
+        tekst: 'Naast de NOS staan nu ook de koppen van <b>Wielerflits</b> bij je renners. Op Vandaag alleen als ze over jouw renners gaan, zodat het rustig blijft.',
+        waar: 'Sport → Fietsen, en op Vandaag',
+        beeld: teken('🚴', ['NOS', 'Wielerflits']),
+        kleur: ['#f2a900', '#7a4a00'],
+      },
+      {
+        label: 'Voetbal',
+        titel: 'Verder vooruit kijken',
+        tekst: 'Naast <b>Deze week</b> en <b>Volgende week</b> staat nu <b>Daarna</b>: de wedstrijden tot ongeveer vier weken vooruit. De KNVB Beker volg je als hele competitie, met de lopende ronde.',
+        waar: 'Sport → Voetbal',
+        beeld: teken('⚽', ['Deze week', 'Volgende week', 'Daarna']),
+        kleur: ['#1d6b3a', '#0b2a17'],
+      },
+      {
+        label: 'Kijkwijzer',
+        titel: 'Kies wat je wilt zien',
+        tekst: 'Gebruik de app voor <b>alles</b>, alleen voor <b>films en series</b>, of alleen voor <b>sport</b>. Wat je niet gebruikt, verdwijnt uit beeld.',
+        waar: 'Bovenaan Instellingen',
+        beeld: teken('🎬', ['Alles', 'Films & series', 'Sport']),
+        kleur: ['#6b3fd6', '#24104f'],
+      },
+{
     label: 'Vandaag',
     titel: 'Richt Vandaag zelf in',
     tekst: 'Onderaan Vandaag staat nu <b>Vandaag inrichten</b>. Zet blokken aan of uit, en houd <b>⠿</b> vast om een blok met je vinger naar een andere plek te slepen. Zo staat wat jij belangrijk vindt bovenaan.',
@@ -71,17 +123,135 @@ const SCHERMEN = ({ foto }) => [
       </div>`,
     kleur: ['#1a64d6', '#0a1f4d'],
   },
+    ],
+  },
+  {
+    uitgave: '2026-11',
+    maand: 'November 2026',
+    schermen: [
+      {
+        label: 'Sport',
+        titel: 'De stand',
+        tekst: 'Tik op een competitie of op de knop bij de Formule 1 voor de <b>hele stand</b>: Eredivisie, Champions League, de grote buitenlandse competities en het kampioenschap van de F1. Elk uur bijgewerkt.',
+        waar: 'Sport → Voetbal en Motorsport',
+        beeld: teken('🏆', ['Eredivisie', 'Premier League', 'F1']),
+        kleur: ['#ff7a1a', '#a8360c'],
+      },
+      {
+        label: 'Formule 1',
+        titel: 'De laatste uitslag',
+        tekst: 'Na elke sessie de <b>top drie naast elkaar</b>, met een vrije foto van de coureurs. De rest van de top tien klap je uit.',
+        waar: 'Sport → Motorsport',
+        beeld: `
+      <div class="wn-schets wn-podium">
+        <div class="wn-trede t2"><span>2</span></div>
+        <div class="wn-trede t1"><span>1</span></div>
+        <div class="wn-trede t3"><span>3</span></div>
+      </div>`,
+        kleur: ['#b3122b', '#3d0710'],
+      },
+      {
+        label: 'Sport',
+        titel: 'Meer sporten',
+        tekst: 'Naast voetbal en motorsport nu ook <b>wielrennen, veldrijden, mountainbiken, schaatsen, tennis, darten en vechtsport</b>, met kalenders, op Vandaag en in Deze week.',
+        waar: 'Instellingen, bij Sport → Andere sporten',
+        beeld: teken('🏅', ['Fietsen', 'Schaatsen', 'Tennis', 'Darten', 'Vechtsport']),
+        kleur: ['#1a64d6', '#0a1f4d'],
+      },
+      {
+        label: 'Live',
+        titel: 'Live standen',
+        tekst: 'Speelt een van je clubs, dan zie je de <b>stand tijdens de wedstrijd</b>, elke minuut bijgewerkt. Zet het aan of uit in Instellingen.',
+        waar: 'Op Vandaag en in Sport',
+        beeld: teken('🔴', ['Live', '2 – 1']),
+        kleur: ['#e63b2e', '#5a0f09'],
+      },
+      {
+        label: 'Films & series',
+        titel: 'Zoek op maat',
+        tekst: 'Zoek een film of serie met <b>keuzes</b> (soort, sfeer, lengte), een voorbeeld dat je goed vond of een eigen omschrijving. Je eigen sterren tellen mee.',
+        waar: 'Mijn lijst, het knopje naast het zoekveld',
+        beeld: teken('🔎', ['Sfeer', 'Lengte', 'Zoals…']),
+        kleur: ['#6b3fd6', '#24104f'],
+      },
+      {
+        label: 'Vandaag',
+        titel: 'Nieuw voor jou',
+        tekst: 'Elke dag <b>drie tips</b>: recent verschenen bij jouw diensten en in jouw smaak. Daaronder <b>Nieuw op NPO Plus</b>.',
+        waar: 'Op Vandaag',
+        beeld: teken('✨', ['Tip 1', 'Tip 2', 'Tip 3']),
+        kleur: ['#0f8a8a', '#063a3a'],
+      },
+      {
+        label: 'Mijn lijst',
+        titel: 'Gestopt met kijken',
+        tekst: 'Een nieuwe status voor wat je niet afmaakt. Het staat bij <b>Gezien</b> met een label, en telt mee voor je tips. De <b>kijkdatum</b> vul je voortaan zelf in.',
+        waar: 'Op de pagina van een film of serie',
+        beeld: teken('⏹', ['Wil ik zien', 'Gezien', 'Gestopt']),
+        kleur: ['#4a4f5c', '#181a20'],
+      },
+    ],
+  },
+  {
+    uitgave: '2026-10',
+    maand: 'Oktober 2026 en eerder',
+    schermen: [
+      {
+        label: 'Kijkwijzer',
+        titel: 'Welkom',
+        tekst: 'Bij de eerste keer helpen een paar <b>welkomststappen</b> je op weg: je naam, je diensten en wat je volgt. Je naam staat als groet op Vandaag.',
+        waar: 'Instellingen → Over de app → Welkomststappen',
+        beeld: teken('👋', ['Naam', 'Diensten', 'Sport']),
+        kleur: ['#e63b2e', '#5a0f09'],
+      },
+      {
+        label: 'Deze week',
+        titel: 'Je week in één scherm',
+        tekst: 'Van maandag tot en met zondag: <b>wedstrijden, races en nieuwe afleveringen</b> van je series. Met een knop voor <b>Volgende week</b>.',
+        waar: 'Knop Deze week onderin',
+        beeld: teken('📅', ['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zo']),
+        kleur: ['#1a64d6', '#0a1f4d'],
+      },
+      {
+        label: 'Series',
+        titel: 'Waar ben je gebleven?',
+        tekst: 'Houd bij welk <b>seizoen en welke aflevering</b> je bent, en ga met één tik naar de volgende. Series met voortgang staan op Vandaag bij <b>Verder kijken</b>.',
+        waar: 'Op de pagina van een serie',
+        beeld: teken('▶', ['S2 · A5', 'Volgende']),
+        kleur: ['#0f8a8a', '#063a3a'],
+      },
+      {
+        label: 'Films & series',
+        titel: 'Trailer en acteurs',
+        tekst: 'Bij elke titel de <b>trailer</b> en de <b>acteurs</b> met foto en rol. Tik op een acteur voor zijn andere films en series, en zet ze meteen op je lijst.',
+        waar: 'Op de pagina van een film of serie',
+        beeld: teken('🎭', ['Trailer', 'Acteurs']),
+        kleur: ['#6b3fd6', '#24104f'],
+      },
+      {
+        label: 'Mijn lijst',
+        titel: 'Vegen om te verwijderen',
+        tekst: 'Veeg een titel in je lijst naar links: er verschijnt een <b>prullenbak</b>. Per ongeluk? Tik op <b>Ongedaan maken</b>.',
+        waar: 'Mijn lijst',
+        beeld: teken('🗑', ['← vegen']),
+        kleur: ['#4a4f5c', '#181a20'],
+      },
+    ],
+  },
 ];
 
 // Toont het venster. Sluiten (Klaar, Overslaan, Escape of buiten tikken) markeert hem als gezien.
-export function toonWatIsNieuw({ foto = '' } = {}) {
+// Zonder ronde: de nieuwste. start: bij welk scherm het venster opent.
+export function toonWatIsNieuw({ foto = '', uitgave = UITGAVE, start = 0 } = {}) {
   if (document.querySelector('.wn-laag')) return;
-  const schermen = SCHERMEN({ foto });
+  const rondes = RONDES({ foto });
+  const ronde = rondes.find((r) => r.uitgave === uitgave) ?? rondes[0];
+  const schermen = ronde.schermen;
   const laag = document.createElement('div');
   laag.className = 'wn-laag';
   laag.innerHTML = `
     <div class="wn-venster" role="dialog" aria-modal="true" aria-labelledby="wn-titel-0">
-      <div class="wn-boven"><span class="wn-nieuw">Nieuw in Kijkwijzer</span><button class="wn-sluit" aria-label="Sluiten">✕</button></div>
+      <div class="wn-boven"><span class="wn-nieuw">${ronde.uitgave === UITGAVE ? 'Nieuw in Kijkwijzer' : ronde.maand}</span><button class="wn-sluit" aria-label="Sluiten">✕</button></div>
       <div class="wn-schermen" tabindex="-1">${schermen
         .map(
           (s, i) => `
@@ -124,6 +294,12 @@ export function toonWatIsNieuw({ foto = '' } = {}) {
     if (e.key === 'ArrowLeft') rij.scrollBy({ left: -rij.clientWidth, behavior: 'smooth' });
   };
   document.addEventListener('keydown', toets);
+  if (start > 0) {
+    rij.style.scrollSnapType = 'none';
+    rij.scrollLeft = start * rij.clientWidth;
+    rij.style.scrollSnapType = '';
+    bij();
+  }
   verder.addEventListener('click', () => (nu() >= schermen.length - 1 ? sluit() : rij.scrollTo({ left: (nu() + 1) * rij.clientWidth, behavior: 'smooth' })));
   laag.querySelector('.wn-sluit').addEventListener('click', sluit);
   laag.addEventListener('click', (e) => e.target === laag && sluit());

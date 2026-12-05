@@ -1,4 +1,4 @@
-import { toonWatIsNieuw, moetWatIsNieuwTonen, markeerWatIsNieuw } from './watisnieuw.js';
+import { toonWatIsNieuw, moetWatIsNieuwTonen, markeerWatIsNieuw, RONDES } from './watisnieuw.js';
 import './style.css';
 import { veilig, veiligeUrl } from './veilig.js';
 import { soortSleutel, leesSleutel, bewaarSleutel, wisSleutel } from './sleutel.js';
@@ -4243,6 +4243,14 @@ async function toonInstellingen({ welkom = null } = {}) {
       <p class="zacht onder-kaart uitleg">Wat je niet kiest, verdwijnt uit beeld. Je lijst en keuzes blijven bewaard, ook als je wisselt.</p>
     </section>
 
+    <section class="blok wn-blok">
+      <a class="wn-ingang" href="#/nieuw">
+        <span class="wn-ingang-teken" aria-hidden="true">✨</span>
+        <span class="wn-ingang-tekst"><strong>Wat is nieuw</strong><span>Alle veranderingen in de app, per maand</span></span>
+        <span class="wn-ingang-pijl" aria-hidden="true">›</span>
+      </a>
+    </section>
+
     <section class="blok">
       <h2>Vandaag</h2>
       <div class="kaart inrichten-vak" data-groep="vandaag" id="inrichten-instellingen">${inrichtenHtml()}</div>
@@ -4454,7 +4462,6 @@ async function toonInstellingen({ welkom = null } = {}) {
       </div>
       </div>
       <div class="over-links">
-        <button class="link-knop" id="wat-is-nieuw">Wat is nieuw</button>
         <button class="link-knop" id="welkom-opnieuw">Welkomststappen opnieuw doorlopen</button>
       </div>
       ${BRON}
@@ -4805,7 +4812,6 @@ async function toonInstellingen({ welkom = null } = {}) {
     if (!leesProfielFoto()) document.getElementById('profiel-letter').innerHTML = avatarHtml('avatar-middel');
   });
   document.getElementById('welkom-opnieuw').addEventListener('click', () => (location.hash = '#/welkom'));
-  document.getElementById('wat-is-nieuw').addEventListener('click', laatWatIsNieuwZien);
 
   if (welkom) richtInAlsWelkomststap(welkom);
   else klapInstellingenIn();
@@ -5215,8 +5221,8 @@ async function route() {
   if (location.hash === '#/sport' && !sportOpVandaag()) history.replaceState(null, '', '#/');
   if (['#/films', '#/ontdekken', '#/opmaat'].includes(location.hash) && !filmsAan()) history.replaceState(null, '', '#/');
   const plek =
-    { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen', '#/profiel': 'profiel' }[location.hash] || (standCode ? 'stand' : titelId || acteurId ? 'films' : 'vandaag');
-  document.querySelectorAll('.balk a').forEach((a) => a.classList.toggle('actief', a.dataset.plek === (['ontdekken', 'opmaat'].includes(plek) ? 'films' : plek === 'stand' ? 'sport' : plek)));
+    { '#/films': 'films', '#/ontdekken': 'ontdekken', '#/opmaat': 'opmaat', '#/week': 'week', '#/sport': 'sport', '#/instellingen': 'instellingen', '#/instellingen/backup': 'instellingen', '#/nieuw': 'nieuw', '#/profiel': 'profiel' }[location.hash] || (standCode ? 'stand' : titelId || acteurId ? 'films' : 'vandaag');
+  document.querySelectorAll('.balk a').forEach((a) => a.classList.toggle('actief', a.dataset.plek === (['ontdekken', 'opmaat'].includes(plek) ? 'films' : plek === 'stand' ? 'sport' : plek === 'nieuw' ? 'instellingen' : plek)));
   // Naar een ander tabblad onderin: een openstaande zoekterm vergeten, zodat je bij terugkomen je lijst ziet.
   // (Een titel of acteur openen vanuit het zoeken hoort bij Mijn lijst; dan blijft hij staan.)
   if (!['films', 'ontdekken', 'opmaat', 'stand'].includes(plek)) {
@@ -5225,6 +5231,7 @@ async function route() {
   }
   if (welkomStap) toonWelkom(welkomStap[1] ?? 'naam');
   else if (location.hash === '#/profiel') toonProfiel();
+  else if (location.hash === '#/nieuw') toonWatIsNieuwOverzicht();
   else if (plek === 'instellingen') toonInstellingen().then(() => location.hash === '#/instellingen/backup' && document.getElementById('backup-blok')?.scrollIntoView());
   else if (plek === 'sport') toonSport();
   else if (plek === 'week') toonWeek();
@@ -5293,11 +5300,50 @@ window.addEventListener('hashchange', () => {
 Promise.resolve(route()).finally(openingNaarApp);
 
 // Wat is nieuw: met een foto van het stadion van je eerste club (of zomaar een), als die er is.
-async function laatWatIsNieuwZien() {
+async function wnFoto() {
   const fotos = await laadSportFotos().catch(() => ({}));
   const clubs = leesVoetbalKeuzes().clubs;
   const f = fotos?.clubs?.[clubs.find((id) => fotos.clubs?.[id]?.foto)] ?? Object.values(fotos?.clubs ?? {}).find((x) => x.foto);
-  toonWatIsNieuw({ foto: (f && veiligeUrl(f.foto)) || '' });
+  return (f && veiligeUrl(f.foto)) || '';
+}
+async function laatWatIsNieuwZien(uitgave, start = 0) {
+  toonWatIsNieuw({ foto: await wnFoto(), uitgave, start });
+}
+
+// Instellingen → Wat is nieuw: alle rondes, de nieuwste bovenaan. Tik op een maand of een regel
+// en het venster met de schermen opent daar.
+function toonWatIsNieuwOverzicht() {
+  const rondes = RONDES();
+  app.innerHTML = `
+    <header class="kop">${terugKnop('#/instellingen', 'Instellingen')}</header>
+    ${schermKop('Wat is nieuw', 'Kijkwijzer')}
+    <section class="wn-overzicht">
+      <p class="zacht wn-intro">Alles wat er in de app is bijgekomen. Tik op een onderdeel voor de uitleg.</p>
+      ${rondes
+        .map(
+          (r) => `
+        <article class="wn-maand">
+          <button class="wn-maand-kop" data-uitgave="${r.uitgave}" data-start="0" style="--van:${r.schermen[0].kleur[0]};--tot:${r.schermen[0].kleur[1]}">
+            <span class="wn-maand-naam">${r.maand}</span>
+            <span class="wn-maand-aantal">${r.schermen.length} nieuwe onderdelen · Bekijk ›</span>
+          </button>
+          <ol class="wn-maand-lijst">${r.schermen
+            .map(
+              (x, i) => `<li><button data-uitgave="${r.uitgave}" data-start="${i}">
+                <span class="wn-stip" style="--van:${x.kleur[0]}"></span>
+                <span class="wn-regel"><small>${x.label}</small><strong>${x.titel}</strong></span>
+                <span class="wn-ingang-pijl" aria-hidden="true">›</span>
+              </button></li>`
+            )
+            .join('')}</ol>
+        </article>`
+        )
+        .join('')}
+    </section>`;
+  app.querySelector('.wn-overzicht').addEventListener('click', (e) => {
+    const knop = e.target.closest('[data-uitgave]');
+    if (knop) laatWatIsNieuwZien(knop.dataset.uitgave, Number(knop.dataset.start));
+  });
 }
 // Alleen voor wie de app al gebruikte (welkomststappen gedaan), en alleen op Vandaag.
 if (welkomGedaan() && moetWatIsNieuwTonen()) {

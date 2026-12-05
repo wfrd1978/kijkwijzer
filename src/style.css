@@ -1547,3 +1547,33 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
   color: #fff; letter-spacing: .04em; border-color: color-mix(in srgb, var(--team) 70%, #fff);
   background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--team) 75%, #fff) 0%, var(--team) 55%, color-mix(in srgb, var(--team) 70%, #000) 100%);
 }
+
+/* Wat is nieuw: ingang in Instellingen en de pagina met alle rondes (december 2026) */
+.wn-ingang { display: flex; align-items: center; gap: 14px; margin: 18px 0 6px; padding: 14px 16px; border-radius: 18px; text-decoration: none; color: #fff;
+  background: linear-gradient(135deg, var(--accent), #5a0f09); box-shadow: 0 10px 24px rgb(0 0 0 / 0.18); }
+.wn-ingang-teken { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgb(255 255 255 / 0.18); font-size: 1.3rem; }
+.wn-ingang-tekst { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wn-ingang-tekst strong { font-family: var(--kop); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1; }
+.wn-ingang-tekst span { font-size: 0.85rem; opacity: 0.85; }
+.wn-ingang-pijl { flex: none; font-size: 1.5rem; line-height: 1; opacity: 0.8; }
+.wn-overzicht { display: flex; flex-direction: column; gap: 22px; padding-bottom: 24px; }
+.wn-intro { margin: 0; }
+.wn-maand { border-radius: 20px; overflow: hidden; background: var(--vlak); }
+.wn-maand-kop { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; width: 100%; min-height: 120px; padding: 18px;
+  color: #fff; background: radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.18), transparent 60%), linear-gradient(135deg, var(--van), var(--tot)); }
+.wn-maand-naam { font-family: var(--kop); font-weight: 800; font-size: 2.1rem; line-height: 0.95; text-transform: uppercase; letter-spacing: 0.01em; }
+.wn-maand-aantal { font-size: 0.85rem; font-weight: 600; opacity: 0.85; }
+.wn-maand-lijst { list-style: none; margin: 0; padding: 4px 0; }
+.wn-maand-lijst li + li { border-top: 1px solid var(--lijn); }
+.wn-maand-lijst button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; color: var(--tekst); }
+.wn-stip { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--van); }
+.wn-regel { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.wn-regel small { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--zacht); }
+.wn-regel strong { font-weight: 600; }
+.wn-maand-lijst .wn-ingang-pijl { color: var(--zacht); font-size: 1.2rem; }
+.wn-maand-kop:focus-visible, .wn-maand-lijst button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* Schets met een groot teken en labels (venster Wat is nieuw) */
+.wn-teken { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.wn-symbool { font-family: var(--kop); font-weight: 900; font-size: 3.6rem; line-height: 1; filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.3)); }
+.wn-pillen { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.wn-pillen span { padding: 5px 11px; border-radius: 999px; background: rgb(255 255 255 / 0.18); font-size: 0.78rem; font-weight: 700; }
