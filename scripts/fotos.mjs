@@ -9,6 +9,9 @@ import { SPORTERS } from '../src/sporters.js';
 
 const MAX_NIEUW = 80; // per nacht, zodat de stap kort blijft
 const OPNIEUW = 30 * 86400000;
+// Hooguit zes minuten zoeken; daarna bewaren wat er is (de bouw van de app heeft een tijdslimiet).
+const EIND = Date.now() + 6 * 60000;
+const tijdOp = () => Date.now() > EIND;
 const wacht = (ms) => new Promise((klaar) => setTimeout(klaar, ms));
 const fetcher = (adres) => fetch(adres, { headers: { 'User-Agent': 'Kijkwijzer/1.0 (https://github.com/wfrd1978/kijkwijzer)' }, signal: AbortSignal.timeout(20000) });
 const lees = async (naam) => { try { return JSON.parse(await readFile(new URL(`../public/${naam}.json`, import.meta.url), 'utf8')); } catch { return null; } };
@@ -45,7 +48,7 @@ for (let poging = 1; poging <= 3 && !circuits.length; poging++) {
 
 let nieuw = 0;
 const zoek = async (soort, id, label, haal) => {
-  if (!nodig(fotos[soort][id]) || nieuw >= MAX_NIEUW) return;
+  if (!nodig(fotos[soort][id]) || nieuw >= MAX_NIEUW || tijdOp()) return;
   nieuw += 1;
   try {
     const foto = await haal();
@@ -56,14 +59,6 @@ const zoek = async (soort, id, label, haal) => {
   }
   await wacht(900);
 };
-for (const c of circuits) {
-  const titel = decodeURIComponent(String(c.url ?? '').split('/wiki/')[1] ?? '').replace(/_/g, ' ');
-  await zoek('circuits', c.circuitId, c.circuitName, () => circuitFoto(titel, c.Location?.locality ?? c.circuitName, { fetcher }));
-}
-for (const [id, club] of clubs) await zoek('clubs', id, club.naam, () => stadionFoto([club.vol, club.naam], { fetcher }));
-// De naam erbij, zodat de app een club in een nieuwskop kan herkennen.
-for (const [id, club] of clubs) if (fotos.clubs[id]?.foto) Object.assign(fotos.clubs[id], { naam: club.naam, vol: club.vol ?? '' });
-
 // Sporters (wielrennen, vechtsport, tennis, darten, schaatsen) en F1-coureurs: een foto van TheSportsDB.
 // Die foto's zijn niet vrij van rechten; bewuste keuze van de eigenaar, alleen als aanvulling waar
 // Wikipedia geen vrije foto heeft. De app toont ze met 'TheSportsDB' als bron. Op wiki-titel bewaard.
@@ -92,7 +87,7 @@ const mensen = [
 let sportersNieuw = 0;
 let missers = 0;
 for (const m of mensen) {
-  if (missers >= 2) break; // TheSportsDB is even dicht: de rest de volgende nacht
+  if (missers >= 2 || tijdOp()) break; // TheSportsDB even dicht of de tijd is op: de rest de volgende nacht
   if (!nodig(fotos.sporters[m.titel]) || sportersNieuw >= 120) continue;
   sportersNieuw += 1;
   try {
@@ -105,6 +100,15 @@ for (const m of mensen) {
   }
   await wacht(2100); // de gratis versie staat ongeveer 30 vragen per minuut toe
 }
+
+// Daarna stadions en circuits (de meeste zijn al bekend).
+for (const c of circuits) {
+  const titel = decodeURIComponent(String(c.url ?? '').split('/wiki/')[1] ?? '').replace(/_/g, ' ');
+  await zoek('circuits', c.circuitId, c.circuitName, () => circuitFoto(titel, c.Location?.locality ?? c.circuitName, { fetcher }));
+}
+for (const [id, club] of clubs) await zoek('clubs', id, club.naam, () => stadionFoto([club.vol, club.naam], { fetcher }));
+// De naam erbij, zodat de app een club in een nieuwskop kan herkennen.
+for (const [id, club] of clubs) if (fotos.clubs[id]?.foto) Object.assign(fotos.clubs[id], { naam: club.naam, vol: club.vol ?? '' });
 
 await writeFile(new URL('../public/fotos.json', import.meta.url), JSON.stringify({ op: new Date().toISOString(), ...fotos }));
 const met = (o) => Object.values(o).filter((x) => x.foto).length;
