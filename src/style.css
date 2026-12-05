@@ -1720,3 +1720,12 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .ijk .oog.l { left: 50%; margin-left: -0.12em; clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 100%); }
 .ijk .oog.r { right: -0.01em; clip-path: polygon(0 0, 100% 38%, 100% 100%, 0 100%); }
 .logo-woord, .pf-merk, .payoff-regel strong { display: inline-flex; align-items: baseline; }
+
+/* ===== F1-logo: fotootje van de auto van Max Verstappen ===== */
+.f1-logo { position: relative; display: block; overflow: hidden; padding: 0 !important; background: #1b2340 !important; }
+.f1-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.f1-logo b { position: absolute; left: 3px; bottom: 1px; font-family: var(--kop); font-weight: 800; font-style: italic; font-size: 0.7rem; line-height: 1; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / 0.8); }
+.f1-logo.zonder-foto { display: grid; place-items: center; background: #e10600 !important; }
+.f1-logo.zonder-foto b { position: static; font-size: 0.95rem; text-shadow: none; }
+.stand-kaart-merk.f1-logo { flex: none; }
+.keuze-merk.f1-logo { width: 54px; min-width: 54px; }

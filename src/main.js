@@ -2775,6 +2775,12 @@ function sportFoto(f) {
 
 // Laadt een foto niet (offline, of weg bij Wikimedia), dan de kaart zonder foto.
 document.addEventListener('error', (e) => {
+  if (e.target?.parentElement?.classList?.contains('f1-logo')) {
+    // Fotootje van het F1-logo niet te laden: dan de rode tegel met F1.
+    e.target.parentElement.classList.add('zonder-foto');
+    e.target.remove();
+    return;
+  }
   if (e.target?.classList?.contains('autofoto')) {
     // Auto niet te laden: de foto en het bronregeltje weg; de kaart blijft donker met de finishvlag.
     e.target.parentElement?.querySelector('.fotobron')?.remove();
@@ -2835,7 +2841,17 @@ const RACE_TEKENING = `<svg class="race-tekening" viewBox="0 0 400 190" preserve
   <path d="M-10 172 C110 132 250 206 410 128" stroke="#e10600" stroke-width="12" fill="none" />
   <path d="M-10 172 C110 132 250 206 410 128" stroke="#f3f1ec" stroke-width="12" stroke-dasharray="18 18" fill="none" />
 </svg>`;
-const raceTegel = (serie, klasse) => `<span class="${klasse} livery livery-${veilig(serie)}" aria-hidden="true"><b>${veilig(RACE_MERK[serie] ?? '')}</b></span>`;
+// Het F1-logo is een fotootje van de auto van Max Verstappen (vrije foto, Wikimedia Commons);
+// is die foto er (nog) niet, dan de rode tegel met F1.
+function f1Logo(klasse) {
+  const titel = AUTO_WIKI.red_bull;
+  const f = bewaardeFoto(titel);
+  const foto = f && veiligeUrl(f.foto);
+  if (!foto) return '';
+  return `<span class="${klasse} f1-logo" aria-hidden="true" title="${veilig(['Foto: ' + titel, f.maker, f.licentie].filter(Boolean).join(' · '))}"><img src="${foto}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><b>F1</b></span>`;
+}
+const raceTegel = (serie, klasse) =>
+  (serie === 'f1' && f1Logo(klasse)) || `<span class="${klasse} livery livery-${veilig(serie)}" aria-hidden="true"><b>${veilig(RACE_MERK[serie] ?? '')}</b></span>`;
 
 // Getekende bergen (eigen tekening, geen foto) als achtergrond voor de koerskaart.
 const BERGEN = `<svg class="sportkaart-tekening" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -3124,7 +3140,7 @@ async function standVandaagHtml() {
   const kaart = (code, kop, sub, podium, onder, extra = '') => {
     const [a, b] = STAND_KLEUR[code];
     return `<a class="stand-kaart" href="#/stand/${code}" style="--van:${a};--tot:${b}"${extra}>
-      <div class="stand-kaart-kop">${code === 'f1' ? '<span class="stand-kaart-merk">F1</span>' : `<span class="standen-logo"><img src="https://crests.football-data.org/${COMPETITIE_LOGO[code]}.png" alt="" loading="lazy" /></span>`}<span><strong>${veilig(kop)}</strong><small>${veilig(sub)}</small></span></div>
+      <div class="stand-kaart-kop">${code === 'f1' ? f1Logo('stand-kaart-merk') || '<span class="stand-kaart-merk">F1</span>' : `<span class="standen-logo"><img src="https://crests.football-data.org/${COMPETITIE_LOGO[code]}.png" alt="" loading="lazy" /></span>`}<span><strong>${veilig(kop)}</strong><small>${veilig(sub)}</small></span></div>
       <ol class="stand-podium">${podium}</ol>
       ${onder}
     </a>`;
@@ -4589,7 +4605,7 @@ async function toonInstellingen({ welkom = null } = {}) {
         <div class="keuzes tegel-keuzes" id="motorsport-keuze">${[['f1', { naam: 'Formule 1' }], ...Object.entries(SERIES)]
           .map(([k, x]) => {
             const aan = k === 'f1' ? f1Volgen() : leesMotorKeuzes().includes(k);
-            return keuzeTegel(`data-serie="${k}"`, aan, `<span class="keuze-merk livery-${k}">${veilig(RACE_MERK[k] ?? x.naam)}</span>`, x.naam);
+            return keuzeTegel(`data-serie="${k}"`, aan, (k === 'f1' && f1Logo('keuze-merk')) || `<span class="keuze-merk livery-${k}">${veilig(RACE_MERK[k] ?? x.naam)}</span>`, x.naam);
           })
           .join('')}</div>
         <div id="coureurs-blok"${f1Volgen() ? '' : ' hidden'}>
