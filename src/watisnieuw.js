@@ -34,6 +34,14 @@ export const RONDES = ({ foto = '' } = {}) => [
     maand: 'December 2026',
     schermen: [
       {
+        label: 'Profiel',
+        titel: 'Je eigen profiel',
+        tekst: 'Tik rechtsboven op je rondje. Met het <b>potloodje</b> zet je er een foto in. Je ziet je <b>cijfers</b>, je <b>favoriete films en series</b> en al je <b>clubs en sporters</b> bij elkaar.',
+        waar: 'Rechtsboven op elk hoofdscherm',
+        beeld: teken('👤', ['Foto', 'Favorieten', 'Clubs', 'Sporters']),
+        kleur: ['#23262e', '#0f1013'],
+      },
+      {
         label: 'Kijkwijzer',
         titel: 'Een echt startscherm',
         tekst: 'Bij het openen verschijnt <b>Kijkwijzer</b> letter voor letter op een wit scherm. Daarna vliegt de naam naar boven en wordt hij de kop van Vandaag. Tik erop om het over te slaan.',

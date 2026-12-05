@@ -4240,6 +4240,14 @@ async function toonInstellingen({ welkom = null } = {}) {
     <header class="kop"><h1>Instellingen</h1></header>
     <div class="instellingen">
 
+    <section class="blok wn-blok">
+      <a class="wn-ingang" href="#/nieuw">
+        <span class="wn-ingang-teken" aria-hidden="true">✨</span>
+        <span class="wn-ingang-tekst"><strong>Wat is nieuw</strong><span>Alle veranderingen in de app, per maand</span></span>
+        <span class="wn-ingang-pijl" aria-hidden="true">›</span>
+      </a>
+    </section>
+
     <section class="blok profiel-blok">
       <div data-groep="naam" class="kaart profiel-kaart">
         <a class="profiel-knop" href="#/profiel" aria-label="Je profiel" id="profiel-letter">${avatarHtml('avatar-middel')}</a>
@@ -4254,13 +4262,6 @@ async function toonInstellingen({ welkom = null } = {}) {
       <p class="zacht onder-kaart uitleg">Wat je niet kiest, verdwijnt uit beeld. Je lijst en keuzes blijven bewaard, ook als je wisselt.</p>
     </section>
 
-    <section class="blok wn-blok">
-      <a class="wn-ingang" href="#/nieuw">
-        <span class="wn-ingang-teken" aria-hidden="true">✨</span>
-        <span class="wn-ingang-tekst"><strong>Wat is nieuw</strong><span>Alle veranderingen in de app, per maand</span></span>
-        <span class="wn-ingang-pijl" aria-hidden="true">›</span>
-      </a>
-    </section>
 
     <section class="blok">
       <h2>Vandaag</h2>
@@ -4878,6 +4879,9 @@ function leesKijkprofiel() {
   }
 }
 
+// Profiel, zoals in Uitgelezen: een profielkaart met foto (potloodje om te wijzigen), grote cijfers,
+// je favoriete films en series, je clubs en sporters, en onderaan Over jou.
+const POTLOOD = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2.2"/></svg>';
 async function toonProfiel() {
   const nr = schermNr;
   const titels = filmsAan() ? await alleTitels() : [];
@@ -4886,50 +4890,46 @@ async function toonProfiel() {
   const films = gezien.filter((t) => t.soort === 'film').length;
   const series = gezien.filter((t) => t.soort === 'serie').length;
   const vijf = gezien.filter((t) => t.sterren === 5).length;
+  const wil = titels.filter((t) => t.status === 'Wil ik zien').length;
   const foto = leesProfielFoto();
   const naam = leesNaam();
-  const volg = sportOpVandaag()
-    ? [voetbalStand(), motorStand(), fietsenStand()].filter((x) => !/^(Nog niets gekozen|Nog niets|Niets gekozen|Geen)/.test(x))
-    : [];
+  const kijkprofiel = leesKijkprofiel();
+  const cijfer = (n, tekst) => `<div class="pf-cijfer"><strong>${n}</strong><span>${tekst}</span></div>`;
   app.innerHTML = `
     <header class="kop">${terugKnop('#/')}</header>
-    <section class="profiel">
-      <div class="profiel-kop">
-        <label class="profiel-foto-kiezen" aria-label="Kies een profielfoto">
+    <section class="profiel pf">
+      <div class="pf-kaart">
+        <div class="avatar-vak">
           ${avatarHtml('avatar-groot')}
           <input type="file" accept="image/*" id="p-foto" hidden />
-        </label>
-        <div class="profiel-wie">
+          ${
+            foto
+              ? `<button class="foto-bewerk" id="p-foto-bewerk" aria-label="Profielfoto wijzigen" aria-expanded="false">${POTLOOD}</button>`
+              : `<label class="foto-bewerk" for="p-foto" aria-label="Profielfoto toevoegen">${POTLOOD}</label>`
+          }
+        </div>
+        ${foto ? `<div class="foto-menu" id="foto-menu" hidden><label class="foto-menu-knop" for="p-foto">Andere foto</label><button class="foto-menu-knop" id="p-foto-weg">Weghalen</button></div>` : ''}
+        <div class="pf-wie">
           <h1 id="profiel-naam-kop">${veilig(naam || 'Mijn profiel')}</h1>
-          ${filmsAan() ? `<p class="zacht">${films === 1 ? '1 film' : `${films} films`} en ${series === 1 ? '1 serie' : `${series} series`} gezien · ${vijf} met vijf sterren</p>` : ''}
-          <div class="foto-knoppen">
-            <label class="link-knop" for="p-foto">${foto ? 'Andere foto' : 'Foto toevoegen'}</label>
-            ${foto ? '<button class="link-knop zacht" id="p-foto-weg">Weghalen</button>' : ''}
-          </div>
+          <p>${foto ? '' : '<label for="p-foto" class="pf-foto-tip">Tik op het potloodje voor een foto · </label>'}${filmsAan() ? `${films === 1 ? '1 film' : `${films} films`} en ${series === 1 ? '1 serie' : `${series} series`} gezien` : 'Sportliefhebber'}</p>
         </div>
       </div>
+      ${filmsAan() ? `<div class="pf-cijfers">${cijfer(films, 'Films gezien')}${cijfer(series, 'Series gezien')}${cijfer(vijf, 'Vijf sterren')}${cijfer(wil, 'Wil ik zien')}</div>` : ''}
       ${
         filmsAan()
-          ? besteRij('Mijn beste films', besteTitels(titels, 'film'), 'Geef een film die je zag vier of vijf sterren, dan staat hij hier.') +
-            besteRij('Mijn beste series', besteTitels(titels, 'serie'), 'Geef een serie die je zag vier of vijf sterren, dan staat hij hier.')
+          ? besteRij('Favoriete films', besteTitels(titels, 'film'), 'Geef een film die je zag vier of vijf sterren, dan staat hij hier.') +
+            besteRij('Favoriete series', besteTitels(titels, 'serie'), 'Geef een serie die je zag vier of vijf sterren, dan staat hij hier.')
           : ''
       }
-      ${
-        sportOpVandaag()
-          ? `<section class="profiel-sectie">
-               <h2 class="vak-kop">Wat je volgt</h2>
-               ${volg.length ? `<p class="volg-regel">${volg.map((x) => veilig(x)).join(' · ')}</p>` : '<p class="zacht klein">Nog niets gekozen.</p>'}
-               <a class="stil-link" href="#/instellingen">Aanpassen in Instellingen ›</a>
-             </section>`
-          : ''
-      }
-      <section class="profiel-sectie">
-        <h2 class="vak-kop">Over jou</h2>
+      ${sportOpVandaag() ? '<div id="pf-sport"></div>' : ''}
+      <details class="pf-over" id="pf-over"${naam || kijkprofiel ? '' : ' open'}>
+        <summary><h2 class="vak-kop">Over jou</h2><span class="zacht">${filmsAan() ? 'Naam en wat je graag kijkt' : 'Naam en wat je graag volgt'}</span></summary>
         <label class="veld">Naam<input id="p-naam" value="${veilig(naam)}" maxlength="40" placeholder="Je voornaam" autocomplete="given-name" /></label>
-        <label class="veld">${filmsAan() ? 'Wat kijk je graag?' : 'Wat volg je graag?'}<textarea id="p-kijkprofiel" rows="5" maxlength="2000" placeholder="${filmsAan() ? 'Bijvoorbeeld: spannende series uit Scandinavië, films van Christopher Nolan, sportdocumentaires' : 'Bijvoorbeeld: Feyenoord, de klassiekers en de Formule 1'}">${veilig(leesKijkprofiel())}</textarea></label>
+        <label class="veld">${filmsAan() ? 'Wat kijk je graag?' : 'Wat volg je graag?'}<textarea id="p-kijkprofiel" rows="5" maxlength="2000" placeholder="${filmsAan() ? 'Bijvoorbeeld: spannende series uit Scandinavië, films van Christopher Nolan, sportdocumentaires' : 'Bijvoorbeeld: Feyenoord, de klassiekers en de Formule 1'}">${veilig(kijkprofiel)}</textarea></label>
         <p class="zacht klein" id="p-opgeslagen">Alleen op deze telefoon en in je backup.</p>
-      </section>
+      </details>
     </section>`;
+  if (sportOpVandaag()) vulProfielSport(nr);
   const opgeslagen = document.getElementById('p-opgeslagen');
   let timer;
   const bewaar = () => {
@@ -4947,6 +4947,12 @@ async function toonProfiel() {
     });
     veld.addEventListener('blur', bewaar);
   }
+  // Het potloodje: zonder foto meteen een foto kiezen, met foto het menu Andere foto / Weghalen.
+  document.getElementById('p-foto-bewerk')?.addEventListener('click', (e) => {
+    const menu = document.getElementById('foto-menu');
+    menu.hidden = !menu.hidden;
+    e.currentTarget.setAttribute('aria-expanded', String(!menu.hidden));
+  });
   document.getElementById('p-foto').addEventListener('change', async (e) => {
     const bestand = e.target.files?.[0];
     if (!bestand) return;
@@ -4967,6 +4973,44 @@ async function toonProfiel() {
     }
     toonProfiel();
   });
+}
+
+// Je favoriete clubs, landen en sporters op het profiel, als ronde beelden om opzij te vegen.
+async function vulProfielSport(nr) {
+  const vak = () => (nr === schermNr ? document.getElementById('pf-sport') : null);
+  const keuzes = leesVoetbalKeuzes();
+  const codes = leesCoureurs();
+  const [schema, stand] = await Promise.all([keuzes.clubs.length ? haalVoetbalSchema().catch(() => null) : null, codes.length ? haalF1Stand().catch(() => null) : null]);
+  if (!vak()) return;
+  const ploegen = new Map((schema?.wedstrijden ?? []).flatMap((w) => [w.thuis, w.uit]).map((p) => [p.id, p]));
+  const clubs = keuzes.clubs.map((id) => ploegen.get(id)).filter(Boolean);
+  const coureurs = (stand?.tabel ?? []).filter((r) => codes.includes(r.code));
+  const groepen = [
+    ['Formule 1', 'Coureurs', coureurs.map((r) => ({ naam: r.naam, wiki: r.wiki, kleur: r.kleur, code: r.code, tab: 'motor' }))],
+    ...Object.keys(SPORTERS).map((sport) => [
+      { wielrennen: 'Renners', vechtsport: 'Vechters', tennis: 'Tennissers', darten: 'Darters', schaatsen: 'Schaatsers' }[sport],
+      null,
+      gevolgdeSporters(sport).map((p) => ({ ...sporterAlsRij(p), tab: sport })),
+    ]),
+  ].map(([a, b, lijst]) => [b ?? a, lijst]).filter(([, lijst]) => lijst.length);
+  const alle = groepen.flatMap(([, lijst]) => lijst);
+  const fotos = alle.length ? await haalCoureurFotos(alle.map((r) => r.wiki)).catch(() => ({})) : {};
+  if (!vak()) return;
+  const persoon = (r) => `<li><a href="#/sport" data-naar-tab="${r.tab}">${coureurBeeld(r, fotos, 'pf-foto')}<span>${veilig(r.naam)}</span></a></li>`;
+  const rij = (kop, inhoud) => `<div class="pf-groep"><p class="label pf-groep-kop">${kop}</p><ul class="pf-rij">${inhoud}</ul></div>`;
+  const iets = clubs.length || keuzes.landen.length || alle.length;
+  vak().innerHTML = `
+    <section class="profiel-sectie">
+      <h2 class="vak-kop">Jouw sport</h2>
+      <div class="pf-groepen">
+      ${clubs.length ? rij('Clubs', clubs.map((p) => `<li><a href="#/sport" data-naar-tab="voetbal">${embleem(p, 'pf-logo')}<span>${veilig(p.naam)}</span></a></li>`).join('')) : ''}
+      ${keuzes.landen.length ? rij('Landen', keuzes.landen.map((c) => `<li><a href="#/sport" data-naar-tab="voetbal"><span class="pf-logo pf-vlag">${vlag(c)}</span><span>${veilig(c === 'NL' ? 'Oranje' : VOLG_LANDEN[c].naam)}</span></a></li>`).join('')) : ''}
+      ${groepen.map(([kop, lijst]) => rij(kop, lijst.map(persoon).join(''))).join('')}
+      </div>
+      ${iets ? '' : '<p class="zacht klein">Nog geen favorieten. Kies je clubs en sporters in Instellingen, bij Sport.</p>'}
+      ${fotoCredits(alle, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Wikimedia Commons: ${fotoCredits(alle, fotos)}</p></details>` : ''}
+      <a class="stil-link" href="#/instellingen">Aanpassen in Instellingen ›</a>
+    </section>`;
 }
 
 // --- Welkom: de eerste keer de app in een paar stappen op jou instellen ---
