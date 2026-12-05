@@ -1029,7 +1029,7 @@ body:not(.welkom-modus) .uitleg { display: none; }
 .uitslag-kaart .uitslag-plaats, .uitslag-kaart .podium-tijd, .uitslag-kaart .uitslag-tijd, .uitslag-kaart .bron, .uitslag-kaart .stil-link { color: rgb(255 255 255 / 0.75); }
 .uitslag-kaart .bron a { color: inherit; }
 .uitslag-kaart .uitslag-lijst li { border-top-color: rgb(255 255 255 / 0.15); }
-.podium-rondje.met-foto { overflow: visible; }
+.podium-rondje.heeft-foto { overflow: visible; } /* niet met-foto: die naam is van de sportfoto's */
 .podium-rondje img { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 3px solid var(--team); background: var(--team); }
 
 /* F1-uitslag: bron en fotografen ingeklapt (de licentie van de foto's vraagt om vermelding) */

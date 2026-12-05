@@ -17,6 +17,11 @@ const FEEDS = {
   wielrennen: 'https://feeds.nos.nl/nossportwielrennen',
   sport: 'https://feeds.nos.nl/nossportalgemeen',
 };
+// Andere bronnen per sport: alleen de kop, letterlijk, met bron en link (zoals bij de NOS). Wielerflits
+// biedt een openbare feed aan; uitdrukkelijke toestemming is er niet, gebruik is een keuze van de eigenaar.
+const ANDERE = {
+  wielerflits: { soort: 'wielrennen', bron: 'Wielerflits', adres: 'https://www.wielerflits.nl/feed/', link: /^https:\/\/www\.wielerflits\.nl\// },
+};
 const MAX_UREN = 48;
 const UA = { 'user-agent': 'Kijkwijzer-sportnieuws/1.0 (https://wfrd1978.github.io/kijkwijzer/)' };
 
@@ -102,9 +107,13 @@ const veld = (item, naam) => ontcijfer(item.match(new RegExp(`<${naam}[^>]*>([\\
 const grens = Date.now() - MAX_UREN * 3600000;
 const berichten = new Map(); // link → bericht (een bericht kan in meer feeds staan)
 let gelukt = 0;
-for (const [soort, adres] of Object.entries(FEEDS)) {
+const alleFeeds = [
+  ...Object.entries(FEEDS).map(([soort, adres]) => ({ naam: soort, soort, adres, bron: 'NOS', link: /^https:\/\/nos\.nl\// })),
+  ...Object.entries(ANDERE).map(([naam, f]) => ({ naam, ...f })),
+];
+for (const { naam, soort, adres, bron, link: magLink } of alleFeeds) {
   try {
-    const antwoord = await fetch(adres, { signal: AbortSignal.timeout(30000) });
+    const antwoord = await fetch(adres, { headers: bron === 'NOS' ? {} : UA, signal: AbortSignal.timeout(30000) });
     if (!antwoord.ok) throw new Error(`status ${antwoord.status}`);
     const xml = await antwoord.text();
     let n = 0;
@@ -112,15 +121,15 @@ for (const [soort, adres] of Object.entries(FEEDS)) {
       const titel = veld(item, 'title');
       const link = veld(item, 'link');
       const tijd = new Date(veld(item, 'pubDate'));
-      // Alleen echte NOS-links en berichten van de laatste twee dagen.
-      if (!titel || !/^https:\/\/nos\.nl\//.test(link) || Number.isNaN(tijd.getTime()) || tijd.getTime() < grens) continue;
-      if (!berichten.has(link)) berichten.set(link, { titel, link, tijd: tijd.toISOString(), soort });
+      // Alleen echte links van de bron zelf en berichten van de laatste twee dagen.
+      if (!titel || !magLink.test(link) || Number.isNaN(tijd.getTime()) || tijd.getTime() < grens) continue;
+      if (!berichten.has(link)) berichten.set(link, { titel, link, tijd: tijd.toISOString(), soort, ...(bron === 'NOS' ? {} : { bron }) });
       n += 1;
     }
     gelukt += 1;
-    console.log(`${soort}: ${n} koppen`);
+    console.log(`${naam}: ${n} koppen`);
   } catch (fout) {
-    console.log(`${soort}: niet gelukt (${fout.message})`);
+    console.log(`${naam}: niet gelukt (${fout.message})`);
   }
 }
 
@@ -160,5 +169,5 @@ for (const [sport, pagina] of Object.entries(LIVEBLOG_PAGINAS)) {
   }
 }
 console.log(`Liveblogs: ${Object.keys(liveblogs).join(', ') || 'geen'}`);
-await writeFile(new URL('../public/nieuws.json', import.meta.url), JSON.stringify({ op: new Date().toISOString(), bron: 'NOS Sport', items, liveblogs }));
+await writeFile(new URL('../public/nieuws.json', import.meta.url), JSON.stringify({ op: new Date().toISOString(), bron: 'NOS Sport en Wielerflits', items, liveblogs }));
 console.log(`nieuws.json geschreven: ${items.length} koppen.`);

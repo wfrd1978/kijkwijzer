@@ -35,13 +35,18 @@ export function clubNamen(ploeg) {
 
 // items: uit nieuws.json; keuzes: { clubs: [ploeg], alles: [competitiecodes] }; aantal: hoeveel koppen.
 // Gaat een kop over een van je clubs, dan staat die club erbij (voor het clublogo).
-export function nieuwsVoorJou(items, { clubs = [], alles = [], f1 = true }, aantal = 2) {
+// renners: je gevolgde renners ({ naam, woorden }); koppen van Wielerflits tellen alleen als ze over hen gaan.
+export function nieuwsVoorJou(items, { clubs = [], alles = [], f1 = true, renners = [] }, aantal = 2) {
   const clubWoorden = clubs.flatMap((c) => clubNamen(c).map((naam) => ({ naam, c })));
   const compWoorden = alles.flatMap((c) => COMPETITIE_WOORDEN[c] ?? []);
   const gescoord = items.map((x) => {
     let score = 0;
     let waarom = '';
     // Een land (Oranje, België) telt alleen in voetbalnieuws: 'Oranje' staat ook boven hockey of schaatsen.
+    if (x.bron) {
+      const renner = renners.find((p) => p.woorden.some((w) => noemt(x.titel, w)));
+      return renner ? { ...x, score: 2, waarom: renner.naam } : { ...x, score: 0, waarom: '' };
+    }
     const club = clubWoorden.find((w) => (!w.c.land || x.soort === 'voetbal') && noemt(x.titel, w.naam));
     if (club) return { ...x, score: 3, waarom: club.c.naam, club: club.c };
     else if (compWoorden.some((n) => noemt(x.titel, n))) [score, waarom] = [2, compWoorden.find((n) => noemt(x.titel, n))];
@@ -52,5 +57,5 @@ export function nieuwsVoorJou(items, { clubs = [], alles = [], f1 = true }, aant
   const voorJou = gescoord.filter((x) => x.score > 0).sort((a, b) => b.score - a.score || b.tijd.localeCompare(a.tijd));
   if (voorJou.length) return voorJou.slice(0, aantal);
   // Niets dat bij jou past: dan het nieuwste algemene sportnieuws.
-  return gescoord.slice(0, aantal).map((x) => ({ ...x, waarom: '' }));
+  return gescoord.filter((x) => !x.bron).slice(0, aantal).map((x) => ({ ...x, waarom: '' }));
 }

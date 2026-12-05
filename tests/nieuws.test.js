@@ -50,4 +50,14 @@ describe('sportnieuws: landen en Formule 1', () => {
     const uit = nieuwsVoorJou(lijst, { clubs: [], f1: false }, 3);
     expect(uit.every((x) => x.waarom === '')).toBe(true);
   });
+  it('neemt Wielerflits alleen mee als de kop over je renners gaat', () => {
+    const items = [
+      { titel: 'Van der Poel wint in Namen', soort: 'wielrennen', bron: 'Wielerflits', tijd: '2026-12-05T10:00:00Z' },
+      { titel: 'Ploegpresentatie in Spanje', soort: 'wielrennen', bron: 'Wielerflits', tijd: '2026-12-05T11:00:00Z' },
+      { titel: 'Verstappen tevreden', soort: 'f1', tijd: '2026-12-05T09:00:00Z' },
+    ];
+    const uit = nieuwsVoorJou(items, { renners: [{ naam: 'Mathieu van der Poel', woorden: ['Van der Poel'] }] }, 3);
+    expect(uit.map((x) => x.titel)).toEqual(['Van der Poel wint in Namen', 'Verstappen tevreden']);
+    expect(nieuwsVoorJou(items, {}, 3).map((x) => x.titel)).toEqual(['Verstappen tevreden']);
+  });
 });

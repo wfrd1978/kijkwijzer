@@ -2475,7 +2475,7 @@ async function sportnieuwsHtml() {
     ...keuzes.clubs.map((id) => ploegen.get(id)).filter(Boolean),
     ...keuzes.landen.map((c) => ({ naam: c === 'NL' ? 'Oranje' : VOLG_LANDEN[c].naam, land: true })),
   ];
-  const items = nieuwsVoorJou(data.items ?? [], { clubs, alles: keuzes.alles, f1: f1Volgen() }, 3).filter((x) => /^https:\/\/nos\.nl\//.test(veiligeUrl(x.link) ?? ''));
+  const items = nieuwsVoorJou(data.items ?? [], { clubs, alles: keuzes.alles, f1: f1Volgen(), renners: gevolgdeSporters('wielrennen') }, 3).filter((x) => /^https:\/\/(nos\.nl|www\.wielerflits\.nl)\//.test(veiligeUrl(x.link) ?? ''));
   if (!items.length) return '';
   await laadSportFotos();
   // Foto's: nooit die van de NOS (dat staan hun voorwaarden niet toe). Wel een vrije foto van
@@ -2492,7 +2492,7 @@ async function sportnieuwsHtml() {
       (x, i) => `
       <li><a class="nieuws-regel${fotos[i] ? ' met-beeld' : ''}" href="${veiligeUrl(x.link)}" target="_blank" rel="noopener noreferrer">
         <span class="nieuws-wat">
-          <span class="nieuws-meta"><b class="nieuws-bron">NOS</b> · ${veilig(nieuwsTijd(x.tijd))}${x.waarom ? ` · ${veilig(x.waarom)}` : ''}</span>
+          <span class="nieuws-meta"><b class="nieuws-bron">${veilig(x.bron ?? 'NOS')}</b> · ${veilig(nieuwsTijd(x.tijd))}${x.waarom ? ` · ${veilig(x.waarom)}` : ''}</span>
           <strong>${veilig(x.titel)}</strong>
         </span>
         ${fotos[i] ? `<img class="nieuws-beeld" src="${veiligeUrl(fotos[i].url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />` : ''}
@@ -3153,8 +3153,8 @@ async function vulMijnCoureurs(nr, u) {
 // Zonder vrije foto: de voorletters op een kleur per soort sport (GLORY rood, UFC antraciet, boksen goud, weg blauw, veld groen).
 const sporterKleur = (info) => (/GLORY/.test(info) ? '#b3122b' : /UFC/.test(info) ? '#2a2d35' : /Boksen/.test(info) ? '#9a7410' : /^Veld/.test(info) ? '#2f6b3a' : /Tennis/.test(info) ? '#b5541c' : /Darts/.test(info) ? '#3b3f8f' : /Langebaan|Shorttrack/.test(info) ? '#2b6f8f' : '#1f5aa0');
 const sporterAlsRij = (p) => ({ naam: p.naam, wiki: p.wiki, kleur: sporterKleur(p.info), code: p.naam.split(' ').filter((w) => /^\p{Lu}/u.test(w)).map((w) => w[0]).join('').slice(0, 3) });
-// Een NOS-kop als link (letterlijk, met bron), zoals bij Sportnieuws.
-const kopLink = (x) => `<a class="sporter-kop" href="${veiligeUrl(x.link)}" target="_blank" rel="noopener noreferrer"><span>NOS</span> ${veilig(x.titel)}</a>`;
+// Een kop als link (letterlijk, met bron: NOS of Wielerflits), zoals bij Sportnieuws.
+const kopLink = (x) => `<a class="sporter-kop" href="${veiligeUrl(x.link)}" target="_blank" rel="noopener noreferrer"><span>${veilig(x.bron ?? 'NOS')}</span> ${veilig(x.titel)}</a>`;
 
 const SPORTERS_KOP = { wielrennen: 'Jouw renners', vechtsport: 'Jouw vechters', tennis: 'Jouw tennissers', darten: 'Jouw darters', schaatsen: 'Jouw schaatsers' };
 // Bovenaan Fietsen, Vechtsport, Tennis, Darten en Schaatsen: je sporters met hun nieuwste NOS-kop, en bij vechtsport het
@@ -3181,7 +3181,7 @@ async function vulSporters(nr, sport, kalender = null) {
               <div class="coureur-wie"><strong>${veilig(p.naam)}</strong><span class="zacht">${veilig(p.info)}</span></div>
             </div>
             ${gevecht ? `<p class="sporter-gevecht">Vecht ${veilig(koersDatum(gevecht))}: <strong>${veilig(gevecht.naam)}</strong></p>` : ''}
-            ${koppen.length ? koppen.map(kopLink).join('') : '<p class="zacht sporter-stil">Geen nieuws bij de NOS in de laatste twee dagen.</p>'}
+            ${koppen.map(kopLink).join('')}
           </li>`;
         })
         .join('')}</ul>
@@ -3599,7 +3599,7 @@ function uitslagHtml(u, fotos = {}) {
   const rondje = (c) => {
     const f = fotos[c.wiki];
     const foto = f && veiligeUrl(f.foto);
-    return `<span class="podium-rondje${foto ? ' met-foto' : ''}" style="--team:${veilig(c.kleur)}">${foto ? `<img src="${foto}" alt="" loading="lazy" />` : `<b>${veilig(c.code)}</b>`}${c.vlag ? `<span class="podium-vlag" aria-hidden="true">${c.vlag}</span>` : ''}</span>`;
+    return `<span class="podium-rondje${foto ? ' heeft-foto' : ''}" style="--team:${veilig(c.kleur)}">${foto ? `<img src="${foto}" alt="" loading="lazy" />` : `<b>${veilig(c.code)}</b>`}${c.vlag ? `<span class="podium-vlag" aria-hidden="true">${c.vlag}</span>` : ''}</span>`;
   };
   const [een, twee, drie, ...rest] = u.coureurs;
   // Foto's van Wikimedia Commons: maker en licentie erbij, zoals de licentie vraagt.
@@ -4375,7 +4375,7 @@ async function toonInstellingen({ welkom = null } = {}) {
           .join('')}</div>
         <div id="renners-blok"${leesFietsKeuzes().length ? '' : ' hidden'}>
           <p class="label clubs-kop voetbal-meer">Je renners</p>
-          <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Fietsen in Sport, met hun nieuwste kop bij de NOS.</p>
+          <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Fietsen in Sport, met hun nieuwste kop bij de NOS of Wielerflits.</p>
           <div class="keuzes tegel-keuzes" id="wielrennen-sporters">${sportersTegels('wielrennen')}</div>
         </div>
         <div id="vechters-blok"${volgSport('vechtsport') ? '' : ' hidden'}>
