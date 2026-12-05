@@ -110,6 +110,29 @@ export async function haalF1Uitslag(races, { fetcher = fetch, nu = new Date() } 
   return null;
 }
 
+// De uitslag van één bepaalde sessie (kwalificatie, sprint of race), bijvoorbeeld als je op Vandaag op een
+// afgelopen kwalificatie tikt. Bewaard onder dezelfde sleutel als hierboven. null als hij er (nog) niet is.
+export async function haalF1SessieUitslag(jaar, ronde, soort, { fetcher = fetch } = {}) {
+  if (!(soort in SOORTEN)) return null;
+  const sleutel = `f1Uitslag:${jaar}:${ronde}:${soort}`;
+  try {
+    const bewaard = JSON.parse(localStorage.getItem(sleutel) || 'null');
+    if (bewaard && bewaard.coureurs?.every((c) => 'wiki' in c)) return bewaard;
+  } catch {
+    // geen opslag: gewoon ophalen
+  }
+  const antwoord = await fetcher(`${BASIS}/${jaar}/${ronde}/${SOORTEN[soort]}.json?limit=30`);
+  if (!antwoord.ok) return null;
+  const uitslag = naarUitslag(await antwoord.json(), soort);
+  if (!uitslag) return null;
+  try {
+    localStorage.setItem(sleutel, JSON.stringify(uitslag));
+  } catch {
+    // geen opslag: dan volgende keer opnieuw
+  }
+  return uitslag;
+}
+
 // --- Foto's van coureurs: alleen vrije foto's van Wikipedia/Wikimedia Commons, met maker en licentie ---
 // Officiële F1-foto's mogen niet gebruikt worden. Per coureur één keer per maand opgezocht en bewaard.
 const WIKI = 'https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query';

@@ -8,7 +8,7 @@ import { haalF1, komendeRaces, nlTijd, F1_ZENDERS, ZENDER_GIDS, SPORTZENDERS, le
 import { WIELRENNEN, VELDRIJDEN, MOUNTAINBIKE, FIETS_DELEN, leesFietsKeuzes, zetFietsKeuzes, komendeKoersen, kanIkKijken, koersDatum } from './wielrennen.js';
 import { SCHAATSEN, schaatsenVolgen } from './schaatsen.js';
 import { landShirt } from './shirts.js';
-import { haalF1Uitslag, haalCoureurFotos, TEAMKLEUR, wikiTitel, vlagVan, AUTO_WIKI, groteFoto, bewaardeFoto } from './uitslag.js';
+import { haalF1Uitslag, haalF1SessieUitslag, haalCoureurFotos, TEAMKLEUR, wikiTitel, vlagVan, AUTO_WIKI, groteFoto, bewaardeFoto } from './uitslag.js';
 import { TENNIS, DARTEN, GLORY, naarUfc, ANDERE_SPORTEN, volgSport } from './sporten.js';
 import { SPORTERS, leesSporters, zetSporters, gevolgdeSporters, koppenOver, noemt } from './sporters.js';
 import {
@@ -912,7 +912,12 @@ async function sportVandaagHtml() {
     omslag: sportKaart(groot, mijn),
     rest: rest.length
       ? `<ul class="agenda sport-rest">${rest
-          .map((x) => agendaRegel(x, mijn).replace('<li class="agenda-regel', `<li data-naar-tab="${SPORT_NAAR_TAB[x.soort] ?? 'voetbal'}" class="agenda-regel is-klikbaar`))
+          .map((x) =>
+            agendaRegel(x, mijn).replace(
+              '<li class="agenda-regel',
+              f1UitslagAdres(x) ? `<li data-naar="${veilig(f1UitslagAdres(x))}" class="agenda-regel is-klikbaar` : `<li data-naar-tab="${SPORT_NAAR_TAB[x.soort] ?? 'voetbal'}" class="agenda-regel is-klikbaar`
+            )
+          )
           .join('')}</ul>`
       : '',
   };
@@ -945,7 +950,7 @@ function sportKaartZelf(x, mijn) {
     const auto = x.soort === 'f1' ? autoFoto(mijnF1Team()) : '';
     if (x.soort === 'f1' && !auto) haalAutoFotos(); // de volgende keer met de auto erbij
     const foto = x.soort === 'f1' && !auto ? circuitVan(x.circuit) : null;
-    return `<a class="kijktip sportkaart racekaart livery livery-${veilig(serie)}${auto ? ' met-auto' : foto ? ' met-foto' : ''}" href="#/sport">${auto ? auto + FINISHVLAG : foto ? sportFoto(foto) : RACE_TEKENING}<span class="livery-merk" aria-hidden="true">${veilig(RACE_MERK[serie] ?? '')}</span>${tekst(`${x.sub}${x.ronde ? ` · ronde ${x.ronde}` : ''} · ${x.sessie}`, x.race ?? x.naam, raceNuBezig(x) || (raceAfgelopen(x) && 'klaar'))}</a>`;
+    return `<a class="kijktip sportkaart racekaart livery livery-${veilig(serie)}${auto ? ' met-auto' : foto ? ' met-foto' : ''}" href="${veilig(f1UitslagAdres(x) || '#/sport')}">${auto ? auto + FINISHVLAG : foto ? sportFoto(foto) : RACE_TEKENING}<span class="livery-merk" aria-hidden="true">${veilig(RACE_MERK[serie] ?? '')}</span>${tekst(`${x.sub}${x.ronde ? ` · ronde ${x.ronde}` : ''} · ${x.sessie}`, x.race ?? x.naam, raceNuBezig(x) || (raceAfgelopen(x) && 'klaar'))}</a>`;
   }
   if (x.soort === 'oranje') {
     const nl = x.land === 'NL';
@@ -1020,6 +1025,16 @@ function sportAfgelopen(x, nu = Date.now()) {
   if (x.soort === 'voetbal' || x.soort === 'oranje') return Boolean(x.tijd && x.start) && new Date(x.start).getTime() + 135 * 60000 <= nu;
   return false;
 }
+// Een afgelopen F1-kwalificatie, -sprint of -race opent de uitslag van die sessie (niet de WK-stand).
+function f1UitslagAdres(x) {
+  if (x.soort !== 'f1' || !x.ronde || !x.start || !/^(Kwalificatie|Sprint|Race)$/.test(x.sessie) || !raceAfgelopen(x)) return '';
+  return `#/f1uitslag/${x.start.slice(0, 4)}/${x.ronde}/${x.sessie}`;
+}
+document.addEventListener('click', (e) => {
+  const li = e.target.closest('li[data-naar]');
+  if (!li || e.target.closest('a')) return;
+  location.hash = li.dataset.naar;
+});
 // Afgelopen sport op Vandaag: tonen met de uitslag, of weglaten (Instellingen → Sport).
 const afgelopenTonen = () => onthoud('afgelopenSport', 'tonen', ['tonen', 'verbergen']) === 'tonen';
 // De bewaarde F1-uitslag van deze sessie (alleen kwalificatie, sprint en race; trainingen hebben er geen).
@@ -2680,6 +2695,23 @@ async function toonVerhalen({ plek = null } = {}) {
     ${rest.length ? `<h3 class="nieuws-sub"><span>${voorJou.length ? 'Ander sportnieuws' : 'Alle verhalen'}</span><small>Het nieuwste eerst</small></h3><ol class="verhalen">${rest.map((v) => verhaalRegel(v, { intro: true })).join('')}</ol>` : ''}`;
   if (plek != null) window.scrollTo(0, plek);
   vulVerhaalFotos(vak, [...voorJou, ...rest]);
+}
+
+// De uitslag van één F1-sessie (vanuit Vandaag), met dezelfde opmaak als onderaan Formule 1 bij Sport.
+async function toonF1Uitslag(jaar, ronde, soort) {
+  const nr = schermNr;
+  const kop = `<header class="kop">${terugKnop('#/', 'Vandaag')}</header>`;
+  app.innerHTML = `${kop}<p class="leeg">Uitslag ophalen…</p>`;
+  const u = await haalF1SessieUitslag(jaar, ronde, soort).catch(() => null);
+  if (nr !== schermNr) return;
+  if (!u) {
+    app.innerHTML = `${kop}${schermKop(soort, 'Formule 1')}<p class="leeg">De uitslag staat er nog niet. Die komt meestal een paar uur na afloop binnen; probeer het straks nog eens.</p>`;
+    return;
+  }
+  app.innerHTML = `${kop}${schermKop(soort, `Formule 1 · ronde ${u.ronde}`, u.race)}<div id="f1-uitslag">${uitslagHtml(u)}</div>`;
+  const fotos = await haalCoureurFotos(u.coureurs.slice(0, 3).map((c) => c.wiki)).catch(() => ({}));
+  const vak = document.getElementById('f1-uitslag');
+  if (Object.keys(fotos).length && nr === schermNr && vak) vak.innerHTML = uitslagHtml(u, fotos);
 }
 
 // Eén verhaal, te lezen in de app, met de bronnen eronder.
@@ -5623,6 +5655,7 @@ async function route() {
   const titelId = location.hash.match(/^#\/titel\/(\d+)(\/sterren)?$/);
   const acteurId = location.hash.match(/^#\/acteur\/(\d+)$/);
   const verhaalId = location.hash.match(/^#\/verhaal\/([^/]+)$/);
+  const f1Uitslag = location.hash.match(/^#\/f1uitslag\/(\d{4})\/(\d+)\/(Kwalificatie|Sprint|Race)$/);
   const standCode = location.hash.match(/^#\/stand\/(DED|CL|PL|BL1|PD|SA|f1|KNVB)$/);
   const welkomStap = location.hash.match(/^#\/welkom(?:\/(\w+))?$/);
   document.body.classList.toggle('welkom-modus', Boolean(welkomStap));
@@ -5646,6 +5679,7 @@ async function route() {
   else if (location.hash === '#/nieuw') toonWatIsNieuwOverzicht();
   else if (location.hash === '#/verhalen') toonVerhalen({ plek: neemTerugPlek() });
   else if (verhaalId) toonVerhaal(decodeURIComponent(verhaalId[1]));
+  else if (f1Uitslag) toonF1Uitslag(f1Uitslag[1], f1Uitslag[2], f1Uitslag[3]);
   else if (plek === 'instellingen') toonInstellingen().then(() => location.hash === '#/instellingen/backup' && document.getElementById('backup-blok')?.scrollIntoView());
   else if (plek === 'sport') toonSport();
   else if (plek === 'week') toonWeek();
@@ -5715,7 +5749,7 @@ document.addEventListener('visibilitychange', async () => {
 // Terug uit een sportverhaal: weer op de plek waar je was (Vandaag of Alle verhalen), niet bovenaan.
 let verhaalTerug = null;
 let terugPlek = null;
-const isVerhaal = (h) => /^#\/verhaal\//.test(h);
+const isVerhaal = (h) => /^#\/(verhaal|f1uitslag)\//.test(h);
 const kaleHash = (h) => (h && h !== '#' ? h : '#/');
 window.addEventListener('hashchange', (e) => {
   binnenApp = true;
