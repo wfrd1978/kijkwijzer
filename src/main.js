@@ -4899,6 +4899,7 @@ async function toonProfiel() {
     <header class="kop">${terugKnop('#/')}</header>
     <section class="profiel pf">
       <div class="pf-kaart">
+        <span class="pf-merk" aria-hidden="true">Kijkwijzer<b>.</b></span>
         <div class="avatar-vak">
           ${avatarHtml('avatar-groot')}
           <input type="file" accept="image/*" id="p-foto" hidden />
