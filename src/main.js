@@ -106,7 +106,22 @@ const openingWeg = () => {
 opening?.addEventListener('pointerdown', openingWeg);
 function openingNaarApp() {
   if (!opening || openingKlaar) return;
-  setTimeout(() => {
+  // Pas als de ogen hebben geknipperd (einde van hun animatie), plus een korte pauze; lukt dat
+  // signaal niet, dan na hooguit vijf seconden vanaf het openen.
+  const oog = opening.querySelector('.o-punt i:last-child');
+  let gestart = false;
+  const start = (wacht) => {
+    if (gestart) return;
+    gestart = true;
+    setTimeout(vlieg, wacht);
+  };
+  // (Ook als het knipperen al voorbij is wanneer Vandaag klaarstaat: 'finished' is dan meteen klaar.)
+  const knipper = oog?.getAnimations?.().find((x) => x.animationName === 'oog-knipper');
+  if (knipper) knipper.finished.then(() => start(450), () => start(0));
+  else oog?.addEventListener('animationend', (e) => e.animationName === 'oog-knipper' && start(450));
+  setTimeout(() => start(0), Math.max(0, 5000 - performance.now()));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) start(0);
+  function vlieg() {
     if (openingKlaar || !opening.isConnected) return;
     opening.style.pointerEvents = 'none';
     const zacht = 'cubic-bezier(0.4, 0, 0.2, 1)';
@@ -144,7 +159,7 @@ function openingNaarApp() {
     opening
       .animate([{ backgroundColor: getComputedStyle(opening).backgroundColor }, { backgroundColor: 'rgba(255, 255, 255, 0)' }], { duration: duur - 150, delay: 150, easing: zacht, fill: 'forwards' })
       .finished.then(openingWeg, openingWeg);
-  }, Math.max(0, 3300 - performance.now()));
+  }
 }
 // Of je sinds het openen (of terugkomen) al iets hebt aangetikt of getypt.
 let aangeraakt = false;
