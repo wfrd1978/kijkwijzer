@@ -8,7 +8,7 @@ import { haalF1, komendeRaces, nlTijd, F1_ZENDERS, ZENDER_GIDS, SPORTZENDERS, le
 import { WIELRENNEN, VELDRIJDEN, MOUNTAINBIKE, FIETS_DELEN, leesFietsKeuzes, zetFietsKeuzes, komendeKoersen, kanIkKijken, koersDatum } from './wielrennen.js';
 import { SCHAATSEN, schaatsenVolgen } from './schaatsen.js';
 import { landShirt } from './shirts.js';
-import { haalF1Uitslag, haalF1SessieUitslag, haalCoureurFotos, TEAMKLEUR, wikiTitel, vlagVan, AUTO_WIKI, groteFoto, bewaardeFoto } from './uitslag.js';
+import { haalF1Uitslag, haalF1SessieUitslag, haalCoureurFotos as haalWikiFotos, TEAMKLEUR, wikiTitel, vlagVan, AUTO_WIKI, groteFoto, bewaardeFoto } from './uitslag.js';
 import { TENNIS, DARTEN, GLORY, naarUfc, naarBoks, VECHT_DELEN, leesVechtKeuzes, zetVechtKeuzes, ANDERE_SPORTEN, volgSport } from './sporten.js';
 import { SPORTERS, leesSporters, zetSporters, gevolgdeSporters, koppenOver, noemt } from './sporters.js';
 import {
@@ -2608,7 +2608,7 @@ const fotoNamen = (v) => {
 function kiesVerhaalFoto(v, fotos, groot = true) {
   const namen = fotoNamen(v);
   const metFoto = (n) => fotos?.[n]?.foto;
-  const vanWiki = (n, persoon) => ({ url: groot ? groteFoto(fotos[n].foto) : fotos[n].foto, maker: fotos[n].maker, licentie: fotos[n].licentie, wat: n, persoon });
+  const vanWiki = (n, persoon) => ({ url: groot ? groteFoto(fotos[n].foto) : fotos[n].foto, maker: fotos[n].maker, licentie: fotos[n].licentie, wat: n, persoon, bron: fotos[n].bron });
   // 1. Een speler, coureur of trainer. 2. Het stadion van de club. 3. Wat er verder op Wikipedia staat.
   const persoon = namen.filter(isPersoon).find(metFoto);
   if (persoon) return vanWiki(persoon, true);
@@ -2629,7 +2629,7 @@ async function vulVerhaalFotos(vak, verhalen) {
     const f = kiesVerhaalFoto(v, fotos, plek.closest('.is-groot') !== null);
     const url = f && veiligeUrl(f.url);
     if (!url) continue;
-    plek.innerHTML = `<img src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="${f.persoon ? 'is-persoon' : ''}" title="${veilig(`Foto: ${f.wat} · ${f.maker} · ${f.licentie} (Wikimedia Commons)`)}" />`;
+    plek.innerHTML = `<img src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="${f.persoon ? 'is-persoon' : ''}" title="${veilig(`Foto: ${f.wat} · ${f.maker} · ${f.licentie}${f.bron === 'tsdb' ? '' : ' (Wikimedia Commons)'}`)}" />`;
     plek.classList.add('met-foto');
   }
 }
@@ -2731,7 +2731,7 @@ async function toonVerhaal(id) {
   const f = kiesVerhaalFoto(v, fotos);
   if (!f || !veiligeUrl(f.url)) return;
   document.getElementById('verhaal-beeld').innerHTML = `<img src="${veiligeUrl(f.url)}" alt="" decoding="async" referrerpolicy="no-referrer" class="${f.persoon ? 'is-persoon' : ''}" />`;
-  document.getElementById('verhaal-fotobron').textContent = `Foto: ${f.wat} · ${f.maker} · ${f.licentie} (Wikimedia Commons)`;
+  document.getElementById('verhaal-fotobron').textContent = `Foto: ${f.wat} · ${f.maker} · ${f.licentie}${f.bron === 'tsdb' ? '' : ' (Wikimedia Commons)'}`;
 }
 
 // Een club uit fotos.json die in de kop genoemd wordt (korte of volledige naam, als los woord).
@@ -2844,6 +2844,15 @@ document.addEventListener('visibilitychange', () => document.visibilityState ===
 // Vrije foto's van stadions en circuits (fotos.json, 's nachts klaargezet door GitHub uit Wikimedia
 // Commons). Met klein de plek, de maker en de licentie, want dat vraagt de licentie. Geen foto: de tekening.
 let sportFotos = null;
+// Foto's van sporters en coureurs: eerst een vrije foto van Wikipedia; is die er niet (of lukt ophalen
+// niet), dan de foto van TheSportsDB die GitHub 's nachts klaarzet in fotos.json (niet vrij van
+// rechten, bewuste keuze van de eigenaar; bron TheSportsDB in beeld).
+async function haalCoureurFotos(titels) {
+  const [wiki] = await Promise.all([haalWikiFotos(titels).catch(() => ({})), laadSportFotos().catch(() => null)]);
+  const uit = { ...wiki };
+  for (const t of titels ?? []) if (!uit[t]?.foto && sportFotos?.sporters?.[t]?.foto) uit[t] = sportFotos.sporters[t];
+  return uit;
+}
 function laadSportFotos() {
   if (sportFotos) return Promise.resolve(sportFotos);
   return haalKlaargezet('fotos').then((d) => (sportFotos = d ?? {}), () => (sportFotos = {}));
@@ -2870,8 +2879,33 @@ document.addEventListener('focusout', (e) => {
     if (isTypveld(document.activeElement)) return; // naar het volgende veld: blijf weg
     document.body.classList.remove('typt');
     window.scrollTo(window.scrollX, window.scrollY);
+    zetBalkRecht();
   }, 250);
 });
+
+// Vangnet: de iPhone zet de zwevende balk soms halverwege het scherm (Safari denkt dan dat het scherm
+// korter is, bijvoorbeeld na het toetsenbord). Na elk scherm, bij terugkomen in de app en bij draaien
+// meten we waar hij staat; hangt hij duidelijk te hoog, dan schuift hij terug naar onderen.
+function zetBalkRecht() {
+  const balk = document.querySelector('.balk');
+  if (!balk || document.body.classList.contains('typt')) return;
+  balk.style.removeProperty('translate');
+  const r = balk.getBoundingClientRect();
+  if (!r.height) return;
+  const normaal = parseFloat(getComputedStyle(balk).bottom) || 10; // afstand tot de onderkant (veilige rand + 10)
+  const vv = window.visualViewport;
+  const kort = Math.min(screen.width, screen.height);
+  const lang = Math.max(screen.width, screen.height);
+  const schermHoogte = window.innerWidth <= kort + 1 ? lang : kort;
+  // Waar de onderkant echt is: het zichtbare deel volgens Safari, of anders (als dat ook niet klopt) het scherm zelf.
+  const onder = Math.max(vv ? vv.offsetTop + vv.height : 0, window.innerHeight, navigator.standalone || matchMedia('(display-mode: standalone)').matches ? schermHoogte : 0);
+  const teHoog = onder - normaal - r.bottom;
+  if (teHoog > onder * 0.2) balk.style.translate = `0 ${Math.round(teHoog)}px`;
+}
+for (const gebeurtenis of ['resize', 'orientationchange', 'pageshow', 'hashchange']) window.addEventListener(gebeurtenis, () => requestAnimationFrame(zetBalkRecht));
+window.visualViewport?.addEventListener('resize', () => requestAnimationFrame(zetBalkRecht));
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && setTimeout(zetBalkRecht, 300));
+setTimeout(zetBalkRecht, 1500);
 // Laadt een foto niet (offline, of weg bij Wikimedia), dan de kaart zonder foto.
 document.addEventListener('error', (e) => {
   if (e.target?.parentElement?.classList?.contains('verhaal-foto')) {
@@ -3466,7 +3500,7 @@ async function vulMijnCoureurs(nr, u) {
           </li>`;
         })
         .join('')}</ul>
-      ${fotoCredits(rijen, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Wikimedia Commons: ${fotoCredits(rijen, fotos)}</p></details>` : ''}
+      ${fotoCredits(rijen, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Foto's (Wikimedia Commons en TheSportsDB): ${fotoCredits(rijen, fotos)}</p></details>` : ''}
     </section>`;
 }
 
@@ -3512,7 +3546,7 @@ async function vulSporters(nr, sport, kalender = null) {
           </li>`;
         })
         .join('')}</ul>
-      ${fotoCredits(rijen, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Wikimedia Commons: ${fotoCredits(rijen, fotos)}</p></details>` : ''}
+      ${fotoCredits(rijen, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Foto's (Wikimedia Commons en TheSportsDB): ${fotoCredits(rijen, fotos)}</p></details>` : ''}
     </section>`;
 }
 
@@ -3543,7 +3577,7 @@ async function toonCoureursKeuze(nr) {
   const teken = (fotos) => {
     const gekozen = leesCoureurs();
     vak().innerHTML = `<div class="keuzes tegel-keuzes">${tabel.map((r) => keuzeTegel(`data-coureur="${veilig(r.code)}"`, gekozen.includes(r.code), coureurBeeld(r, fotos, 'keuze-foto'), r.naam)).join('')}</div>
-      ${fotoCredits(tabel, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Wikimedia Commons: ${fotoCredits(tabel, fotos)}</p></details>` : ''}`;
+      ${fotoCredits(tabel, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Foto's (Wikimedia Commons en TheSportsDB): ${fotoCredits(tabel, fotos)}</p></details>` : ''}`;
   };
   teken({});
   const fotos = await haalCoureurFotos(tabel.map((r) => r.wiki));
@@ -3623,7 +3657,7 @@ async function toonStand(code) {
       const tekst = `${veilig(r.naam)}: ${veilig(f.maker)}, ${veilig(f.licentie)}`;
       return pagina && /^https:\/\/commons\.wikimedia\.org\//.test(pagina) ? `<a href="${pagina}" target="_blank" rel="noopener noreferrer">${tekst}</a>` : tekst;
     });
-    if (bron && nr === schermNr && credits.length) bron.innerHTML = `Bron: Jolpica F1 · Foto's (Wikimedia Commons): ${credits.join(' · ')}`;
+    if (bron && nr === schermNr && credits.length) bron.innerHTML = `Bron: Jolpica F1 · Foto's: ${credits.join(' · ')}`;
     return;
   }
   // GitHub zet de standen elk uur klaar; de app kijkt bij het openen of er een nieuwere is (hooguit één keer per uur).
@@ -4030,7 +4064,7 @@ function uitslagHtml(u, fotos = {}) {
           : ''
       }
       <a class="standen-knop stand-f1" href="#/stand/f1">🏆 Stand kampioenschap ›</a>
-      <details class="uitslag-bronnen"><summary>Bronnen ›</summary><p>Uitslag: Jolpica F1${credits.length ? `<br />Foto's (Wikimedia Commons): ${credits.join(' · ')}` : ''}</p></details>
+      <details class="uitslag-bronnen"><summary>Bronnen ›</summary><p>Uitslag: Jolpica F1${credits.length ? `<br />Foto's: ${credits.join(' · ')}` : ''}</p></details>
     </section>`;
 }
 
@@ -5415,7 +5449,7 @@ async function vulProfielSport(nr) {
       ${groepen.map(([kop, lijst]) => rij(kop, lijst.map(persoon).join(''))).join('')}
       </div>
       ${iets ? '' : '<p class="zacht klein">Nog geen favorieten. Kies je clubs en sporters in Instellingen, bij Sport.</p>'}
-      ${fotoCredits(alle, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Wikimedia Commons: ${fotoCredits(alle, fotos)}</p></details>` : ''}
+      ${fotoCredits(alle, fotos) ? `<details class="fotobronnen"><summary class="stil-link">Fotobronnen ›</summary><p class="bron">Foto's (Wikimedia Commons en TheSportsDB): ${fotoCredits(alle, fotos)}</p></details>` : ''}
       <a class="stil-link" href="#/instellingen">Aanpassen in Instellingen ›</a>
     </section>`;
 }
