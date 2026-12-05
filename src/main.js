@@ -3378,7 +3378,11 @@ async function toonVoetbal(nr, mijn) {
     vak().innerHTML = `${oranjeHtml}<p class="leeg">Kies in <a href="#/instellingen">Instellingen</a> bij Voetbal je clubs, landen en competities.</p>`;
     return;
   }
-  const dagen = perDag(mijnWedstrijden(schema.wedstrijden, keuzes).filter((w) => w.status !== 'FINISHED' || nlDagVan(w) === vandaag()));
+  const alleMijn = mijnWedstrijden(schema.wedstrijden, keuzes);
+  const dagen = perDag(alleMijn.filter((w) => w.status !== 'FINISHED' || nlDagVan(w) === vandaag()));
+  // Live: wat nu bezig is (van vlak voor de aftrap tot 2,5 uur erna), bij jouw clubs en competities.
+  const nuBezig = alleMijn.filter((w) => inLiveVenster(w)).sort((a, b) => a.start.localeCompare(b.start));
+  const eerstvolgende = alleMijn.filter((w) => new Date(w.start).getTime() > Date.now()).sort((a, b) => a.start.localeCompare(b.start))[0];
   const maandag = weekStart(vandaag());
   const volgendeMaandag = new Date(`${maandag}T12:00:00Z`);
   volgendeMaandag.setUTCDate(volgendeMaandag.getUTCDate() + 7);
@@ -3412,13 +3416,14 @@ async function toonVoetbal(nr, mijn) {
         <span class="tegel-zender">${zenderRegel(zendersVan(w, kanalen), mijn)}</span>
       </li>`;
   };
-  const zichtbaar = dagen.filter(inWeek);
+  const live = voetbalWeek === 'live';
+  const zichtbaar = live ? (nuBezig.length ? [{ dag: vandaag(), wedstrijden: nuBezig }] : []) : dagen.filter(inWeek);
   // Hele competities die deze en volgende week niet spelen: wanneer ze weer spelen (bijvoorbeeld de beker).
   const laterHtml = keuzes.alles
     .filter((c) => COMPETITIES[c] && !COMPETITIES[c].landen)
     .map((c) => {
       const komend = schema.wedstrijden.filter((w) => w.competitie === c && w.status !== 'FINISHED' && nlDagVan(w) >= vandaag());
-      if (voetbalWeek === 'later' || !komend.length || komend.some((w) => nlDagVan(w) < naGrens)) return '';
+      if (voetbalWeek === 'later' || live || !komend.length || komend.some((w) => nlDagVan(w) < naGrens)) return '';
       const eerste = komend[0];
       const dag = new Date(eerste.start).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' });
       const link = c in (schema.bekers ?? {}) ? ` <a href="#/stand/${c}">Programma ›</a>` : '';
@@ -3427,8 +3432,9 @@ async function toonVoetbal(nr, mijn) {
     .join('');
   const uitgelicht = volgendeVanMijnClub(schema.wedstrijden, keuzes);
   vak().innerHTML = `
-    ${uitgelicht ? wedstrijdKaart(uitgelicht, zendersVan(uitgelicht, kanalen), mijn, `Jouw club · ${competitieVan(uitgelicht).naam}`) : ''}
+    ${uitgelicht && !live ? wedstrijdKaart(uitgelicht, zendersVan(uitgelicht, kanalen), mijn, `Jouw club · ${competitieVan(uitgelicht).naam}`) : ''}
     <div class="keuzes klein week-keuze" id="voetbal-week">
+      <button class="keuze live-knop${live ? ' actief' : ''}${nuBezig.length ? ' is-nu' : ''}" data-week="live" aria-label="Live${nuBezig.length ? `: ${nuBezig.length} bezig` : ''}">Live <span class="live-stip" aria-hidden="true"></span></button>
       <button class="keuze${voetbalWeek === 'deze' ? ' actief' : ''}" data-week="deze">Deze week</button>
       <button class="keuze${voetbalWeek === 'volgende' ? ' actief' : ''}" data-week="volgende">Volgende week</button>
       <button class="keuze${voetbalWeek === 'later' ? ' actief' : ''}" data-week="later">Daarna</button>
@@ -3438,13 +3444,17 @@ async function toonVoetbal(nr, mijn) {
         ? zichtbaar
             .map((d) => `
               <section class="dag-tegels">
-                <h3 class="label sport-label">${veilig(dagNaam(d.dag, vandaag()))}</h3>
+                <h3 class="label sport-label">${live ? 'Nu bezig' : veilig(dagNaam(d.dag, vandaag()))}</h3>
                 <ul class="wedstrijden tegels">${d.wedstrijden.map(rij).join('')}</ul>
               </section>`)
             .join('')
+        : live
+        ? `<p class="leeg">Er is nu niets live bij jouw clubs en competities.${eerstvolgende ? ` De eerstvolgende: <strong>${veilig(eerstvolgende.thuis.naam)} – ${veilig(eerstvolgende.uit.naam)}</strong>, ${veilig(dagNaam(nlDagVan(eerstvolgende), vandaag()).toLowerCase())} om ${veilig(aftrap(eerstvolgende.start))}.` : ''}</p>`
         : `<p class="leeg">Geen wedstrijden ${voetbalWeek === 'deze' ? 'meer deze week' : voetbalWeek === 'volgende' ? 'volgende week' : 'na volgende week'} bij jouw keuzes.</p>`
     }
     ${laterHtml}
+    ${live && nuBezig.length && !liveAan() ? '<p class="bron">Zet Live standen aan in Instellingen, bij Sport, dan zie je hier de stand.</p>' : ''}
+    ${live && nuBezig.length ? '<p class="bron">De stand wordt elke minuut bijgewerkt.</p>' : ''}
     ${voetbalWeek === 'later' && zichtbaar.length ? `<p class="bron">Het schema loopt ongeveer vier weken vooruit; later volgen er meer wedstrijden.</p>` : ''}
     <div class="oranje-onder">${oranjeHtml}</div>
     ${standenKnoppen(schema.wedstrijden, keuzes, schema)}
@@ -3455,6 +3465,9 @@ async function toonVoetbal(nr, mijn) {
     voetbalWeek = knop.dataset.week;
     toonVoetbal(nr, mijn);
   });
+  // In Live elke minuut opnieuw kijken wat er bezig is (een wedstrijd begint of is voorbij).
+  clearTimeout(toonVoetbal.liveTimer);
+  if (live) toonVoetbal.liveTimer = setTimeout(() => nr === schermNr && voetbalWeek === 'live' && document.visibilityState === 'visible' && toonVoetbal(nr, mijn), 60000);
 }
 
 function nlDagVan(w) {

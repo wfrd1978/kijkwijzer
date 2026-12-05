@@ -34,6 +34,14 @@ export const RONDES = ({ foto = '' } = {}) => [
     maand: 'December 2026',
     schermen: [
       {
+        label: 'Voetbal',
+        titel: 'Live',
+        tekst: 'Bovenaan Voetbal staat een knop <b>Live</b>. Is er nu een wedstrijd bezig bij jouw clubs of competities, dan wordt het bolletje <b>rood</b>. Tik erop en je ziet alleen wat nu bezig is, met de stand.',
+        waar: 'Sport → Voetbal',
+        beeld: teken('🔴', ['Live', 'Nu bezig', '2 – 1']),
+        kleur: ['#e63b2e', '#5a0f09'],
+      },
+      {
         label: 'Profiel',
         titel: 'Je eigen profiel',
         tekst: 'Tik rechtsboven op je rondje. Met het <b>potloodje</b> zet je er een foto in. Je ziet je <b>cijfers</b>, je <b>favoriete films en series</b> en al je <b>clubs en sporters</b> bij elkaar.',

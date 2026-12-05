@@ -1623,3 +1623,18 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .pf-groepen .pf-groep { margin: 0; max-width: 100%; }
 .pf-groepen .pf-rij { margin: 0; padding: 0; gap: 10px; flex-wrap: wrap; overflow: visible; }
 .pf-groep-kop { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--zacht); }
+
+/* Live-knop in Sport → Voetbal, zoals bij Sofascore: een rondje dat vol rood wordt als er iets bezig is */
+.live-knop { display: inline-flex; align-items: center; gap: 7px; }
+.live-stip { width: 11px; height: 11px; border-radius: 50%; box-sizing: border-box; border: 2px solid currentColor; }
+.live-knop.is-nu { color: var(--accent); border-color: var(--accent); }
+.live-knop.is-nu .live-stip { background: var(--accent); animation: live-puls 1.6s ease-in-out infinite; }
+.live-knop.actief { background: var(--accent); border-color: var(--accent); color: #fff; }
+.live-knop.actief .live-stip { border-color: #fff; background: #fff; }
+@keyframes live-puls { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .live-knop.is-nu .live-stip { animation: none; } }
+#voetbal-week { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+#voetbal-week::-webkit-scrollbar { display: none; }
+#voetbal-week .keuze { flex: none; }
+#voetbal-week { gap: 6px; }
+#voetbal-week .keuze { padding: 7px 10px; font-size: 0.8rem; }
