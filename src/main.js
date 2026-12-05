@@ -3384,7 +3384,7 @@ async function toonVoetbal(nr, mijn) {
   const grens = volgendeMaandag.toISOString().slice(0, 10);
   volgendeMaandag.setUTCDate(volgendeMaandag.getUTCDate() + 7);
   const naGrens = volgendeMaandag.toISOString().slice(0, 10);
-  const inWeek = (d) => (voetbalWeek === 'deze' ? d.dag >= vandaag() && d.dag < grens : d.dag >= grens && d.dag < naGrens);
+  const inWeek = (d) => (voetbalWeek === 'deze' ? d.dag >= vandaag() && d.dag < grens : voetbalWeek === 'volgende' ? d.dag >= grens && d.dag < naGrens : d.dag >= naGrens);
   const kanalen = await haalEspn();
   if (!vak()) return;
   // Tegel per wedstrijd (naar het voorbeeld van Sofascore): bovenin de competitie, in het midden
@@ -3417,7 +3417,7 @@ async function toonVoetbal(nr, mijn) {
     .filter((c) => COMPETITIES[c] && !COMPETITIES[c].landen)
     .map((c) => {
       const komend = schema.wedstrijden.filter((w) => w.competitie === c && w.status !== 'FINISHED' && nlDagVan(w) >= vandaag());
-      if (!komend.length || komend.some((w) => nlDagVan(w) < naGrens)) return '';
+      if (voetbalWeek === 'later' || !komend.length || komend.some((w) => nlDagVan(w) < naGrens)) return '';
       const eerste = komend[0];
       const dag = new Date(eerste.start).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' });
       const link = c in (schema.bekers ?? {}) ? ` <a href="#/stand/${c}">Programma ›</a>` : '';
@@ -3430,6 +3430,7 @@ async function toonVoetbal(nr, mijn) {
     <div class="keuzes klein week-keuze" id="voetbal-week">
       <button class="keuze${voetbalWeek === 'deze' ? ' actief' : ''}" data-week="deze">Deze week</button>
       <button class="keuze${voetbalWeek === 'volgende' ? ' actief' : ''}" data-week="volgende">Volgende week</button>
+      <button class="keuze${voetbalWeek === 'later' ? ' actief' : ''}" data-week="later">Daarna</button>
     </div>
     ${
       zichtbaar.length
@@ -3440,9 +3441,10 @@ async function toonVoetbal(nr, mijn) {
                 <ul class="wedstrijden tegels">${d.wedstrijden.map(rij).join('')}</ul>
               </section>`)
             .join('')
-        : `<p class="leeg">Geen wedstrijden ${voetbalWeek === 'deze' ? 'meer deze week' : 'volgende week'} bij jouw keuzes.</p>`
+        : `<p class="leeg">Geen wedstrijden ${voetbalWeek === 'deze' ? 'meer deze week' : voetbalWeek === 'volgende' ? 'volgende week' : 'na volgende week'} bij jouw keuzes.</p>`
     }
     ${laterHtml}
+    ${voetbalWeek === 'later' && zichtbaar.length ? `<p class="bron">Het schema loopt ongeveer vier weken vooruit; later volgen er meer wedstrijden.</p>` : ''}
     <div class="oranje-onder">${oranjeHtml}</div>
     ${standenKnoppen(schema.wedstrijden, keuzes, schema)}
     <p class="bron">Een vraagteken achter een zender: nog niet bevestigd.<br>Bron: football-data.org en TheSportsDB · bijgewerkt ${veilig(new Date(schema.op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }))}</p>`;
