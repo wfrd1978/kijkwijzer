@@ -1138,7 +1138,7 @@ const VANDAAG_BLOKKEN = [
   { id: 'verder', naam: 'Verder kijken', uitleg: 'Series waar je mee bezig bent', films: true },
   { id: 'afleveringen', naam: 'Nieuwe afleveringen', uitleg: 'Van series op je lijst', films: true },
   { id: 'sport', naam: 'Sport vandaag', uitleg: 'Wedstrijden, races en koersen die je volgt', sport: true },
-  { id: 'sportnieuws', naam: 'Sportnieuws', uitleg: 'Verhalen om in de app te lezen, en de nieuwste koppen', sport: true },
+  { id: 'sportnieuws', naam: 'Sportnieuws', uitleg: 'Het belangrijkste sportnieuws, te lezen in de app', sport: true },
   { id: 'kijktips', naam: 'Kijktips', uitleg: 'Uit je lijst, bij jouw diensten', sleutel: true, films: true },
   { id: 'npo', naam: 'Vanavond op de NPO', uitleg: 'Tips voor vanavond, en nieuw op NPO Plus', films: true },
   { id: 'stand', naam: 'De stand', uitleg: 'Top drie van je competities', sport: true },
@@ -1595,12 +1595,8 @@ async function toonVandaag({ plek = null } = {}) {
     document.getElementById('afleveringen-blok').hidden = !html;
   };
   const nieuwsBlok = async () => {
-    const [lezen, koppen] = await Promise.all([verhalenHtml().catch(() => ''), sportnieuwsHtml()]);
-    // Eerst de koppen (Laatste nieuws), daaronder de verhalen om in de app te lezen (Kijkwijzer sportnieuws); beide kopjes in rood.
-    const html = [
-      koppen && `<h3 class="nieuws-sub laatste-nieuws"><span>Laatste nieuws</span></h3>${koppen}`,
-      lezen && `<h3 class="nieuws-sub laatste-nieuws"><span>Kijkwijzer sportnieuws</span></h3>${lezen}`,
-    ].filter(Boolean).join('');
+    // Alleen de verhalen die je in de app leest (geen koppen die naar de NOS of anderen doorlinken).
+    const html = await verhalenHtml().catch(() => '');
     if (nr !== schermNr || !html) return;
     document.getElementById('sportnieuws').innerHTML = html;
     document.getElementById('sportnieuws-blok').hidden = false;
