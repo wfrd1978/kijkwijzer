@@ -2856,6 +2856,22 @@ function sportFoto(f) {
   return `<img class="sportfoto" src="${veiligeUrl(f.foto)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="fotobron">📷 ${veilig(bron)}</span>`;
 }
 
+
+// Typen met het toetsenbord van de iPhone: de balk onderin even weg. Safari laat een vaste balk na het
+// sluiten van het toetsenbord soms midden in beeld hangen; door hem te verbergen en daarna opnieuw te
+// tonen (en de pagina een duwtje te geven) staat hij weer onderaan.
+const isTypveld = (el) => el?.matches?.('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea, select');
+document.addEventListener('focusin', (e) => {
+  if (isTypveld(e.target)) document.body.classList.add('typt');
+});
+document.addEventListener('focusout', (e) => {
+  if (!isTypveld(e.target)) return;
+  setTimeout(() => {
+    if (isTypveld(document.activeElement)) return; // naar het volgende veld: blijf weg
+    document.body.classList.remove('typt');
+    window.scrollTo(window.scrollX, window.scrollY);
+  }, 250);
+});
 // Laadt een foto niet (offline, of weg bij Wikimedia), dan de kaart zonder foto.
 document.addEventListener('error', (e) => {
   if (e.target?.parentElement?.classList?.contains('verhaal-foto')) {

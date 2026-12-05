@@ -1800,3 +1800,6 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .stand-pt { background: none; padding: 0; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .stand-kaart .stand-fotobron { margin: 4px 0 0; }
 .beker-kaart .beker-kort .beker-duel { border-color: rgb(255 255 255 / 0.08); }
+
+/* Tijdens het typen geen balk onderin (Safari zet hem na het toetsenbord soms midden in beeld). */
+body.typt .balk { display: none; }
