@@ -144,7 +144,7 @@ function openingNaarApp() {
     opening
       .animate([{ backgroundColor: getComputedStyle(opening).backgroundColor }, { backgroundColor: 'rgba(255, 255, 255, 0)' }], { duration: duur - 150, delay: 150, easing: zacht, fill: 'forwards' })
       .finished.then(openingWeg, openingWeg);
-  }, Math.max(0, 3000 - performance.now()));
+  }, Math.max(0, 3300 - performance.now()));
 }
 // Of je sinds het openen (of terugkomen) al iets hebt aangetikt of getypt.
 let aangeraakt = false;
@@ -216,7 +216,7 @@ function schermKop(titel, boven = '', onder = '', { balk = false, merk = false }
     ${
       balk
         ? `<div class="topbalk${merk ? ' met-merk' : ''}">
-             ${merk ? '<a class="logo" href="#/" aria-label="Kijkwijzer"><span class="logo-woord">Kijkwijzer<b>.</b></span></a>' : ''}
+             ${merk ? '<a class="logo" href="#/" aria-label="Kijkwijzer"><span class="logo-woord">Kijkwijzer<b class="ogen" aria-hidden="true"><i></i><i></i></b></span></a>' : ''}
              <span class="topbalk-rechts">
                <a class="profiel-knop" href="#/profiel" aria-label="Je profiel">${avatarHtml('avatar-klein')}</a>
                <a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>
@@ -4643,7 +4643,7 @@ async function toonInstellingen({ welkom = null } = {}) {
 
     <section class="blok" id="over-blok">
       <h2>Over de app</h2>
-      <p class="payoff-regel"><strong>Kijkwijzer<b>.</b></strong> Van aftrap tot aftiteling.</p>
+      <p class="payoff-regel"><strong>Kijkwijzer<b class="ogen" aria-hidden="true"><i></i><i></i></b></strong> Van aftrap tot aftiteling.</p>
       <div class="kaart">
       <details class="uitklap" id="backup-blok">
         <summary><span class="uitklap-kop">Backup</span><span class="zacht uitklap-stand" id="backup-stand">${veilig(backupKort())}</span></summary>
@@ -5104,7 +5104,7 @@ async function toonProfiel() {
     <header class="kop">${terugKnop('#/')}</header>
     <section class="profiel pf">
       <div class="pf-kaart">
-        <span class="pf-merk" aria-hidden="true">Kijkwijzer<b>.</b></span>
+        <span class="pf-merk" aria-hidden="true">Kijkwijzer<b class="ogen"><i></i><i></i></b></span>
         <div class="avatar-vak">
           ${avatarHtml('avatar-groot')}
           <input type="file" accept="image/*" id="p-foto" hidden />

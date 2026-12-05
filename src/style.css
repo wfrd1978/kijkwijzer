@@ -1715,3 +1715,10 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .verhaal-bronnen p { font-size: 0.85rem; }
 .verhaal-bronnen ul { list-style: none; margin: 0; padding: 0; }
 .verhaal-bronnen li a { display: block; padding: 10px 0; border-bottom: 1px solid var(--lijn); font-weight: 700; color: var(--accent); text-decoration: none; }
+
+/* ===== Het logo: twee rode ogen in plaats van de punt achter KIJKWIJZER ===== */
+.ogen { display: inline-flex; gap: 0.04em; margin-left: 0.06em; vertical-align: top; margin-top: 0.17em; }
+.ogen i { display: block; width: 0.2em; height: 0.2em; border-radius: 50%; background: var(--accent); }
+.ogen i:first-child { clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 100%); }
+.ogen i:last-child { clip-path: polygon(0 0, 100% 38%, 100% 100%, 0 100%); }
+.logo-woord, .pf-merk, .payoff-regel strong { display: inline-flex; align-items: flex-start; }

@@ -34,6 +34,14 @@ export const RONDES = ({ foto = '' } = {}) => [
     maand: 'December 2026',
     schermen: [
       {
+        label: 'Kijkwijzer',
+        titel: 'Het logo kijkt mee',
+        tekst: 'De rode punt achter KIJKWIJZER is nu <b>twee rode ogen</b>. Bij het openen rollen ze als ballen het beeld in, fronsen en knipperen één keer. Ook het icoon heeft ze: de K met de twee ogen.',
+        waar: 'Startscherm, bovenin Vandaag en je icoon',
+        beeld: teken('👀', ['KIJKWIJZER', 'Rollen', 'Knipperen']),
+        kleur: ['#ff4d3d', '#3a0b06'],
+      },
+      {
         label: 'Sportnieuws',
         titel: 'Lees het nieuws in de app',
         tekst: 'Bij Sportnieuws staat nu <b>Lees in de app</b>: twee keer per dag, \'s ochtends en \'s avonds laat, het belangrijkste sportnieuws in eigen woorden samengevat, met de bronnen eronder. Verhalen over <b>jouw clubs en sporters</b> staan bovenaan. Daaronder blijven de <b>koppen</b>, die openen op de site van de NOS of Wielerflits.',
