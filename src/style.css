@@ -1759,3 +1759,34 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .sportkaart.voetbalkaart::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.15) 70%); pointer-events: none; }
 .omslag .sportkaart.voetbalkaart { height: auto; min-height: 230px; }
 .omslag .sportkaart.voetbalkaart > .sportkaart-beeld { padding-top: 30px; }
+
+/* ===== Sportverhalen in een lijst: foto, sport en tijd, kop, en in rood Lees (december 2026) ===== */
+.verhaal-regel { flex-direction: row; align-items: stretch; gap: 12px; padding: 10px; border-left-width: 1px; }
+.verhaal-foto { position: relative; flex: none; align-self: center; width: 92px; height: 84px; border-radius: 8px; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(150deg, var(--sport, var(--accent)), #111 140%); }
+.verhaal-foto > span { font-family: var(--kop); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(255 255 255 / 0.85); padding: 4px; text-align: center; }
+.verhaal-foto.met-foto > span { display: none; }
+.verhaal-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.verhaal-foto img.is-persoon { object-position: 50% 20%; }
+.verhaal-wat { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; justify-content: center; }
+.verhaal-regel .verhaal-wat strong { font-size: 1.12rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.verhaal-regel .verhaal-intro { -webkit-line-clamp: 2; }
+.verhaal-lees { font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+.verhaal-meta b { position: relative; padding-left: 10px; }
+.verhaal-meta b::before { content: ''; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--sport, var(--accent)); }
+/* De eerste op Vandaag: groot, met de foto breed bovenaan. */
+.verhaal-regel.is-groot { flex-direction: column; padding: 0; gap: 0; overflow: hidden; }
+.verhaal-regel.is-groot .verhaal-foto { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0; }
+.verhaal-regel.is-groot .verhaal-foto > span { font-size: 1.8rem; }
+.verhaal-regel.is-groot .verhaal-wat { padding: 12px 14px 14px; }
+.verhaal-regel.is-groot .verhaal-wat strong { font-size: 1.5rem; line-height: 1.02; }
+
+/* ===== De ogen in het logo bovenin knipperen af en toe, rustig (ongeveer elke dertien seconden twee keer kort) ===== */
+.topbalk .logo-woord .ijk .oog { transform-origin: 50% 60%; animation: logo-knipper 13s ease-in-out 5s infinite; }
+.topbalk .logo-woord .ijk .oog.r { animation-delay: 5.04s; }
+@keyframes logo-knipper {
+  0%, 93%, 95%, 97.2%, 100% { transform: none; }
+  94% { transform: scaleY(0.1); }
+  96.1% { transform: scaleY(0.1); }
+}
+@media (prefers-reduced-motion: reduce) { .topbalk .logo-woord .ijk .oog { animation: none; } }

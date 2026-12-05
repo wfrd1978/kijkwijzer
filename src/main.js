@@ -1645,6 +1645,7 @@ async function toonVandaag({ plek = null } = {}) {
     if (nr !== schermNr || !html) return;
     document.getElementById('sportnieuws').innerHTML = html;
     document.getElementById('sportnieuws-blok').hidden = false;
+    vulVerhaalFotos(document.getElementById('sportnieuws'), verhalenHtml.laatste ?? []);
   };
   const er = (id) => Boolean(document.getElementById(id));
   await Promise.allSettled([er('sport-blok') || document.getElementById('omslag') ? sportBlok() : null, er('sportnieuws-blok') ? nieuwsBlok() : null, tipsBlokken(), er('npo-blok') ? npoBlok() : null, er('npo-blok') ? npoPlusBlok() : null, er('stand-blok') ? standBlok() : null, afleveringenBlok()].map((b) => b?.finally(() => zetPlek())));
@@ -2603,28 +2604,58 @@ const verhaalDatum = (v) => {
   return v.tijd ? `${dag} ${v.tijd}` : dag;
 };
 const bronNamen = (v) => [...new Set((v.bronnen ?? []).map((b) => b.naam).filter(Boolean))].join(', ');
-function verhaalRegel(v) {
-  return `<li><a class="verhaal-regel sport-${veilig(v.sport)}" href="#/verhaal/${encodeURIComponent(v.id)}">
-    <span class="verhaal-meta"><b>${veilig(SPORT_NAAM[v.sport] ?? 'Sport')}</b> · ${veilig(verhaalDatum(v))}${v.over?.length ? ` · ${veilig(v.over[0])}` : ''}</span>
-    <strong>${veilig(v.titel)}</strong>
-    ${v.intro ? `<span class="verhaal-intro">${veilig(v.intro)}</span>` : ''}
-    <span class="verhaal-bron">Met ${veilig(bronNamen(v) || 'bronnen')} · Lees ›</span>
+// Een verhaal in een lijst: foto, sport en tijd, de kop en in rood 'Lees'. De bronnen staan op de verhaalpagina.
+// groot: de eerste op Vandaag, met de foto breed bovenaan. intro: alleen in het overzicht Alle verhalen.
+function verhaalRegel(v, { groot = false, intro = false } = {}) {
+  return `<li><a class="verhaal-regel sport-${veilig(v.sport)}${groot ? ' is-groot' : ''}" href="#/verhaal/${encodeURIComponent(v.id)}">
+    <span class="verhaal-foto" data-verhaal-foto="${veilig(v.id)}" aria-hidden="true"><span>${veilig(SPORT_NAAM[v.sport] ?? 'Sport')}</span></span>
+    <span class="verhaal-wat">
+      <span class="verhaal-meta"><b>${veilig(SPORT_NAAM[v.sport] ?? 'Sport')}</b> · ${veilig(verhaalDatum(v))}</span>
+      <strong>${veilig(v.titel)}</strong>
+      ${intro && v.intro ? `<span class="verhaal-intro">${veilig(v.intro)}</span>` : ''}
+      <span class="verhaal-lees">Lees ›</span>
+    </span>
   </a></li>`;
+}
+
+// Een vrije foto (Wikimedia Commons) bij een verhaal: van wie het over gaat, of anders het stadion van de club.
+function kiesVerhaalFoto(v, fotos, groot = true) {
+  const namen = (v.namen ?? []).slice(0, 3);
+  const naam = namen.find((n) => fotos?.[n]?.foto);
+  if (naam) return { url: groot ? groteFoto(fotos[naam].foto) : fotos[naam].foto, maker: fotos[naam].maker, licentie: fotos[naam].licentie, wat: naam, persoon: true };
+  const club = namen.map((n) => clubInKop(n)).find(Boolean) ?? clubInKop(v.titel);
+  return club?.foto ? { url: club.foto, maker: club.maker, licentie: club.licentie, wat: club.plek, persoon: false } : null;
+}
+
+// Zet de foto's in een lijst verhalen (één vraag aan Wikipedia voor alle namen samen).
+async function vulVerhaalFotos(vak, verhalen) {
+  const namen = [...new Set(verhalen.flatMap((v) => (v.namen ?? []).slice(0, 3)))].slice(0, 45);
+  const [fotos] = await Promise.all([namen.length ? haalCoureurFotos(namen).catch(() => ({})) : {}, laadSportFotos().catch(() => null)]);
+  for (const v of verhalen) {
+    const plek = vak.querySelector(`[data-verhaal-foto="${CSS.escape(v.id)}"]`);
+    if (!plek) continue;
+    const f = kiesVerhaalFoto(v, fotos, plek.closest('.is-groot') !== null);
+    const url = f && veiligeUrl(f.url);
+    if (!url) continue;
+    plek.innerHTML = `<img src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="${f.persoon ? 'is-persoon' : ''}" title="${veilig(`Foto: ${f.wat} · ${f.maker} · ${f.licentie} (Wikimedia Commons)`)}" />`;
+    plek.classList.add('met-foto');
+  }
 }
 
 async function verhalenHtml() {
   const data = await haalVerhalen();
   const lijst = verhalenVoorJou(data.verhalen, await watIkVolg(), 3);
-  return lijst.length ? `<ol class="verhalen">${lijst.map(verhaalRegel).join('')}</ol>` : '';
+  verhalenHtml.laatste = lijst;
+  return lijst.length ? `<ol class="verhalen op-vandaag">${lijst.map((v, i) => verhaalRegel(v, { groot: i === 0 })).join('')}</ol>` : '';
 }
 
 // Alle verhalen: eerst wat bij jou past, daarna de rest, per dag.
-async function toonVerhalen() {
+async function toonVerhalen({ plek = null } = {}) {
   const nr = schermNr;
   app.innerHTML = `
     <header class="kop">${terugKnop('#/', 'Vandaag')}</header>
     ${schermKop('Sportnieuws', 'Lees in de app')}
-    <p class="zacht verhalen-uitleg">Twee keer per dag, 's ochtends en 's avonds laat, vat Kijkwijzer het belangrijkste sportnieuws in eigen woorden samen. Onder elk verhaal staan de bronnen, met een link naar het hele bericht.</p>
+    <p class="zacht verhalen-uitleg">Twee keer per dag, 's ochtends en 's avonds laat, vat Kijkwijzer het belangrijkste sportnieuws in eigen woorden samen. Bij elk verhaal staan de bronnen, met een link naar het hele bericht.</p>
     <div id="verhalen-lijst"><p class="leeg">Laden…</p></div>`;
   let data;
   try {
@@ -2645,8 +2676,10 @@ async function toonVerhalen() {
   const rest = alle.filter((v) => !ids.has(v.id)).sort((a, b) => `${b.datum}${b.tijd ?? ''}`.localeCompare(`${a.datum}${a.tijd ?? ''}`));
   if (nr !== schermNr) return;
   vak.innerHTML = `
-    ${voorJou.length ? `<h3 class="nieuws-sub"><span>Voor jou</span><small>Over jouw clubs, sporters en sporten</small></h3><ol class="verhalen">${voorJou.map(verhaalRegel).join('')}</ol>` : ''}
-    ${rest.length ? `<h3 class="nieuws-sub"><span>${voorJou.length ? 'Ander sportnieuws' : 'Alle verhalen'}</span><small>Het nieuwste eerst</small></h3><ol class="verhalen">${rest.map(verhaalRegel).join('')}</ol>` : ''}`;
+    ${voorJou.length ? `<h3 class="nieuws-sub"><span>Voor jou</span><small>Over jouw clubs, sporters en sporten</small></h3><ol class="verhalen">${voorJou.map((v) => verhaalRegel(v, { intro: true })).join('')}</ol>` : ''}
+    ${rest.length ? `<h3 class="nieuws-sub"><span>${voorJou.length ? 'Ander sportnieuws' : 'Alle verhalen'}</span><small>Het nieuwste eerst</small></h3><ol class="verhalen">${rest.map((v) => verhaalRegel(v, { intro: true })).join('')}</ol>` : ''}`;
+  if (plek != null) window.scrollTo(0, plek);
+  vulVerhaalFotos(vak, [...voorJou, ...rest]);
 }
 
 // Eén verhaal, te lezen in de app, met de bronnen eronder.
@@ -2686,11 +2719,9 @@ async function toonVerhaal(id) {
   const fotos = namen.length ? await haalCoureurFotos(namen).catch(() => ({})) : {};
   await laadSportFotos().catch(() => null);
   if (nr !== schermNr) return;
-  const naam = namen.find((n) => fotos[n]);
-  const club = naam ? null : namen.map((n) => clubInKop(n)).find(Boolean) ?? clubInKop(v.titel);
-  const f = naam ? { url: groteFoto(fotos[naam].foto), maker: fotos[naam].maker, licentie: fotos[naam].licentie, wat: naam } : club ? { url: club.foto, maker: club.maker, licentie: club.licentie, wat: club.plek } : null;
+  const f = kiesVerhaalFoto(v, fotos);
   if (!f || !veiligeUrl(f.url)) return;
-  document.getElementById('verhaal-beeld').innerHTML = `<img src="${veiligeUrl(f.url)}" alt="" decoding="async" referrerpolicy="no-referrer" class="${naam ? 'is-persoon' : ''}" />`;
+  document.getElementById('verhaal-beeld').innerHTML = `<img src="${veiligeUrl(f.url)}" alt="" decoding="async" referrerpolicy="no-referrer" class="${f.persoon ? 'is-persoon' : ''}" />`;
   document.getElementById('verhaal-fotobron').textContent = `Foto: ${f.wat} · ${f.maker} · ${f.licentie} (Wikimedia Commons)`;
 }
 
@@ -2818,6 +2849,12 @@ function sportFoto(f) {
 
 // Laadt een foto niet (offline, of weg bij Wikimedia), dan de kaart zonder foto.
 document.addEventListener('error', (e) => {
+  if (e.target?.parentElement?.classList?.contains('verhaal-foto')) {
+    // Foto bij een verhaal niet te laden: dan het vlak in de kleur van de sport.
+    e.target.parentElement.classList.remove('met-foto');
+    e.target.remove();
+    return;
+  }
   if (e.target?.parentElement?.classList?.contains('f1-logo')) {
     // Fotootje van het F1-logo niet te laden: dan de rode tegel met F1.
     e.target.parentElement.classList.add('zonder-foto');
@@ -5607,7 +5644,7 @@ async function route() {
   if (welkomStap) toonWelkom(welkomStap[1] ?? 'naam');
   else if (location.hash === '#/profiel') toonProfiel();
   else if (location.hash === '#/nieuw') toonWatIsNieuwOverzicht();
-  else if (location.hash === '#/verhalen') toonVerhalen();
+  else if (location.hash === '#/verhalen') toonVerhalen({ plek: neemTerugPlek() });
   else if (verhaalId) toonVerhaal(decodeURIComponent(verhaalId[1]));
   else if (plek === 'instellingen') toonInstellingen().then(() => location.hash === '#/instellingen/backup' && document.getElementById('backup-blok')?.scrollIntoView());
   else if (plek === 'sport') toonSport();
@@ -5618,7 +5655,12 @@ async function route() {
   else if (plek === 'films') toonFilms();
   else if (plek === 'ontdekken') toonOntdekScherm();
   else if (plek === 'opmaat') toonOpMaat();
-  else toonVandaag();
+  else toonVandaag({ plek: neemTerugPlek() });
+}
+function neemTerugPlek() {
+  const p = terugPlek;
+  terugPlek = null;
+  return p;
 }
 
 // Gaat de app naar de achtergrond, dan een half getypte notitie meteen bewaren.
@@ -5670,8 +5712,17 @@ document.addEventListener('visibilitychange', async () => {
   await controleerNieuw();
 });
 
-window.addEventListener('hashchange', () => {
+// Terug uit een sportverhaal: weer op de plek waar je was (Vandaag of Alle verhalen), niet bovenaan.
+let verhaalTerug = null;
+let terugPlek = null;
+const isVerhaal = (h) => /^#\/verhaal\//.test(h);
+const kaleHash = (h) => (h && h !== '#' ? h : '#/');
+window.addEventListener('hashchange', (e) => {
   binnenApp = true;
+  const van = kaleHash(new URL(e.oldURL).hash);
+  const naar = kaleHash(location.hash);
+  if (isVerhaal(naar) && !isVerhaal(van)) verhaalTerug = { hash: van, plek: window.scrollY };
+  else if (isVerhaal(van) && verhaalTerug?.hash === naar) terugPlek = verhaalTerug.plek;
   route();
 });
 Promise.resolve(route()).finally(openingNaarApp);
