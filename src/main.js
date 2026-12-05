@@ -9,7 +9,7 @@ import { WIELRENNEN, VELDRIJDEN, MOUNTAINBIKE, FIETS_DELEN, leesFietsKeuzes, zet
 import { SCHAATSEN, schaatsenVolgen } from './schaatsen.js';
 import { landShirt } from './shirts.js';
 import { haalF1Uitslag, haalF1SessieUitslag, haalCoureurFotos, TEAMKLEUR, wikiTitel, vlagVan, AUTO_WIKI, groteFoto, bewaardeFoto } from './uitslag.js';
-import { TENNIS, DARTEN, GLORY, naarUfc, ANDERE_SPORTEN, volgSport } from './sporten.js';
+import { TENNIS, DARTEN, GLORY, naarUfc, naarBoks, VECHT_DELEN, leesVechtKeuzes, zetVechtKeuzes, ANDERE_SPORTEN, volgSport } from './sporten.js';
 import { SPORTERS, leesSporters, zetSporters, gevolgdeSporters, koppenOver, noemt } from './sporters.js';
 import {
   COMPETITIES, COMPETITIE_PER_NAAM, leesVoetbalKeuzes, zetVoetbalKeuzes, mijnWedstrijden, ploegenPerCompetitie,
@@ -821,18 +821,35 @@ function haalUfc() {
     return naarUfc((await antwoord.json())?.events?.[0]);
   }).catch(() => null);
 }
-const vechtKalender = (ufc) => ({ ...GLORY, bron: ufc ? 'GLORY, KIJK en TheSportsDB (UFC)' : GLORY.bron, koersen: [...GLORY.koersen, ...(ufc ? [ufc] : [])].sort((a, b) => a.van.localeCompare(b.van)) });
+// De eerstvolgende grote bokspartij, ook van TheSportsDB (één keer per dag).
+function haalBoks() {
+  return vanVandaag('boks', async () => {
+    const antwoord = await fetch('https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4445');
+    if (!antwoord.ok) throw new Error(`status ${antwoord.status}`);
+    return naarBoks((await antwoord.json())?.events?.[0]);
+  }).catch(() => null);
+}
+const haalVecht = () => Promise.all([haalUfc(), haalBoks()]).then(([ufc, boks]) => ({ ufc, boks }));
+// Vechtsport: GLORY, UFC en boksen samen, alleen de onderdelen die je volgt (of één onderdeel).
+const VECHT_BRON = { kick: 'GLORY en KIJK', mma: 'TheSportsDB (UFC)', boks: 'TheSportsDB (boksen)' };
+function vechtKalender({ ufc = null, boks = null } = {}, delen = leesVechtKeuzes()) {
+  return {
+    ...GLORY,
+    bron: delen.map((d) => VECHT_BRON[d]).join(', '),
+    koersen: [...GLORY.koersen, ...(ufc ? [ufc] : []), ...(boks ? [boks] : [])].filter((k) => delen.includes(k.deel)).sort((a, b) => a.van.localeCompare(b.van)),
+  };
+}
 
 // Alles aan voetbal, motorsport, fietsen, schaatsen, tennis, darten en vechtsport dat jij volgt, op de gevraagde dagen ('jjjj-mm-dd').
 async function sportItems(dagen) {
   const op = new Set(dagen);
-  const [schema, f1, interlands, kanalen, motor, ufc] = await Promise.all([
+  const [schema, f1, interlands, kanalen, motor, vecht] = await Promise.all([
     laadSportFotos().then(haalVoetbal),
     f1Volgen() ? haalF1().catch(() => null) : null,
     haalInterlandsVanDaag(),
     haalEspn(),
     leesMotorKeuzes().length ? haalKlaargezet('motorsport') : null,
-    volgSport('vechtsport') ? haalUfc() : null,
+    leesVechtKeuzes().length ? haalVecht() : null,
   ]);
   const items = [];
   if (schema) {
@@ -870,7 +887,7 @@ async function sportItems(dagen) {
     ...(schaatsenVolgen() ? [{ kal: SCHAATSEN, sub: (k) => `Schaatsen · ${k.soort}`, soort: 'schaats' }] : []),
     ...(volgSport('tennis') ? [{ kal: TENNIS, sub: (k) => `Tennis · ${k.soort}`, soort: 'tennis' }] : []),
     ...(volgSport('darten') ? [{ kal: DARTEN, sub: (k) => `Darten · ${k.soort}`, soort: 'darts' }] : []),
-    ...(volgSport('vechtsport') ? [{ kal: vechtKalender(ufc), sub: (k) => k.soort, soort: 'vecht' }] : []),
+    ...(leesVechtKeuzes().length ? [{ kal: vechtKalender(vecht ?? {}), sub: (k) => k.soort, soort: 'vecht' }] : []),
   ];
   for (const dag of dagen) {
     for (const { kal, sub, soort } of kalenders) {
@@ -3028,6 +3045,19 @@ function fietsenHtml(mijn) {
     ${gevolgd.map((d) => `<div class="fiets-deel" data-deel-vak="${d}"${d === open ? '' : ' hidden'}>${kalenderHtml(FIETS_KALENDERS[d], mijn, { label: 'Eerstvolgende', pauze: FIETS_PAUZE[d] })}</div>`).join('')}`;
 }
 
+// Vechtsport: bovenaan Alles en per onderdeel een knop (als je er meer dan één volgt), daaronder de kalender.
+function vechtsportHtml(mijn, vecht) {
+  const gevolgd = leesVechtKeuzes();
+  if (!gevolgd.length) return '<p class="leeg">Je volgt geen vechtsport. Kies in <a href="#/instellingen">Instellingen</a> kickboksen, MMA of boksen.</p>';
+  const opties = gevolgd.length > 1 ? ['alles', ...gevolgd] : gevolgd;
+  const open = onthoud('vechtDeel', opties[0], opties);
+  const kal = (delen) => kalenderHtml(vechtKalender(vecht, delen), mijn, { tekening: RING, kaartKlasse: 'vechtkaart' });
+  const naam = (d) => (d === 'alles' ? 'Alles' : VECHT_DELEN[d]);
+  return `
+    ${opties.length > 1 ? `<div class="keuzes klein fiets-delen vecht-delen">${opties.map((d) => `<button class="keuze${d === open ? ' actief' : ''}" data-vecht="${d}">${naam(d)}</button>`).join('')}</div>` : ''}
+    ${opties.map((d) => `<div data-vecht-vak="${d}"${d === open ? '' : ' hidden'}>${kal(d === 'alles' ? gevolgd : [d])}</div>`).join('')}`;
+}
+
 // Een bestand dat GitHub elke ochtend klaarzet; één keer per dag opgehaald en daarna bewaard.
 function haalKlaargezet(naam) {
   return vanVandaag(naam, async () => {
@@ -3830,16 +3860,16 @@ async function toonSport() {
     ${tabs.includes('schaatsen') ? blok('schaatsen', '<div id="mijn-sporters-schaatsen"></div>' + kalenderHtml(SCHAATSEN, mijn, { tekening: IJSBAAN, kaartKlasse: 'ijskaart', pauze: 'Het schaatsseizoen moet nog beginnen.' })) : ''}
     ${tabs.includes('tennis') ? blok('tennis', '<div id="mijn-sporters-tennis"></div>' + kalenderHtml(TENNIS, mijn, { tekening: TENNISBAAN, kaartKlasse: 'tenniskaart' })) : ''}
     ${tabs.includes('darten') ? blok('darten', '<div id="mijn-sporters-darten"></div>' + kalenderHtml(DARTEN, mijn, { tekening: DARTBORD, kaartKlasse: 'dartkaart' })) : ''}
-    ${tabs.includes('vechtsport') ? blok('vechtsport', `<div id="mijn-sporters-vechtsport"></div><div id="vechtsport">${kalenderHtml(vechtKalender(null), mijn, { tekening: RING, kaartKlasse: 'vechtkaart' })}</div>`) : ''}
+    ${tabs.includes('vechtsport') ? blok('vechtsport', `<div id="mijn-sporters-vechtsport"></div><div id="vechtsport">${vechtsportHtml(mijn, {})}</div>`) : ''}
     ${mijn.length ? '' : '<p class="bron sport-tip">Kies in <a href="#/instellingen">Instellingen</a> je sportzenders, dan zie je wat jij live kunt volgen.</p>'}
   `;
   // De eerstvolgende UFC-avond erbij zodra die binnen is.
   for (const s of ['wielrennen', 'schaatsen', 'tennis', 'darten']) if (tabs.includes(s)) vulSporters(nr, s);
   if (tabs.includes('vechtsport')) {
-    haalUfc().then((ufc) => vulSporters(nr, 'vechtsport', vechtKalender(ufc)));
-    haalUfc().then((ufc) => {
+    haalVecht().then((vecht) => {
+      vulSporters(nr, 'vechtsport', vechtKalender(vecht));
       const vak = document.getElementById('vechtsport');
-      if (ufc && vak && nr === schermNr) vak.innerHTML = kalenderHtml(vechtKalender(ufc), mijn, { tekening: RING, kaartKlasse: 'vechtkaart' });
+      if ((vecht.ufc || vecht.boks) && vak && nr === schermNr) vak.innerHTML = vechtsportHtml(mijn, vecht);
     });
   }
   // Het gekozen tabblad in beeld (bij veel tabbladen kun je de rij opzij vegen).
@@ -3850,6 +3880,14 @@ async function toonSport() {
     bewaarKeuze('fietsDeel', knop.dataset.deel);
     document.querySelectorAll('#fiets-delen [data-deel]').forEach((b) => b.classList.toggle('actief', b === knop));
     document.querySelectorAll('[data-deel-vak]').forEach((v) => (v.hidden = v.dataset.deelVak !== knop.dataset.deel));
+  });
+  // Vechtsport: Alles of één onderdeel (het vak wordt opnieuw gevuld als UFC en boksen binnen zijn, dus via het document).
+  document.getElementById('vechtsport')?.addEventListener('click', (e) => {
+    const knop = e.target.closest('[data-vecht]');
+    if (!knop) return;
+    bewaarKeuze('vechtDeel', knop.dataset.vecht);
+    knop.closest('.vecht-delen').querySelectorAll('[data-vecht]').forEach((b) => b.classList.toggle('actief', b === knop));
+    document.querySelectorAll('[data-vecht-vak]').forEach((v) => (v.hidden = v.dataset.vechtVak !== knop.dataset.vecht));
   });
   document.getElementById('sport-tabs').addEventListener('click', (e) => {
     const knop = e.target.closest('[data-tab]');
@@ -4368,6 +4406,7 @@ const VLAG = { EN: '🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}',
 const vlag = (c) => VLAG[c] ?? [...c].map((l) => String.fromCodePoint(0x1f1e6 + l.charCodeAt(0) - 65)).join('');
 const competitieBeeld = (c) =>
   COMPETITIE_LOGO[c] ? `<img src="https://crests.football-data.org/${COMPETITIE_LOGO[c]}.png" alt="" loading="lazy" />` : `<span class="keuze-teken">${c === 'EC' || c === 'WC' || c === 'UNL' ? '🌍' : '🏆'}</span>`;
+const VECHT_TEKEN = { kick: '🦵', mma: '🤼', boks: '🥊' };
 const SPORT_TEKEN = { weg: '🚴', veld: '🚲', mtb: '🚵', schaatsen: '⛸️', tennis: '🎾', darten: '🎯', vechtsport: '🥊' };
 
 async function toonClubsKeuze(nr) {
@@ -4528,12 +4567,12 @@ function koppelAppSoort(vak, naWijziging) {
 
 // Per sport in Instellingen: volg je hem, en hoeveel sporters je gekozen hebt.
 function sportAan(k) {
-  return k === 'fietsen' ? leesFietsKeuzes().length > 0 : k === 'schaatsen' ? schaatsenVolgen() : volgSport(k);
+  return k === 'fietsen' ? leesFietsKeuzes().length > 0 : k === 'vechtsport' ? leesVechtKeuzes().length > 0 : k === 'schaatsen' ? schaatsenVolgen() : volgSport(k);
 }
 function sportStand(k) {
   if (!sportAan(k)) return 'Niet gevolgd';
   const n = leesSporters()[k === 'fietsen' ? 'wielrennen' : k]?.length ?? 0;
-  const delen = k === 'fietsen' ? leesFietsKeuzes().map((d) => ({ weg: 'Weg', veld: 'Veld', mtb: 'MTB' })[d]).join(', ') : 'Gevolgd';
+  const delen = k === 'fietsen' ? leesFietsKeuzes().map((d) => ({ weg: 'Weg', veld: 'Veld', mtb: 'MTB' })[d]).join(', ') : k === 'vechtsport' ? leesVechtKeuzes().map((d) => VECHT_DELEN[d]).join(', ') : 'Gevolgd';
   return n ? `${delen} · ${n} ${n === 1 ? 'sporter' : 'sporters'}` : delen;
 }
 
@@ -4742,7 +4781,9 @@ async function toonInstellingen({ welkom = null } = {}) {
       <details class="uitklap" id="${k}-uitklap">
         <summary><span class="uitklap-kop">${naam}</span><span class="zacht uitklap-stand" data-stand="${k}">${veilig(sportStand(k))}</span></summary>
         <p class="zacht uitklap-uitleg uitleg">Volg je ${naam.toLowerCase()}, dan staat het in Sport, op Vandaag en in Deze week.</p>
-        <div class="keuzes tegel-keuzes">${keuzeTegel(`data-volg="${k}"`, sportAan(k), `<span class="keuze-teken">${SPORT_TEKEN[k]}</span>`, `${naam} volgen`)}</div>
+        <div class="keuzes tegel-keuzes">${k === 'vechtsport'
+          ? Object.entries(VECHT_DELEN).map(([d, x]) => keuzeTegel(`data-volg="${d}"`, leesVechtKeuzes().includes(d), `<span class="keuze-teken">${VECHT_TEKEN[d]}</span>`, x)).join('')
+          : keuzeTegel(`data-volg="${k}"`, sportAan(k), `<span class="keuze-teken">${SPORT_TEKEN[k]}</span>`, `${naam} volgen`)}</div>
         <div id="${k}-blok"${sportAan(k) ? '' : ' hidden'}>
           <p class="label clubs-kop voetbal-meer">${kop}</p>
           <p class="zacht uitklap-uitleg uitleg">${zin}</p>
@@ -4857,8 +4898,9 @@ async function toonInstellingen({ welkom = null } = {}) {
     knop.setAttribute('aria-pressed', String(aan));
     const k = knop.dataset.volg;
     if (k in FIETS_DELEN) zetFietsKeuzes([...document.querySelectorAll('#fietsen-uitklap [data-volg].actief')].map((x) => x.dataset.volg));
+    else if (k in VECHT_DELEN) zetVechtKeuzes([...document.querySelectorAll('#vechtsport-uitklap [data-volg].actief')].map((x) => x.dataset.volg));
     else bewaarKeuze(k, aan ? 'aan' : 'uit');
-    const sport = k in FIETS_DELEN ? 'fietsen' : k;
+    const sport = k in FIETS_DELEN ? 'fietsen' : k in VECHT_DELEN ? 'vechtsport' : k;
     document.querySelector(`[data-stand="${sport}"]`).textContent = sportStand(sport);
     document.getElementById(`${sport === 'fietsen' ? 'wielrennen' : sport}-blok`).hidden = !sportAan(sport);
     laadSportersFotos(nr);
