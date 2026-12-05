@@ -2634,17 +2634,30 @@ function verhaalRegel(v, { groot = false, intro = false } = {}) {
 }
 
 // Een vrije foto (Wikimedia Commons) bij een verhaal: van wie het over gaat, of anders het stadion van de club.
+// Eerst de sporters en trainers (een persoon heeft minstens twee woorden en is geen club of ploeg), daarna de rest.
+const CLUBWOORD = /\b(FC|AFC|AS|AC|SC|SV|CF|BV|United|City|Racing|Team|Club|Real|Sporting|Olympique|Inter|Bayern|Borussia|CMA|CGM|Visma|Lidl|Ineos|Jumbo|Alpecin|Soudal|UAE|Red Bull|Aston Martin|Oranje)\b/i;
+const isPersoon = (n) => String(n).trim().split(/\s+/).length >= 2 && !CLUBWOORD.test(n) && !clubInKop(n);
+const fotoNamen = (v) => {
+  const namen = (v.namen ?? []).slice(0, 8);
+  return [...namen.filter(isPersoon).slice(0, 4), ...namen.filter((n) => !isPersoon(n)).slice(0, 2)];
+};
 function kiesVerhaalFoto(v, fotos, groot = true) {
-  const namen = (v.namen ?? []).slice(0, 3);
-  const naam = namen.find((n) => fotos?.[n]?.foto);
-  if (naam) return { url: groot ? groteFoto(fotos[naam].foto) : fotos[naam].foto, maker: fotos[naam].maker, licentie: fotos[naam].licentie, wat: naam, persoon: true };
+  const namen = fotoNamen(v);
+  const metFoto = (n) => fotos?.[n]?.foto;
+  const vanWiki = (n, persoon) => ({ url: groot ? groteFoto(fotos[n].foto) : fotos[n].foto, maker: fotos[n].maker, licentie: fotos[n].licentie, wat: n, persoon });
+  // 1. Een speler, coureur of trainer. 2. Het stadion van de club. 3. Wat er verder op Wikipedia staat.
+  const persoon = namen.filter(isPersoon).find(metFoto);
+  if (persoon) return vanWiki(persoon, true);
   const club = namen.map((n) => clubInKop(n)).find(Boolean) ?? clubInKop(v.titel);
-  return club?.foto ? { url: club.foto, maker: club.maker, licentie: club.licentie, wat: club.plek, persoon: false } : null;
+  if (club?.foto) return { url: club.foto, maker: club.maker, licentie: club.licentie, wat: club.plek, persoon: false };
+  const ander = namen.find(metFoto);
+  return ander ? vanWiki(ander, false) : null;
 }
 
 // Zet de foto's in een lijst verhalen (één vraag aan Wikipedia voor alle namen samen).
 async function vulVerhaalFotos(vak, verhalen) {
-  const namen = [...new Set(verhalen.flatMap((v) => (v.namen ?? []).slice(0, 3)))].slice(0, 45);
+  await laadSportFotos().catch(() => null); // voor de clubs (wie geen persoon is)
+  const namen = [...new Set(verhalen.flatMap(fotoNamen))].slice(0, 50);
   const [fotos] = await Promise.all([namen.length ? haalCoureurFotos(namen).catch(() => ({})) : {}, laadSportFotos().catch(() => null)]);
   for (const v of verhalen) {
     const plek = vak.querySelector(`[data-verhaal-foto="${CSS.escape(v.id)}"]`);
@@ -2746,10 +2759,10 @@ async function toonVerhaal(id) {
       </section>
       <p class="bron" id="verhaal-fotobron"></p>
     </article>`;
-  // Een vrije foto (Wikimedia Commons) van wie het verhaal over gaat, of het stadion van de club.
-  const namen = (v.namen ?? []).slice(0, 3);
-  const fotos = namen.length ? await haalCoureurFotos(namen).catch(() => ({})) : {};
+  // Een vrije foto (Wikimedia Commons) van wie het verhaal over gaat (liefst een speler), of het stadion van de club.
   await laadSportFotos().catch(() => null);
+  const namen = fotoNamen(v);
+  const fotos = namen.length ? await haalCoureurFotos(namen).catch(() => ({})) : {};
   if (nr !== schermNr) return;
   const f = kiesVerhaalFoto(v, fotos);
   if (!f || !veiligeUrl(f.url)) return;
