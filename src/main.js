@@ -4406,7 +4406,7 @@ async function toonClubsKeuze(nr) {
   vak.addEventListener('click', (e) => {
     const knop = e.target.closest('[data-club]');
     if (!knop) return;
-    const id = Number(knop.dataset.club);
+    const id = /^\d+$/.test(knop.dataset.club) ? Number(knop.dataset.club) : knop.dataset.club;
     gekozen.has(id) ? gekozen.delete(id) : gekozen.add(id);
     vak.querySelectorAll(`[data-club="${id}"]`).forEach((k) => k.classList.toggle('actief', gekozen.has(id)));
     zetVoetbalKeuzes({ ...leesVoetbalKeuzes(), clubs: [...gekozen] });
