@@ -1750,3 +1750,12 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .live-stand.race-live { color: var(--accent); font-size: 0.95rem; }
 .live-stand.race-klaar { color: var(--zacht); font-size: 0.95rem; }
 .kijktip-tekst .race-klaar { color: rgb(255 255 255 / 0.85); }
+
+/* ===== Wedstrijdkaart: emblemen boven de tekst in plaats van erachter =====
+   Bij een lange clubnaam (twee regels) liep de tekst door de emblemen. Nu staan ze onder elkaar en groeit de kaart mee. */
+.sportkaart.voetbalkaart { display: flex; flex-direction: column; height: auto; min-height: 190px; }
+.sportkaart.voetbalkaart > .sportkaart-beeld { position: relative; inset: auto; flex: 1; padding: 22px 0 0; z-index: 1; }
+.sportkaart.voetbalkaart > .kijktip-tekst { position: relative; inset: auto; z-index: 1; padding-top: 10px; background: none; }
+.sportkaart.voetbalkaart::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.15) 70%); pointer-events: none; }
+.omslag .sportkaart.voetbalkaart { height: auto; min-height: 230px; }
+.omslag .sportkaart.voetbalkaart > .sportkaart-beeld { padding-top: 30px; }
