@@ -109,7 +109,7 @@ function openingNaarApp() {
     if (openingKlaar || !opening.isConnected) return;
     opening.style.pointerEvents = 'none';
     const zacht = 'cubic-bezier(0.4, 0, 0.2, 1)';
-    const duur = 750;
+    const duur = 950;
     const naam = opening.querySelector('.o-naam');
     const doel = document.querySelector('.topbalk .logo-woord');
     const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -143,7 +143,7 @@ function openingNaarApp() {
     opening
       .animate([{ backgroundColor: getComputedStyle(opening).backgroundColor }, { backgroundColor: 'rgba(255, 255, 255, 0)' }], { duration: duur - 150, delay: 150, easing: zacht, fill: 'forwards' })
       .finished.then(openingWeg, openingWeg);
-  }, Math.max(0, 1700 - performance.now()));
+  }, Math.max(0, 3000 - performance.now()));
 }
 // Of je sinds het openen (of terugkomen) al iets hebt aangetikt of getypt.
 let aangeraakt = false;
@@ -3151,12 +3151,13 @@ async function vulMijnCoureurs(nr, u) {
 
 // Rond beeld van een sporter (wielrennen, vechtsport): vrije foto, anders de voorletters.
 // Zonder vrije foto: de voorletters op een kleur per soort sport (GLORY rood, UFC antraciet, boksen goud, weg blauw, veld groen).
-const sporterKleur = (info) => (/GLORY/.test(info) ? '#b3122b' : /UFC/.test(info) ? '#2a2d35' : /Boksen/.test(info) ? '#9a7410' : /^Veld/.test(info) ? '#2f6b3a' : '#1f5aa0');
+const sporterKleur = (info) => (/GLORY/.test(info) ? '#b3122b' : /UFC/.test(info) ? '#2a2d35' : /Boksen/.test(info) ? '#9a7410' : /^Veld/.test(info) ? '#2f6b3a' : /Tennis/.test(info) ? '#b5541c' : /Darts/.test(info) ? '#3b3f8f' : /Langebaan|Shorttrack/.test(info) ? '#2b6f8f' : '#1f5aa0');
 const sporterAlsRij = (p) => ({ naam: p.naam, wiki: p.wiki, kleur: sporterKleur(p.info), code: p.naam.split(' ').filter((w) => /^\p{Lu}/u.test(w)).map((w) => w[0]).join('').slice(0, 3) });
 // Een NOS-kop als link (letterlijk, met bron), zoals bij Sportnieuws.
 const kopLink = (x) => `<a class="sporter-kop" href="${veiligeUrl(x.link)}" target="_blank" rel="noopener noreferrer"><span>NOS</span> ${veilig(x.titel)}</a>`;
 
-// Bovenaan Fietsen en Vechtsport: je sporters met hun nieuwste NOS-kop, en bij vechtsport het
+const SPORTERS_KOP = { wielrennen: 'Jouw renners', vechtsport: 'Jouw vechters', tennis: 'Jouw tennissers', darten: 'Jouw darters', schaatsen: 'Jouw schaatsers' };
+// Bovenaan Fietsen, Vechtsport, Tennis, Darten en Schaatsen: je sporters met hun nieuwste NOS-kop, en bij vechtsport het
 // eerstvolgende gevecht als hun naam in de kalender staat (zoals 'UFC 323: Dvalishvili – Yan').
 async function vulSporters(nr, sport, kalender = null) {
   const vak = () => (nr === schermNr ? document.getElementById(`mijn-sporters-${sport}`) : null);
@@ -3169,7 +3170,7 @@ async function vulSporters(nr, sport, kalender = null) {
   const rijen = lijst.map(sporterAlsRij);
   vak().innerHTML = `
     <section class="mijn-coureurs mijn-sporters">
-      <h3 class="label sport-label">${sport === 'vechtsport' ? 'Jouw vechters' : 'Jouw renners'}</h3>
+      <h3 class="label sport-label">${SPORTERS_KOP[sport]}</h3>
       <ul>${lijst
         .map((p, i) => {
           const koppen = koppenOver(p, nieuws?.items, sport);
@@ -3506,14 +3507,14 @@ async function toonSport() {
       ${f1Volgen() ? '<div id="f1-uitslag"></div>' : ''}`
     )}
     ${tabs.includes('wielrennen') ? blok('wielrennen', `<div id="mijn-sporters-wielrennen"></div>${fietsenHtml(mijn)}`) : ''}
-    ${tabs.includes('schaatsen') ? blok('schaatsen', kalenderHtml(SCHAATSEN, mijn, { tekening: IJSBAAN, kaartKlasse: 'ijskaart', pauze: 'Het schaatsseizoen moet nog beginnen.' })) : ''}
-    ${tabs.includes('tennis') ? blok('tennis', kalenderHtml(TENNIS, mijn, { tekening: TENNISBAAN, kaartKlasse: 'tenniskaart' })) : ''}
-    ${tabs.includes('darten') ? blok('darten', kalenderHtml(DARTEN, mijn, { tekening: DARTBORD, kaartKlasse: 'dartkaart' })) : ''}
+    ${tabs.includes('schaatsen') ? blok('schaatsen', '<div id="mijn-sporters-schaatsen"></div>' + kalenderHtml(SCHAATSEN, mijn, { tekening: IJSBAAN, kaartKlasse: 'ijskaart', pauze: 'Het schaatsseizoen moet nog beginnen.' })) : ''}
+    ${tabs.includes('tennis') ? blok('tennis', '<div id="mijn-sporters-tennis"></div>' + kalenderHtml(TENNIS, mijn, { tekening: TENNISBAAN, kaartKlasse: 'tenniskaart' })) : ''}
+    ${tabs.includes('darten') ? blok('darten', '<div id="mijn-sporters-darten"></div>' + kalenderHtml(DARTEN, mijn, { tekening: DARTBORD, kaartKlasse: 'dartkaart' })) : ''}
     ${tabs.includes('vechtsport') ? blok('vechtsport', `<div id="mijn-sporters-vechtsport"></div><div id="vechtsport">${kalenderHtml(vechtKalender(null), mijn, { tekening: RING, kaartKlasse: 'vechtkaart' })}</div>`) : ''}
     ${mijn.length ? '' : '<p class="bron sport-tip">Kies in <a href="#/instellingen">Instellingen</a> je sportzenders, dan zie je wat jij live kunt volgen.</p>'}
   `;
   // De eerstvolgende UFC-avond erbij zodra die binnen is.
-  if (tabs.includes('wielrennen')) vulSporters(nr, 'wielrennen');
+  for (const s of ['wielrennen', 'schaatsen', 'tennis', 'darten']) if (tabs.includes(s)) vulSporters(nr, s);
   if (tabs.includes('vechtsport')) {
     haalUfc().then((ufc) => vulSporters(nr, 'vechtsport', vechtKalender(ufc)));
     haalUfc().then((ufc) => {
@@ -4382,6 +4383,21 @@ async function toonInstellingen({ welkom = null } = {}) {
           <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Vechtsport in Sport, met hun nieuwste kop bij de NOS en hun eerstvolgende gevecht als dat in de kalender staat.</p>
           <div class="keuzes tegel-keuzes" id="vechtsport-sporters">${sportersTegels('vechtsport')}</div>
         </div>
+        <div id="tennis-blok"${volgSport('tennis') ? '' : ' hidden'}>
+          <p class="label clubs-kop voetbal-meer">Je tennissers</p>
+          <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Tennis in Sport, met hun nieuwste kop bij de NOS.</p>
+          <div class="keuzes tegel-keuzes" id="tennis-sporters">${sportersTegels('tennis')}</div>
+        </div>
+        <div id="darten-blok"${volgSport('darten') ? '' : ' hidden'}>
+          <p class="label clubs-kop voetbal-meer">Je darters</p>
+          <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Darten in Sport, met hun nieuwste kop bij de NOS.</p>
+          <div class="keuzes tegel-keuzes" id="darten-sporters">${sportersTegels('darten')}</div>
+        </div>
+        <div id="schaatsen-blok"${schaatsenVolgen() ? '' : ' hidden'}>
+          <p class="label clubs-kop voetbal-meer">Je schaatsers</p>
+          <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Schaatsen in Sport, met hun nieuwste kop bij de NOS.</p>
+          <div class="keuzes tegel-keuzes" id="schaatsen-sporters">${sportersTegels('schaatsen')}</div>
+        </div>
       </details>
       </div>
       <div data-groep="sportzenders">
@@ -4486,10 +4502,13 @@ async function toonInstellingen({ welkom = null } = {}) {
     document.getElementById('fietsen-stand').textContent = fietsenStand();
     document.getElementById('renners-blok').hidden = !leesFietsKeuzes().length;
     document.getElementById('vechters-blok').hidden = !volgSport('vechtsport');
+    document.getElementById('tennis-blok').hidden = !volgSport('tennis');
+    document.getElementById('darten-blok').hidden = !volgSport('darten');
+    document.getElementById('schaatsen-blok').hidden = !schaatsenVolgen();
     laadSportersFotos(nr);
   });
   document.getElementById('fietsen-uitklap').addEventListener('toggle', (e) => e.target.open && laadSportersFotos(nr), { once: true });
-  for (const id of ['wielrennen-sporters', 'vechtsport-sporters']) {
+  for (const id of Object.keys(SPORTERS).map((s) => `${s}-sporters`)) {
     document.getElementById(id).addEventListener('click', (e) => {
       const knop = e.target.closest('[data-sporter]');
       if (!knop) return;
