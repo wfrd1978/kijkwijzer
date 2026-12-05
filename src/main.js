@@ -924,11 +924,11 @@ function sportKaart(x, mijn) {
 function sportKaartZelf(x, mijn) {
   const z = eenZender(x.zenders, mijn);
   const wanneer = [x.tijd ? `Vandaag ${x.tijd}` : 'Vandaag', z ? z.kanaal || z.naam : ''].filter(Boolean).join(' · ');
-  const tekst = (label, titel) => `
+  const tekst = (label, titel, live = false) => `
       <div class="kijktip-tekst">
         <span class="kijktip-label">${veilig(label)}</span>
         <strong>${veilig(titel)}</strong>
-        <span>${veilig(wanneer)}</span>
+        <span>${live ? '<span class="live-label">Live</span> ' : ''}${veilig(wanneer)}</span>
       </div>`;
   if (x.soort === 'voetbal') {
     const wie = x.mijnClub ? 'Jouw club' : x.land ? (x.land === 'NL' ? 'Oranje' : VOLG_LANDEN[x.land]?.naam) : '';
@@ -939,7 +939,7 @@ function sportKaartZelf(x, mijn) {
     const auto = x.soort === 'f1' ? autoFoto(mijnF1Team()) : '';
     if (x.soort === 'f1' && !auto) haalAutoFotos(); // de volgende keer met de auto erbij
     const foto = x.soort === 'f1' && !auto ? circuitVan(x.circuit) : null;
-    return `<a class="kijktip sportkaart racekaart livery livery-${veilig(serie)}${auto ? ' met-auto' : foto ? ' met-foto' : ''}" href="#/sport">${auto ? auto + FINISHVLAG : foto ? sportFoto(foto) : RACE_TEKENING}<span class="livery-merk" aria-hidden="true">${veilig(RACE_MERK[serie] ?? '')}</span>${tekst(`${x.sub}${x.ronde ? ` · ronde ${x.ronde}` : ''} · ${x.sessie}`, x.race ?? x.naam)}</a>`;
+    return `<a class="kijktip sportkaart racekaart livery livery-${veilig(serie)}${auto ? ' met-auto' : foto ? ' met-foto' : ''}" href="#/sport">${auto ? auto + FINISHVLAG : foto ? sportFoto(foto) : RACE_TEKENING}<span class="livery-merk" aria-hidden="true">${veilig(RACE_MERK[serie] ?? '')}</span>${tekst(`${x.sub}${x.ronde ? ` · ronde ${x.ronde}` : ''} · ${x.sessie}`, x.race ?? x.naam, raceNuBezig(x))}</a>`;
   }
   if (x.soort === 'oranje') {
     const nl = x.land === 'NL';
@@ -993,6 +993,17 @@ function agendaBeeld(x) {
   return '<span class="agenda-beeld icoon"></span>';
 }
 
+// Een F1- of motorsportsessie die nu bezig is. Er is geen gratis live bron voor races, dus op de klok:
+// vanaf de begintijd tot de gewone duur van zo'n sessie (training en kwalificatie een uur, sprint 45 minuten, race twee uur).
+function raceNuBezig(x, nu = Date.now()) {
+  if ((x.soort !== 'f1' && x.soort !== 'motor') || !x.start || !x.tijd) return false;
+  const begin = new Date(x.start).getTime();
+  if (!(begin <= nu)) return false;
+  const sessie = x.sessie ?? x.naam ?? '';
+  const minuten = /sprint/i.test(sessie) && !/kwalificatie|shootout|qualifying/i.test(sessie) ? 45 : /^(race|grand prix)|race$|^hoofdrace/i.test(sessie) ? 120 : /\b(\d+)\s*uur|24h|endurance/i.test(sessie) ? 360 : 60;
+  return nu < begin + minuten * 60000;
+}
+
 // Eén regel in de week: beeldje, tijd, wat, en rechts de zender of dienst.
 function agendaRegel(x, mijn) {
   const z = eenZender(x.zenders, mijn);
@@ -1003,7 +1014,7 @@ function agendaRegel(x, mijn) {
       <div class="agenda-wat">
         <span class="agenda-tijd">${x.tijd ? veilig(x.tijd) : x.nieuw ? '<span class="nieuw-woord">Nieuw</span>' : 'Hele dag'}</span>
         <strong>${veilig(x.naam)}</strong>
-        ${x.w ? liveVak(x.w) : ''}
+        ${x.w ? liveVak(x.w) : raceNuBezig(x) ? '<span class="live-stand race-live"><span class="live-label">Live</span> Nu bezig</span>' : ''}
         <span class="zacht">${veilig(x.sub)}</span>
       </div>
       ${rechts}
