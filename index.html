@@ -38,7 +38,8 @@
         animation: opening-letter 0.7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(0.2s + var(--i) * 0.08s); }
       /* De ij van KIJK is klein; twee rode ballen rollen over de letters binnen, vallen boven de ij op hun plek,
          fronsen en knipperen (dan zijn het de puntjes van de ij, en ogen). */
-      #opening .o-ijk { display: inline-flex; align-items: baseline; font-size: 0.7em; gap: 0.07em; margin: 0 0.05em; }
+      #opening .o-ijk { display: inline-flex; align-items: baseline; font-size: 0.7em; gap: 0.07em; margin: 0 0.05em; 
+        animation: ijk-krimp 0.45s cubic-bezier(.3,1.35,.5,1) 2.05s both; }
       #opening .o-oog { position: absolute; top: -0.3em; width: 0.24em; height: 0.24em; border-radius: 50%; background: #e63b2e;
         transform: translate(9em, -0.5em);
         animation: oog-rol 1.3s cubic-bezier(.25,.6,.3,1) 1.15s both, oog-frons 0.35s 2.55s both, oog-knipper 0.6s 3s; }
@@ -48,6 +49,8 @@
         background: rgb(255 255 255 / 0.55); animation: oog-glans 1.4s 1.15s both; }
       @keyframes oog-rol { 0% { transform: translate(9em, -0.5em) rotate(900deg); } 72% { transform: translate(0, -0.5em) rotate(0deg); }
         86% { transform: translate(0, 0.04em); } 93% { transform: translate(0, -0.06em); } 100% { transform: none; } }
+      /* De ij begint even groot als de andere letters en krimpt zodra de ogen erop vallen. */
+      @keyframes ijk-krimp { from { font-size: 1em; gap: 0; margin: 0; } }
       @keyframes oog-glans { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
       @keyframes oog-frons { 0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
       @keyframes oog-knipper { 0%, 40%, 100% { transform: none; } 18% { transform: scaleY(0.08); } 62% { transform: scaleY(0.08); } 80% { transform: none; } }
