@@ -20,7 +20,7 @@ import { weekDagen, weekTekst } from './vandaag.js';
 import { kanaalVoor } from './espn.js';
 import { haalExtraWedstrijden, alBekend, EXTRA_ZENDERS } from './beker.js';
 import { vanVandaag, ruimOudeDagenOp, dagSleutel } from './dagcache.js';
-import { nieuwsVoorJou, clubNamen } from './nieuws.js';
+import { clubNamen } from './nieuws.js';
 import { verhalenVoorJou, SPORT_NAAM, vers } from './verhalen.js';
 import { SERIES, leesMotorKeuzes, zetMotorKeuzes, komendeMotorraces, isTraining, f1Volgen, zetF1Volgen } from './motorsport.js';
 import { bronVoor, inLiveVenster, vanVandaagNog, uitOpenLigaDB, uitEspn, vindStand, standTekst } from './live.js';
@@ -2530,58 +2530,6 @@ async function haalNieuws() {
   return data;
 }
 
-function nieuwsTijd(iso) {
-  const d = new Date(iso);
-  const dag = nlDagVan({ start: iso });
-  const tijd = d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' });
-  if (dag === vandaag()) return tijd;
-  const gisteren = new Date(`${vandaag()}T12:00:00Z`);
-  gisteren.setUTCDate(gisteren.getUTCDate() - 1);
-  if (dag === gisteren.toISOString().slice(0, 10)) return `gisteren ${tijd}`;
-  return `${d.toLocaleDateString('nl-NL', { weekday: 'long', timeZone: 'Europe/Amsterdam' })} ${tijd}`;
-}
-
-async function sportnieuwsHtml() {
-  let data;
-  try {
-    data = await haalNieuws();
-  } catch {
-    return '';
-  }
-  // Je clubs als namen: uit het voetbalschema (clubs staan daar met korte en volledige naam).
-  const keuzes = leesVoetbalKeuzes();
-  const schema = keuzes.clubs.length ? await haalVoetbalSchema() : null;
-  const ploegen = new Map((schema?.wedstrijden ?? []).flatMap((w) => [w.thuis, w.uit]).map((p) => [p.id, p]));
-  const clubs = [
-    ...keuzes.clubs.map((id) => ploegen.get(id)).filter(Boolean),
-    ...keuzes.landen.map((c) => ({ naam: c === 'NL' ? 'Oranje' : VOLG_LANDEN[c].naam, land: true })),
-  ];
-  const items = nieuwsVoorJou(data.items ?? [], { clubs, alles: keuzes.alles, f1: f1Volgen(), renners: gevolgdeSporters('wielrennen') }, 3).filter((x) => /^https:\/\/(nos\.nl|www\.wielerflits\.nl)\//.test(veiligeUrl(x.link) ?? ''));
-  if (!items.length) return '';
-  await laadSportFotos();
-  // Foto's: nooit die van de NOS (dat staan hun voorwaarden niet toe). Wel een vrije foto van
-  // Wikimedia Commons: de sporter uit de kop, of anders het stadion van de club uit de kop.
-  const fotos = items.map((x) => {
-    const f = x.foto && veiligeUrl(x.foto.url) ? x.foto : null;
-    if (f) return { url: f.url, maker: f.maker, licentie: f.licentie, wat: f.wie };
-    const club = clubInKop(x.titel);
-    return club ? { url: club.foto, maker: club.maker, licentie: club.licentie, wat: club.plek } : null;
-  });
-  const bronnen = [...new Map(fotos.filter(Boolean).map((f) => [f.url, f])).values()].map((f) => `${veilig(f.wat)}: ${veilig(f.maker)} (${veilig(f.licentie)})`);
-  return `<ol class="sportnieuws">${items
-    .map(
-      (x, i) => `
-      <li><a class="nieuws-regel${fotos[i] ? ' met-beeld' : ''}" href="${veiligeUrl(x.link)}" target="_blank" rel="noopener noreferrer">
-        <span class="nieuws-wat">
-          <span class="nieuws-meta"><b class="nieuws-bron">${veilig(x.bron ?? 'NOS')}</b> · ${veilig(nieuwsTijd(x.tijd))}${x.waarom ? ` · ${veilig(x.waarom)}` : ''}</span>
-          <strong>${veilig(x.titel)}</strong>
-        </span>
-        ${fotos[i] ? `<img class="nieuws-beeld" src="${veiligeUrl(fotos[i].url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />` : ''}
-      </a></li>`
-    )
-    .join('')}</ol>${bronnen.length ? `<details class="uitslag-bronnen nieuws-bronnen"><summary>Foto's: Wikimedia Commons ›</summary><p>${bronnen.join('<br />')}</p></details>` : ''}`;
-}
-
 // --- Sportverhalen: in eigen woorden samengevat, met bronnen; twee keer per dag geschreven door een
 // geplande taak (public/verhalen.json). Te lezen in de app, anders dan de koppen hierboven.
 let verhalenGeladen = null;
@@ -2618,7 +2566,6 @@ const verhaalDatum = (v) => {
   const dag = v.datum === vandaag() ? 'Vandaag' : new Date(`${v.datum}T12:00:00Z`).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' });
   return v.tijd ? `${dag} ${v.tijd}` : dag;
 };
-const bronNamen = (v) => [...new Set((v.bronnen ?? []).map((b) => b.naam).filter(Boolean))].join(', ');
 // Een verhaal in een lijst: foto, sport en tijd, de kop en in rood 'Lees'. De bronnen staan op de verhaalpagina.
 // groot: de eerste op Vandaag, met de foto breed bovenaan. intro: alleen in het overzicht Alle verhalen.
 function verhaalRegel(v, { groot = false, intro = false } = {}) {
@@ -4577,12 +4524,6 @@ function koppelAppSoort(vak, naWijziging) {
     if (sportOpVandaag()) werkExtraWedstrijdenBij();
     naWijziging?.();
   });
-}
-
-function fietsenStand() {
-  const namen = { weg: 'Wielrennen', veld: 'Veldrijden', mtb: 'Mountainbiken' };
-  const k = [...leesFietsKeuzes().map((d) => namen[d]), ...(schaatsenVolgen() ? ['Schaatsen'] : []), ...Object.keys(ANDERE_SPORTEN).filter(volgSport).map((x) => ANDERE_SPORTEN[x])];
-  return k.length ? k.join(', ') : 'Niets gekozen';
 }
 
 // Per sport in Instellingen: volg je hem, en hoeveel sporters je gekozen hebt.
