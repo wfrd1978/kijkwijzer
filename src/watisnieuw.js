@@ -34,6 +34,14 @@ export const RONDES = ({ foto = '' } = {}) => [
     maand: 'December 2026',
     schermen: [
       {
+        label: 'Sportnieuws',
+        titel: 'Lees het nieuws in de app',
+        tekst: 'Bij Sportnieuws staat nu <b>Lees in de app</b>: twee keer per dag, \'s ochtends en \'s avonds laat, het belangrijkste sportnieuws in eigen woorden samengevat, met de bronnen eronder. Verhalen over <b>jouw clubs en sporters</b> staan bovenaan. Daaronder blijven de <b>koppen</b>, die openen op de site van de NOS of Wielerflits.',
+        waar: 'Vandaag → Sportnieuws, en Alle verhalen',
+        beeld: teken('📰', ['Lees in de app', 'Bronnen', 'Koppen ↗']),
+        kleur: ['#1f8a4c', '#0b2a17'],
+      },
+      {
         label: 'Formule 1',
         titel: 'Meer racegevoel',
         tekst: 'De Formule 1-kaarten tonen nu de <b>auto</b> van het team van jouw coureur, in kleur, met een <b>finishvlag</b>. Bij de eerstvolgende race zie je de <b>strijd om het WK</b> met foto’s, en Jouw coureurs heeft een eigen kaart in de teamkleur.',
