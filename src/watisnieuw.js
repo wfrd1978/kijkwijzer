@@ -44,9 +44,9 @@ export const RONDES = ({ foto = '' } = {}) => [
       {
         label: 'Sportnieuws',
         titel: 'Lees het nieuws in de app',
-        tekst: 'Bij Sportnieuws staat nu <b>Lees in de app</b>: twee keer per dag, \'s ochtends en \'s avonds laat, het belangrijkste sportnieuws in eigen woorden samengevat, met de bronnen eronder. Verhalen over <b>jouw clubs en sporters</b> staan bovenaan. Daaronder blijven de <b>koppen</b>, die openen op de site van de NOS of Wielerflits.',
+        tekst: 'Bij Sportnieuws staan bovenaan, in rood, de koppen van het <b>Laatste nieuws</b> (die openen op de site van de NOS of Wielerflits). Daaronder verhalen om <b>in de app te lezen</b>: twee keer per dag, \'s ochtends en \'s avonds laat, het belangrijkste sportnieuws in eigen woorden samengevat, met de bronnen eronder. Verhalen over <b>jouw clubs en sporters</b> staan bovenaan.',
         waar: 'Vandaag → Sportnieuws, en Alle verhalen',
-        beeld: teken('📰', ['Lees in de app', 'Bronnen', 'Koppen ↗']),
+        beeld: teken('📰', ['Laatste nieuws ↗', 'Lezen in de app', 'Bronnen']),
         kleur: ['#1f8a4c', '#0b2a17'],
       },
       {

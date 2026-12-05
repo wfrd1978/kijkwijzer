@@ -1729,3 +1729,9 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .f1-logo.zonder-foto b { position: static; font-size: 0.95rem; text-shadow: none; }
 .stand-kaart-merk.f1-logo { flex: none; }
 .keuze-merk.f1-logo { width: 54px; min-width: 54px; }
+
+/* Sportnieuws op Vandaag: Laatste nieuws (koppen) in rood bovenaan, daaronder de verhalen. */
+.nieuws-sub.laatste-nieuws { border-top-color: var(--accent); }
+.nieuws-sub.laatste-nieuws span { color: var(--accent); }
+.nieuws-verhalen { margin-top: 14px; padding-top: 4px; border-top: 1px solid var(--lijn); }
+.nieuws-verhalen:first-child { margin-top: 0; border-top: 0; }
