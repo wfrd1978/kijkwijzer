@@ -3495,14 +3495,20 @@ async function vulSporters(nr, sport, kalender = null) {
   const fotos = await haalCoureurFotos(lijst.map((p) => p.wiki));
   if (!vak()) return;
   const komend = kalender ? komendeKoersen(kalender.koersen, vandaag()) : [];
-  const rijen = lijst.map(sporterAlsRij);
+  // Alleen sporters over wie iets te melden is (een kop of een komend gevecht); de rest geen leeg blokje.
+  const metNieuws = lijst
+    .map((p, i) => ({ p, i, koppen: koppenOver(p, nieuws?.items, sport), gevecht: komend.find((k) => noemt(k.naam, p.woorden)) }))
+    .filter((x) => x.koppen.length || x.gevecht);
+  const rijen = metNieuws.map((x) => sporterAlsRij(x.p));
+  if (!metNieuws.length) {
+    vak().innerHTML = '';
+    return;
+  }
   vak().innerHTML = `
     <section class="mijn-coureurs mijn-sporters">
       <h3 class="label sport-label">${SPORTERS_KOP[sport]}</h3>
-      <ul>${lijst
-        .map((p, i) => {
-          const koppen = koppenOver(p, nieuws?.items, sport);
-          const gevecht = komend.find((k) => noemt(k.naam, p.woorden));
+      <ul>${metNieuws
+        .map(({ p, koppen, gevecht }, i) => {
           return `<li class="sporter-regel">
             <div class="sporter-boven">
               ${coureurBeeld(rijen[i], fotos)}
@@ -4780,15 +4786,15 @@ async function toonInstellingen({ welkom = null } = {}) {
           .join('')}</div>
         <div id="wielrennen-blok"${leesFietsKeuzes().length ? '' : ' hidden'}>
           <p class="label clubs-kop voetbal-meer">Je renners</p>
-          <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Fietsen in Sport, met hun nieuwste kop bij de NOS of Wielerflits.</p>
+          <p class="zacht uitklap-uitleg uitleg">Is er nieuws over ze, dan staan ze bovenaan Fietsen in Sport, met hun nieuwste kop bij de NOS of Wielerflits.</p>
           <div class="keuzes tegel-keuzes" id="wielrennen-sporters">${sportersTegels('wielrennen')}</div>
         </div>
       </details>
       ${[
-        ['schaatsen', 'Schaatsen', 'Je schaatsers', 'Ze staan bovenaan Schaatsen in Sport, met hun nieuwste kop bij de NOS.'],
-        ['tennis', 'Tennis', 'Je tennissers', 'Ze staan bovenaan Tennis in Sport, met hun nieuwste kop bij de NOS.'],
-        ['darten', 'Darten', 'Je darters', 'Ze staan bovenaan Darten in Sport, met hun nieuwste kop bij de NOS.'],
-        ['vechtsport', 'Vechtsport', 'Je vechters', 'Ze staan bovenaan Vechtsport in Sport, met hun nieuwste kop bij de NOS en hun eerstvolgende gevecht als dat in de kalender staat.'],
+        ['schaatsen', 'Schaatsen', 'Je schaatsers', 'Is er nieuws over ze, dan staan ze bovenaan Schaatsen in Sport, met hun nieuwste kop bij de NOS.'],
+        ['tennis', 'Tennis', 'Je tennissers', 'Is er nieuws over ze, dan staan ze bovenaan Tennis in Sport, met hun nieuwste kop bij de NOS.'],
+        ['darten', 'Darten', 'Je darters', 'Is er nieuws over ze, dan staan ze bovenaan Darten in Sport, met hun nieuwste kop bij de NOS.'],
+        ['vechtsport', 'Vechtsport', 'Je vechters', 'Is er nieuws over ze, dan staan ze bovenaan Vechtsport in Sport, met hun nieuwste kop bij de NOS en hun eerstvolgende gevecht als dat in de kalender staat.'],
       ]
         .map(
           ([k, naam, kop, zin]) => `
