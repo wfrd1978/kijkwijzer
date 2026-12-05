@@ -1748,3 +1748,5 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .agenda-beeld.duo .embleem-leeg { display: grid; place-items: center; border-radius: 50%; background: var(--kaart, #222); font-family: var(--kop); font-weight: 800; }
 /* Een race die nu bezig is (op de klok). */
 .live-stand.race-live { color: var(--accent); font-size: 0.95rem; }
+.live-stand.race-klaar { color: var(--zacht); font-size: 0.95rem; }
+.kijktip-tekst .race-klaar { color: rgb(255 255 255 / 0.85); }

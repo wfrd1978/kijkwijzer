@@ -890,13 +890,19 @@ function eenZender(zenders, mijn) {
 async function sportVandaagHtml() {
   const mijn = leesSportzenders();
   // Eerst het nieuws, voor de link naar een liveblog van vandaag.
-  const [items] = await Promise.all([sportItems([vandaag()]), haalNieuws().catch(() => null)]);
+  const [alles] = await Promise.all([sportItems([vandaag()]), haalNieuws().catch(() => null)]);
+  // Wie afgelopen sport niet wil zien, krijgt alleen wat nog bezig is of moet komen.
+  const items = afgelopenTonen() ? alles : alles.filter((x) => !sportAfgelopen(x));
+  // Een F1-sessie met uitslag is voorbij: de uitslag op de achtergrond ophalen (de volgende keer staat de winnaar erbij).
+  if (afgelopenTonen() && items.some((x) => x.soort === 'f1' && raceAfgelopen(x) && !isTraining(x.sessie) && !f1UitslagVan(x))) {
+    haalF1().then((schema) => schema?.races && haalF1Uitslag(schema.races)).catch(() => {});
+  }
   // Geen sport bij jouw keuzes: dan geen melding, het blok verdwijnt (zie toonVandaag).
   if (!items.length) return '';
   // Eén grote kaart, zoals bij Vanavond op de NPO: wat nog moet komen en het meest van jou is
   // (je club, Oranje, een race), daaronder kort de rest.
   const nu = Date.now();
-  const nogTeGaan = (x) => !x.tijd || new Date(x.start).getTime() + 2 * 3600000 > nu;
+  const nogTeGaan = (x) => !x.tijd || (['f1', 'motor'].includes(x.soort) ? !raceAfgelopen(x, nu) : new Date(x.start).getTime() + 2 * 3600000 > nu);
   const gewicht = (x) =>
     x.mijnClub ? 6 : x.soort === 'oranje' || x.land ? (x.land === 'NL' ? 5 : 3) : ['f1', 'motor'].includes(x.soort) ? (/^(Race|Sprint)/.test(x.sessie) ? (x.soort === 'f1' ? 4.5 : 4) : 2) : x.soort === 'voetbal' ? 2 : 1;
   const [groot] = [...items].sort((a, b) => nogTeGaan(b) - nogTeGaan(a) || gewicht(b) - gewicht(a) || (nogTeGaan(a) ? a.start.localeCompare(b.start) : b.start.localeCompare(a.start)));
@@ -928,7 +934,7 @@ function sportKaartZelf(x, mijn) {
       <div class="kijktip-tekst">
         <span class="kijktip-label">${veilig(label)}</span>
         <strong>${veilig(titel)}</strong>
-        <span>${live ? '<span class="live-label">Live</span> ' : ''}${veilig(wanneer)}</span>
+        <span>${live === 'klaar' ? afgelopenRegel(x) : `${live ? '<span class="live-label">Live</span> ' : ''}${veilig(wanneer)}`}</span>
       </div>`;
   if (x.soort === 'voetbal') {
     const wie = x.mijnClub ? 'Jouw club' : x.land ? (x.land === 'NL' ? 'Oranje' : VOLG_LANDEN[x.land]?.naam) : '';
@@ -939,7 +945,7 @@ function sportKaartZelf(x, mijn) {
     const auto = x.soort === 'f1' ? autoFoto(mijnF1Team()) : '';
     if (x.soort === 'f1' && !auto) haalAutoFotos(); // de volgende keer met de auto erbij
     const foto = x.soort === 'f1' && !auto ? circuitVan(x.circuit) : null;
-    return `<a class="kijktip sportkaart racekaart livery livery-${veilig(serie)}${auto ? ' met-auto' : foto ? ' met-foto' : ''}" href="#/sport">${auto ? auto + FINISHVLAG : foto ? sportFoto(foto) : RACE_TEKENING}<span class="livery-merk" aria-hidden="true">${veilig(RACE_MERK[serie] ?? '')}</span>${tekst(`${x.sub}${x.ronde ? ` · ronde ${x.ronde}` : ''} · ${x.sessie}`, x.race ?? x.naam, raceNuBezig(x))}</a>`;
+    return `<a class="kijktip sportkaart racekaart livery livery-${veilig(serie)}${auto ? ' met-auto' : foto ? ' met-foto' : ''}" href="#/sport">${auto ? auto + FINISHVLAG : foto ? sportFoto(foto) : RACE_TEKENING}<span class="livery-merk" aria-hidden="true">${veilig(RACE_MERK[serie] ?? '')}</span>${tekst(`${x.sub}${x.ronde ? ` · ronde ${x.ronde}` : ''} · ${x.sessie}`, x.race ?? x.naam, raceNuBezig(x) || (raceAfgelopen(x) && 'klaar'))}</a>`;
   }
   if (x.soort === 'oranje') {
     const nl = x.land === 'NL';
@@ -995,13 +1001,41 @@ function agendaBeeld(x) {
 
 // Een F1- of motorsportsessie die nu bezig is. Er is geen gratis live bron voor races, dus op de klok:
 // vanaf de begintijd tot de gewone duur van zo'n sessie (training en kwalificatie een uur, sprint 45 minuten, race twee uur).
+function raceDuur(x) {
+  const sessie = x.sessie ?? x.naam ?? '';
+  return /sprint/i.test(sessie) && !/kwalificatie|shootout|qualifying/i.test(sessie) ? 45 : /^(race|grand prix)|race$|^hoofdrace/i.test(sessie) ? 120 : /\b(\d+)\s*uur|24h|endurance/i.test(sessie) ? 360 : 60;
+}
 function raceNuBezig(x, nu = Date.now()) {
   if ((x.soort !== 'f1' && x.soort !== 'motor') || !x.start || !x.tijd) return false;
   const begin = new Date(x.start).getTime();
-  if (!(begin <= nu)) return false;
-  const sessie = x.sessie ?? x.naam ?? '';
-  const minuten = /sprint/i.test(sessie) && !/kwalificatie|shootout|qualifying/i.test(sessie) ? 45 : /^(race|grand prix)|race$|^hoofdrace/i.test(sessie) ? 120 : /\b(\d+)\s*uur|24h|endurance/i.test(sessie) ? 360 : 60;
-  return nu < begin + minuten * 60000;
+  return begin <= nu && nu < begin + raceDuur(x) * 60000;
+}
+function raceAfgelopen(x, nu = Date.now()) {
+  if ((x.soort !== 'f1' && x.soort !== 'motor') || !x.start || !x.tijd) return false;
+  return new Date(x.start).getTime() + raceDuur(x) * 60000 <= nu;
+}
+// Afgelopen (op de klok): races na hun gewone duur, wedstrijden ruim twee uur na de aftrap.
+function sportAfgelopen(x, nu = Date.now()) {
+  if (x.soort === 'f1' || x.soort === 'motor') return raceAfgelopen(x, nu);
+  if (x.soort === 'voetbal' || x.soort === 'oranje') return Boolean(x.tijd && x.start) && new Date(x.start).getTime() + 135 * 60000 <= nu;
+  return false;
+}
+// Afgelopen sport op Vandaag: tonen met de uitslag, of weglaten (Instellingen → Sport).
+const afgelopenTonen = () => onthoud('afgelopenSport', 'tonen', ['tonen', 'verbergen']) === 'tonen';
+// De bewaarde F1-uitslag van deze sessie (alleen kwalificatie, sprint en race; trainingen hebben er geen).
+function f1UitslagVan(x) {
+  if (x.soort !== 'f1' || !x.ronde || !x.start) return null;
+  try {
+    return JSON.parse(localStorage.getItem(`f1Uitslag:${x.start.slice(0, 4)}:${x.ronde}:${x.sessie}`) || 'null');
+  } catch {
+    return null;
+  }
+}
+function afgelopenRegel(x) {
+  const u = f1UitslagVan(x);
+  const eerste = u?.coureurs?.find((c) => c.positie === 1);
+  const wie = eerste ? ` · ${x.sessie === 'Kwalificatie' ? 'Pole' : 'Winnaar'} ${eerste.naam}` : '';
+  return `<span class="live-stand race-klaar">Afgelopen${veilig(wie)}</span>`;
 }
 
 // Eén regel in de week: beeldje, tijd, wat, en rechts de zender of dienst.
@@ -1014,7 +1048,7 @@ function agendaRegel(x, mijn) {
       <div class="agenda-wat">
         <span class="agenda-tijd">${x.tijd ? veilig(x.tijd) : x.nieuw ? '<span class="nieuw-woord">Nieuw</span>' : 'Hele dag'}</span>
         <strong>${veilig(x.naam)}</strong>
-        ${x.w ? liveVak(x.w) : raceNuBezig(x) ? '<span class="live-stand race-live"><span class="live-label">Live</span> Nu bezig</span>' : ''}
+        ${x.w ? liveVak(x.w) : raceNuBezig(x) ? '<span class="live-stand race-live"><span class="live-label">Live</span> Nu bezig</span>' : raceAfgelopen(x) ? afgelopenRegel(x) : ''}
         <span class="zacht">${veilig(x.sub)}</span>
       </div>
       ${rechts}
@@ -4678,6 +4712,13 @@ async function toonInstellingen({ welkom = null } = {}) {
           <button class="keuze${liveAan() ? '' : ' actief'}" data-live-keuze="uit">Uit</button>
         </div>
       </div>
+      <div data-groep="live" class="rij">
+        <span><span class="rij-kop">Afgelopen sport op Vandaag</span></span>
+        <div class="keuzes schakelaar" id="afgelopen-sport">
+          <button class="keuze${afgelopenTonen() ? ' actief' : ''}" data-afgelopen="tonen">Met uitslag</button>
+          <button class="keuze${afgelopenTonen() ? '' : ' actief'}" data-afgelopen="verbergen">Weglaten</button>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -4874,6 +4915,12 @@ async function toonInstellingen({ welkom = null } = {}) {
     if (focus) inrichtVak.querySelector(focus)?.focus();
   });
 
+  document.getElementById('afgelopen-sport').addEventListener('click', (e) => {
+    const knop = e.target.closest('[data-afgelopen]');
+    if (!knop) return;
+    bewaarKeuze('afgelopenSport', knop.dataset.afgelopen);
+    document.querySelectorAll('#afgelopen-sport .keuze').forEach((k) => k.classList.toggle('actief', k === knop));
+  });
   document.getElementById('live-standen').addEventListener('click', (e) => {
     const knop = e.target.closest('[data-live-keuze]');
     if (!knop) return;
