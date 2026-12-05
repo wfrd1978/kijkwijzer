@@ -108,7 +108,7 @@ function openingNaarApp() {
   if (!opening || openingKlaar) return;
   // Pas als de ogen hebben geknipperd (einde van hun animatie), plus een korte pauze; lukt dat
   // signaal niet, dan na hooguit vijf seconden vanaf het openen.
-  const oog = opening.querySelector('.o-punt i:last-child');
+  const oog = opening.querySelector('.o-oog.r');
   let gestart = false;
   const start = (wacht) => {
     if (gestart) return;
@@ -130,10 +130,10 @@ function openingNaarApp() {
     const doel = document.querySelector('.topbalk .logo-woord');
     const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Beide namen meten als regel tekst, zodat ze precies op elkaar vallen.
-    // Alleen de letters en de punt (niet de lichtbundel, die groter is dan de naam).
+    // Alleen de letters (niet de lichtbundel, die groter is dan de naam).
     const bereik = document.createRange();
     bereik.setStartBefore(naam.firstElementChild);
-    bereik.setEndAfter(naam.querySelector('.o-punt'));
+    bereik.setEndAfter(naam.querySelector('[style*="--i:9"]'));
     const a = bereik.getBoundingClientRect();
     const b = doel?.getBoundingClientRect();
     if (!opening.animate || rustig || !b?.width || !a.width) {
@@ -231,7 +231,7 @@ function schermKop(titel, boven = '', onder = '', { balk = false, merk = false }
     ${
       balk
         ? `<div class="topbalk${merk ? ' met-merk' : ''}">
-             ${merk ? '<a class="logo" href="#/" aria-label="Kijkwijzer"><span class="logo-woord">Kijkwijzer<b class="ogen" aria-hidden="true"><i></i><i></i></b></span></a>' : ''}
+             ${merk ? '<a class="logo" href="#/" aria-label="Kijkwijzer"><span class="logo-woord">K<b class="ijk" aria-hidden="true"><span>I<i class="oog l"></i></span><span>J<i class="oog r"></i></span></b>KWIJZER</span></a>' : ''}
              <span class="topbalk-rechts">
                <a class="profiel-knop" href="#/profiel" aria-label="Je profiel">${avatarHtml('avatar-klein')}</a>
                <a class="tandwiel" href="#/instellingen" aria-label="Instellingen">${TANDWIEL}</a>
@@ -4658,7 +4658,7 @@ async function toonInstellingen({ welkom = null } = {}) {
 
     <section class="blok" id="over-blok">
       <h2>Over de app</h2>
-      <p class="payoff-regel"><strong>Kijkwijzer<b class="ogen" aria-hidden="true"><i></i><i></i></b></strong> Van aftrap tot aftiteling.</p>
+      <p class="payoff-regel"><strong aria-label="Kijkwijzer">K<b class="ijk" aria-hidden="true"><span>I<i class="oog l"></i></span><span>J<i class="oog r"></i></span></b>KWIJZER</strong> Van aftrap tot aftiteling.</p>
       <div class="kaart">
       <details class="uitklap" id="backup-blok">
         <summary><span class="uitklap-kop">Backup</span><span class="zacht uitklap-stand" id="backup-stand">${veilig(backupKort())}</span></summary>
@@ -5119,7 +5119,7 @@ async function toonProfiel() {
     <header class="kop">${terugKnop('#/')}</header>
     <section class="profiel pf">
       <div class="pf-kaart">
-        <span class="pf-merk" aria-hidden="true">Kijkwijzer<b class="ogen"><i></i><i></i></b></span>
+        <span class="pf-merk" aria-hidden="true">K<b class="ijk"><span>I<i class="oog l"></i></span><span>J<i class="oog r"></i></span></b>KWIJZER</span>
         <div class="avatar-vak">
           ${avatarHtml('avatar-groot')}
           <input type="file" accept="image/*" id="p-foto" hidden />

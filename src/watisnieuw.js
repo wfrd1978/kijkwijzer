@@ -36,9 +36,9 @@ export const RONDES = ({ foto = '' } = {}) => [
       {
         label: 'Kijkwijzer',
         titel: 'Het logo kijkt mee',
-        tekst: 'De rode punt achter KIJKWIJZER is nu <b>twee rode ogen</b>. Bij het openen rollen ze als ballen het beeld in, fronsen en knipperen één keer. Ook het icoon heeft ze: de K met de twee ogen.',
+        tekst: 'De ij van KIJK is klein geworden, met <b>twee rode ogen</b> als puntjes. Bij het openen rollen ze als ballen over de letters, vallen op hun plek en knipperen. Het icoon is nu <b>KijK</b> met de rode ogen; de naam blijft Kijkwijzer.',
         waar: 'Startscherm, bovenin Vandaag en je icoon',
-        beeld: teken('👀', ['KIJKWIJZER', 'Rollen', 'Knipperen']),
+        beeld: teken('👀', ['KijKWIJZER', 'Rollen', 'Knipperen']),
         kleur: ['#ff4d3d', '#3a0b06'],
       },
       {

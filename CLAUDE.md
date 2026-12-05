@@ -36,7 +36,7 @@ Geen betaalde diensten, geen eigen server en geen sleutels in de code. De TMDB-s
 
 Adres van de app: https://wfrd1978.github.io/kijkwijzer/
 
-Naam in de app: **Kijkwijzer** — *Van aftrap tot aftiteling.* (Op 4 december 2026 een paar uur Spotlight geheten; op verzoek van de eigenaar terug naar Kijkwijzer. Sinds 5 december 2026 zijn de rode punt en het icoon twee rode ogen: KIJKWIJZER met ogen, en de K met ogen als icoon.)
+Naam in de app: **Kijkwijzer** — *Van aftrap tot aftiteling.* (Op 4 december 2026 een paar uur Spotlight geheten; op verzoek van de eigenaar terug naar Kijkwijzer. Sinds 5 december 2026 heeft de kleine ij van KIJK twee rode ogen als puntjes, en is het icoon KijK met de rode ogen; de naam blijft Kijkwijzer.)
 
 ## De gedeelde app (apart project)
 
