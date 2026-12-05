@@ -1790,3 +1790,12 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
   96.1% { transform: scaleY(0.1); }
 }
 @media (prefers-reduced-motion: reduce) { .topbalk .logo-woord .ijk .oog { animation: none; } }
+
+/* ===== Grotere beeldjes in Sport vandaag en Deze week (de regels hebben ruimte genoeg) ===== */
+.agenda-beeld { width: 60px; height: 60px; border-radius: 12px; }
+.agenda-beeld.poster { width: 54px; height: 80px; }
+.agenda-beeld.icoon { font-size: 1.15rem; }
+.agenda-beeld.icoon.wiel { font-size: 2.1rem; }
+.agenda-beeld.duo { width: 62px; height: 66px; }
+.agenda-beeld.duo .embleem { width: 42px; height: 42px; }
+.agenda-beeld.f1-logo b { font-size: 0.85rem; left: 5px; bottom: 3px; }

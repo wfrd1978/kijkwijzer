@@ -239,3 +239,4 @@ Lijsten of tips delen met anderen (één titel delen om samen te kijken zit al i
 - **Wedstrijdkaart.** De emblemen staan boven de tekst; een lange clubnaam loopt niet meer door de emblemen.
 - **Knipperende ogen.** De ogen in het logo bovenin knipperen ongeveer elke dertien seconden twee keer kort (niet bij 'minder beweging').
 - **Uitslag van een afgelopen F1-sessie.** Tik je op Vandaag op een afgelopen kwalificatie, sprint of race (in de lijst of op de grote kaart), dan opent de uitslag van die sessie (`#/f1uitslag/jaar/ronde/sessie`, uit Jolpica), met de knop naar de stand in het kampioenschap. Staat de uitslag er nog niet (Jolpica loopt soms een paar uur achter), dan zegt de pagina dat. Trainingen hebben geen uitslag en openen Sport zoals voorheen.
+- **Grotere beeldjes** in Sport vandaag en Deze week: 60 pixels (was 46), clublogo's 42 pixels, sporticonen groter.
