@@ -4191,6 +4191,17 @@ function fietsenStand() {
   return k.length ? k.join(', ') : 'Niets gekozen';
 }
 
+// Per sport in Instellingen: volg je hem, en hoeveel sporters je gekozen hebt.
+function sportAan(k) {
+  return k === 'fietsen' ? leesFietsKeuzes().length > 0 : k === 'schaatsen' ? schaatsenVolgen() : volgSport(k);
+}
+function sportStand(k) {
+  if (!sportAan(k)) return 'Niet gevolgd';
+  const n = leesSporters()[k === 'fietsen' ? 'wielrennen' : k]?.length ?? 0;
+  const delen = k === 'fietsen' ? leesFietsKeuzes().map((d) => ({ weg: 'Weg', veld: 'Veld', mtb: 'MTB' })[d]).join(', ') : 'Gevolgd';
+  return n ? `${delen} · ${n} ${n === 1 ? 'sporter' : 'sporters'}` : delen;
+}
+
 function motorStand() {
   const n = leesCoureurs().length;
   const k = [...(f1Volgen() ? [`Formule 1${n ? ` (${n} ${n === 1 ? 'coureur' : 'coureurs'})` : ''}`] : []), ...leesMotorKeuzes().map((x) => SERIES[x].naam)];
@@ -4371,42 +4382,39 @@ async function toonInstellingen({ welkom = null } = {}) {
           .join(' · ')}</p>
       </details>
       </div>
-      <div data-groep="fietsen">
+      <div data-groep="fietsen" id="andere-sporten">
       <details class="uitklap" id="fietsen-uitklap">
-        <summary><span class="uitklap-kop">Andere sporten</span><span class="zacht uitklap-stand" id="fietsen-stand">${veilig(fietsenStand())}</span></summary>
+        <summary><span class="uitklap-kop">Fietsen</span><span class="zacht uitklap-stand" data-stand="fietsen">${veilig(sportStand('fietsen'))}</span></summary>
         <p class="zacht uitklap-uitleg uitleg">Wat je volgt, staat in Sport, op Vandaag en in Deze week.</p>
-        <div class="keuzes tegel-keuzes" id="fietsen-keuze">${[...Object.entries(FIETS_DELEN).map(([k, naam]) => [k, k === 'weg' ? 'Wielrennen (weg)' : k === 'veld' ? 'Veldrijden' : 'Mountainbiken']), ['schaatsen', 'Schaatsen'], ...Object.entries(ANDERE_SPORTEN)]
-          .map(([k, naam]) => {
-            const aan = k === 'schaatsen' ? schaatsenVolgen() : k in ANDERE_SPORTEN ? volgSport(k) : leesFietsKeuzes().includes(k);
-            return keuzeTegel(`data-volg="${k}"`, aan, `<span class="keuze-teken">${SPORT_TEKEN[k] ?? '🏅'}</span>`, naam);
-          })
+        <div class="keuzes tegel-keuzes">${Object.keys(FIETS_DELEN)
+          .map((k) => keuzeTegel(`data-volg="${k}"`, leesFietsKeuzes().includes(k), `<span class="keuze-teken">${SPORT_TEKEN[k]}</span>`, { weg: 'Wielrennen (weg)', veld: 'Veldrijden', mtb: 'Mountainbiken' }[k]))
           .join('')}</div>
-        <div id="renners-blok"${leesFietsKeuzes().length ? '' : ' hidden'}>
+        <div id="wielrennen-blok"${leesFietsKeuzes().length ? '' : ' hidden'}>
           <p class="label clubs-kop voetbal-meer">Je renners</p>
           <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Fietsen in Sport, met hun nieuwste kop bij de NOS of Wielerflits.</p>
           <div class="keuzes tegel-keuzes" id="wielrennen-sporters">${sportersTegels('wielrennen')}</div>
         </div>
-        <div id="vechters-blok"${volgSport('vechtsport') ? '' : ' hidden'}>
-          <p class="label clubs-kop voetbal-meer">Je vechters</p>
-          <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Vechtsport in Sport, met hun nieuwste kop bij de NOS en hun eerstvolgende gevecht als dat in de kalender staat.</p>
-          <div class="keuzes tegel-keuzes" id="vechtsport-sporters">${sportersTegels('vechtsport')}</div>
-        </div>
-        <div id="tennis-blok"${volgSport('tennis') ? '' : ' hidden'}>
-          <p class="label clubs-kop voetbal-meer">Je tennissers</p>
-          <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Tennis in Sport, met hun nieuwste kop bij de NOS.</p>
-          <div class="keuzes tegel-keuzes" id="tennis-sporters">${sportersTegels('tennis')}</div>
-        </div>
-        <div id="darten-blok"${volgSport('darten') ? '' : ' hidden'}>
-          <p class="label clubs-kop voetbal-meer">Je darters</p>
-          <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Darten in Sport, met hun nieuwste kop bij de NOS.</p>
-          <div class="keuzes tegel-keuzes" id="darten-sporters">${sportersTegels('darten')}</div>
-        </div>
-        <div id="schaatsen-blok"${schaatsenVolgen() ? '' : ' hidden'}>
-          <p class="label clubs-kop voetbal-meer">Je schaatsers</p>
-          <p class="zacht uitklap-uitleg uitleg">Ze staan bovenaan Schaatsen in Sport, met hun nieuwste kop bij de NOS.</p>
-          <div class="keuzes tegel-keuzes" id="schaatsen-sporters">${sportersTegels('schaatsen')}</div>
-        </div>
       </details>
+      ${[
+        ['schaatsen', 'Schaatsen', 'Je schaatsers', 'Ze staan bovenaan Schaatsen in Sport, met hun nieuwste kop bij de NOS.'],
+        ['tennis', 'Tennis', 'Je tennissers', 'Ze staan bovenaan Tennis in Sport, met hun nieuwste kop bij de NOS.'],
+        ['darten', 'Darten', 'Je darters', 'Ze staan bovenaan Darten in Sport, met hun nieuwste kop bij de NOS.'],
+        ['vechtsport', 'Vechtsport', 'Je vechters', 'Ze staan bovenaan Vechtsport in Sport, met hun nieuwste kop bij de NOS en hun eerstvolgende gevecht als dat in de kalender staat.'],
+      ]
+        .map(
+          ([k, naam, kop, zin]) => `
+      <details class="uitklap" id="${k}-uitklap">
+        <summary><span class="uitklap-kop">${naam}</span><span class="zacht uitklap-stand" data-stand="${k}">${veilig(sportStand(k))}</span></summary>
+        <p class="zacht uitklap-uitleg uitleg">Volg je ${naam.toLowerCase()}, dan staat het in Sport, op Vandaag en in Deze week.</p>
+        <div class="keuzes tegel-keuzes">${keuzeTegel(`data-volg="${k}"`, sportAan(k), `<span class="keuze-teken">${SPORT_TEKEN[k]}</span>`, `${naam} volgen`)}</div>
+        <div id="${k}-blok"${sportAan(k) ? '' : ' hidden'}>
+          <p class="label clubs-kop voetbal-meer">${kop}</p>
+          <p class="zacht uitklap-uitleg uitleg">${zin}</p>
+          <div class="keuzes tegel-keuzes" id="${k}-sporters">${sportersTegels(k)}</div>
+        </div>
+      </details>`
+        )
+        .join('')}
       </div>
       <div data-groep="sportzenders">
       <details class="uitklap" id="sportzenders-uitklap">
@@ -4498,23 +4506,23 @@ async function toonInstellingen({ welkom = null } = {}) {
           : 'Niets nieuws: je titels op Wil ik zien staan nog bij dezelfde diensten.';
   });
 
-  document.getElementById('fietsen-keuze').addEventListener('click', (e) => {
+  document.getElementById('andere-sporten').addEventListener('click', (e) => {
     const knop = e.target.closest('[data-volg]');
     if (!knop) return;
     const aan = !knop.classList.contains('actief');
     knop.classList.toggle('actief', aan);
     knop.setAttribute('aria-pressed', String(aan));
-    if (knop.dataset.volg === 'schaatsen' || knop.dataset.volg in ANDERE_SPORTEN) bewaarKeuze(knop.dataset.volg, aan ? 'aan' : 'uit');
-    else zetFietsKeuzes([...document.querySelectorAll('#fietsen-keuze .actief')].map((k) => k.dataset.volg).filter((k) => k in FIETS_DELEN));
-    document.getElementById('fietsen-stand').textContent = fietsenStand();
-    document.getElementById('renners-blok').hidden = !leesFietsKeuzes().length;
-    document.getElementById('vechters-blok').hidden = !volgSport('vechtsport');
-    document.getElementById('tennis-blok').hidden = !volgSport('tennis');
-    document.getElementById('darten-blok').hidden = !volgSport('darten');
-    document.getElementById('schaatsen-blok').hidden = !schaatsenVolgen();
+    const k = knop.dataset.volg;
+    if (k in FIETS_DELEN) zetFietsKeuzes([...document.querySelectorAll('#fietsen-uitklap [data-volg].actief')].map((x) => x.dataset.volg));
+    else bewaarKeuze(k, aan ? 'aan' : 'uit');
+    const sport = k in FIETS_DELEN ? 'fietsen' : k;
+    document.querySelector(`[data-stand="${sport}"]`).textContent = sportStand(sport);
+    document.getElementById(`${sport === 'fietsen' ? 'wielrennen' : sport}-blok`).hidden = !sportAan(sport);
     laadSportersFotos(nr);
   });
-  document.getElementById('fietsen-uitklap').addEventListener('toggle', (e) => e.target.open && laadSportersFotos(nr), { once: true });
+  for (const k of ['fietsen', 'schaatsen', 'tennis', 'darten', 'vechtsport']) {
+    document.getElementById(`${k}-uitklap`).addEventListener('toggle', (e) => e.target.open && laadSportersFotos(nr), { once: true });
+  }
   for (const id of Object.keys(SPORTERS).map((s) => `${s}-sporters`)) {
     document.getElementById(id).addEventListener('click', (e) => {
       const knop = e.target.closest('[data-sporter]');
@@ -4524,6 +4532,8 @@ async function toonInstellingen({ welkom = null } = {}) {
       knop.setAttribute('aria-pressed', String(aan));
       const sport = knop.dataset.sport;
       zetSporters(sport, [...document.querySelectorAll(`#${sport}-sporters .actief`)].map((k) => k.dataset.sporter));
+      const vak = document.querySelector(`[data-stand="${sport === 'wielrennen' ? 'fietsen' : sport}"]`);
+      if (vak) vak.textContent = sportStand(sport === 'wielrennen' ? 'fietsen' : sport);
     });
   }
 
