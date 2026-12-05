@@ -231,3 +231,4 @@ Lijsten of tips delen met anderen (één titel delen om samen te kijken zit al i
 - **Nederlandse teksten:** niet elke titel heeft een Nederlandse beschrijving. Dan toont de app de Engelse.
 - **Bronvermelding:** TMDB en JustWatch eisen een vermelding in de app. Die staat onderaan.
 - **Openbare code:** de code staat openbaar op GitHub (gratis Pages). Er staan geen sleutels, kijkdata of persoonsgegevens in de code; je lijst blijft op je telefoon.
+- **Landen kiezen met shirts (december 2026).** Bij Landen en toernooien (Instellingen → Sport) staat bij elk land een getekend voetbalshirt in de landskleuren, met een klein vlaggetje (`src/shirts.js`). Eigen tekening: geen officiële shirts, logo's of emblemen. Kroatië geblokt, Argentinië gestreept, Duitsland en Suriname met een borstband.

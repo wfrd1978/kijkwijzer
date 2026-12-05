@@ -7,6 +7,7 @@ import { kiesFavorieten, combineerTips } from './tips.js';
 import { haalF1, komendeRaces, nlTijd, F1_ZENDERS, ZENDER_GIDS, SPORTZENDERS, leesSportzenders, zetSportzenders } from './sport.js';
 import { WIELRENNEN, VELDRIJDEN, MOUNTAINBIKE, FIETS_DELEN, leesFietsKeuzes, zetFietsKeuzes, komendeKoersen, kanIkKijken, koersDatum } from './wielrennen.js';
 import { SCHAATSEN, schaatsenVolgen } from './schaatsen.js';
+import { landShirt } from './shirts.js';
 import { haalF1Uitslag, haalCoureurFotos, TEAMKLEUR, wikiTitel, vlagVan, AUTO_WIKI, groteFoto, bewaardeFoto } from './uitslag.js';
 import { TENNIS, DARTEN, GLORY, naarUfc, ANDERE_SPORTEN, volgSport } from './sporten.js';
 import { SPORTERS, leesSporters, zetSporters, gevolgdeSporters, koppenOver, noemt } from './sporters.js';
@@ -4589,7 +4590,7 @@ async function toonInstellingen({ welkom = null } = {}) {
         <p class="label clubs-kop voetbal-meer">Landen en toernooien</p>
         <p class="zacht uitklap-uitleg uitleg">Van je landen zie je de eerstvolgende interland, ook oefen- en kwalificatieduels.</p>
         <div class="keuzes tegel-keuzes" id="voetbal-landen">${Object.entries(VOLG_LANDEN)
-          .map(([c, x]) => keuzeTegel(`data-land="${c}"`, leesVoetbalKeuzes().landen.includes(c), `<span class="keuze-teken">${vlag(c)}</span>`, x.naam))
+          .map(([c, x]) => keuzeTegel(`data-land="${c}"`, leesVoetbalKeuzes().landen.includes(c), `<span class="keuze-shirt">${landShirt(c)}<span class="shirt-vlag">${vlag(c)}</span></span>`, x.naam))
           .join('')}</div>
         <p class="label clubs-kop">Alle wedstrijden van een toernooi</p>
         <div class="keuzes tegel-keuzes" id="voetbal-toernooien">${Object.entries(COMPETITIES)
