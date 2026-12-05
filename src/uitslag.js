@@ -18,6 +18,23 @@ const VLAG = {
   Japanese: '🇯🇵', Mexican: '🇲🇽', Monegasque: '🇲🇨', 'New Zealander': '🇳🇿', Polish: '🇵🇱', Spanish: '🇪🇸', Swedish: '🇸🇪', Swiss: '🇨🇭', Thai: '🇹🇭',
 };
 
+// De auto van elk team dit seizoen (Engelse Wikipedia). Per seizoen bijwerken; zonder pagina of vrije foto valt de kaart terug op het circuit.
+export const AUTO_WIKI = {
+  mclaren: 'McLaren MCL40', red_bull: 'Red Bull Racing RB22', ferrari: 'Ferrari SF-26', mercedes: 'Mercedes W17', aston_martin: 'Aston Martin AMR26',
+  alpine: 'Alpine A526', williams: 'Williams FW48', rb: 'Racing Bulls VCARB 03', haas: 'Haas VF-26', audi: 'Audi R26', cadillac: 'Cadillac MAC-26',
+};
+// Een foto van Wikimedia groter opvragen (de thumbnail is 240 pixels breed; voor een brede kaart 960).
+export const groteFoto = (url) => String(url ?? '').replace(/\/\d+px-/, '/960px-');
+// Al bewaarde foto's, zonder iets op te halen (voor kaarten die meteen getekend worden).
+export function bewaardeFoto(titel) {
+  try {
+    const f = JSON.parse(localStorage.getItem(FOTOS) || '{}')?.[titel];
+    return f?.foto ? f : null;
+  } catch {
+    return null;
+  }
+}
+
 export const vlagVan = (nationaliteit) => VLAG[nationaliteit] ?? '';
 
 const komma = (t) => String(t ?? '').replace('.', ',');
