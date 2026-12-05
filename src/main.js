@@ -3180,6 +3180,7 @@ async function standVandaagHtml() {
     }),
     f1Volgen() ? haalF1Stand() : null,
   ]);
+  const [schema, f1Schema] = await Promise.all([haalVoetbal().catch(() => null), f1Volgen() ? haalF1().catch(() => null) : null]);
   const kaart = (code, kop, sub, podium, onder, extra = '') => {
     const [a, b] = STAND_KLEUR[code];
     return `<a class="stand-kaart" href="#/stand/${code}" style="--van:${a};--tot:${b}"${extra}>
@@ -3191,6 +3192,9 @@ async function standVandaagHtml() {
   const plek = (r, beeld, naam, punten) => `<li class="plek-${r.positie}"><span class="stand-nr">${r.positie}</span>${beeld}<strong>${veilig(naam)}</strong><span class="stand-pt">${punten} pt</span></li>`;
   const kaarten = gevolgdeStanden(data?.standen).map((code) => {
     const st = data.standen[code];
+    return { code, html: voetbalKaart(code, st) };
+  });
+  function voetbalKaart(code, st) {
     const top = st.tabel.slice(0, 3);
     return kaart(
       code,
@@ -3199,9 +3203,8 @@ async function standVandaagHtml() {
       top.map((r) => plek(r, `<span class="stand-embleem">${r.club.logo && veiligeUrl(r.club.logo) ? `<img src="${veiligeUrl(r.club.logo)}" alt="" loading="lazy" />` : veilig(r.club.naam.slice(0, 1))}</span>`, r.club.naam, r.punten)).join(''),
       ''
     );
-  });
+  }
   // Bekers: geen podium, maar de lopende ronde: eerst je eigen clubs, dan wat het eerst komt.
-  const schema = await haalVoetbal().catch(() => null);
   const namen = mijnClubNamen(schema, leesVoetbalKeuzes());
   for (const code of gevolgdeBekers(schema)) {
     const b = schema.bekers[code];
@@ -3209,26 +3212,45 @@ async function standVandaagHtml() {
     const komt = b.duels.filter((d) => !d.klaar);
     const keuze = [...b.duels.filter(eigen), ...komt.filter((d) => !eigen(d)), ...b.duels.filter((d) => d.klaar && !eigen(d)).reverse()].slice(0, 3);
     const [a, z] = STAND_KLEUR[code];
-    kaarten.push(`<a class="stand-kaart beker-kaart" href="#/stand/${code}" style="--van:${a};--tot:${z}">
+    kaarten.push({ code, html: `<a class="stand-kaart beker-kaart" href="#/stand/${code}" style="--van:${a};--tot:${z}">
       <div class="stand-kaart-kop"><span class="stand-kaart-merk" aria-hidden="true">🏆</span><span><strong>${veilig(COMPETITIES[code].naam)}</strong><small>${veilig(rondeNaam(b.ronde))}${komt.length ? ` · nog ${komt.length} ${komt.length === 1 ? 'duel' : 'duels'}` : ''}</small></span></div>
       <ul class="beker-lijst beker-kort">${keuze.map((d) => bekerDuelHtml(d, namen, true)).join('')}</ul>
-    </a>`);
+    </a>` });
   }
   if (f1?.tabel?.length >= 3) {
     const top = f1.tabel.slice(0, 3);
-    kaarten.push(
-      kaart(
+    kaarten.push({
+      code: 'f1',
+      html: kaart(
         'f1',
         'Formule 1',
         `Kampioenschap · na ronde ${f1.ronde}`,
         top.map((r) => plek(r, `<span class="stand-coureur" style="--team:${veilig(r.kleur)}"><span data-wiki="${veilig(r.wiki)}">${veilig(r.code || r.kort.slice(3, 6).toUpperCase())}</span>${r.vlag ? `<i>${r.vlag}</i>` : ''}</span>`, r.kort.replace(/^.\. /, ''), r.punten)).join(''),
         '<p class="stand-fotobron"></p>',
         ` data-f1-wiki="${veilig(top.map((r) => r.wiki).join('|'))}"`
-      )
-    );
+      ),
+    });
   }
   if (!kaarten.length) return '';
-  // Elke keer dat je Vandaag opent, begint de rij bij een andere competitie.
+  // De meest actuele stand vooraan: eerst een competitie waarin vandaag al een uitslag bij kwam (dan is de
+  // stand net veranderd), dan een waarin vandaag nog gespeeld wordt, en daarbij voorrang voor je eigen clubs.
+  // Bij gelijke stand wisselt de volgorde per keer openen, zoals voorheen.
+  const nu = Date.now();
+  const dag = vandaag();
+  const keuzes = leesVoetbalKeuzes();
+  const vanVandaag = (start) => start && nlDagVan({ start }) === dag;
+  const klaar = (start, minuten = 135) => new Date(start).getTime() + minuten * 60000 <= nu;
+  const gewicht = (code) => {
+    let duels = [];
+    if (code === 'f1') {
+      const sessies = (f1Schema?.races ?? []).flatMap((r) => r.sessies ?? []).filter((x) => /^(Race|Sprint)$/.test(x.naam) && vanVandaag(x.start));
+      return sessies.some((x) => klaar(x.start, x.naam === 'Race' ? 120 : 45)) ? 4 : sessies.length ? 2 : 0;
+    }
+    if (schema?.bekers?.[code]) duels = schema.bekers[code].duels.filter((d) => vanVandaag(d.start)).map((d) => ({ start: d.start, eigen: isMijnPloeg(d.thuis.naam, namen) || isMijnPloeg(d.uit.naam, namen) }));
+    else duels = (schema?.wedstrijden ?? []).filter((w) => w.competitie === code && vanVandaag(w.start)).map((w) => ({ start: w.start, eigen: keuzes.clubs.includes(w.thuis.id) || keuzes.clubs.includes(w.uit.id) }));
+    const afgelopen = duels.filter((d) => klaar(d.start));
+    return (afgelopen.length ? 3 : duels.length ? 2 : 0) + (afgelopen.some((d) => d.eigen) ? 1.5 : duels.some((d) => d.eigen) ? 1 : 0);
+  };
   let beurt = 0;
   try {
     beurt = (Number(localStorage.getItem('standBeurt')) || 0) + 1;
@@ -3236,8 +3258,13 @@ async function standVandaagHtml() {
   } catch {
     beurt = Math.floor(Date.now() / 3600000);
   }
-  const start = beurt % kaarten.length;
-  kaarten.push(...kaarten.splice(0, start));
+  const n = kaarten.length;
+  const volgorde = kaarten
+    .map((k, i) => ({ ...k, g: gewicht(k.code), plek: (i - (beurt % n) + n) % n }))
+    .sort((a, b) => b.g - a.g || a.plek - b.plek)
+    .map((k) => k.html);
+  kaarten.length = 0;
+  kaarten.push(...volgorde);
   return `<div class="stand-veeg">${kaarten.join('')}</div>${kaarten.length > 1 ? `<div class="stand-stippen" aria-hidden="true">${kaarten.map((_, i) => `<span${i ? '' : ' class="aan"'}></span>`).join('')}</div>` : ''}`;
 }
 
