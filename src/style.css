@@ -1799,3 +1799,29 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .agenda-beeld.duo { width: 62px; height: 66px; }
 .agenda-beeld.duo .embleem { width: 42px; height: 42px; }
 .agenda-beeld.f1-logo b { font-size: 0.85rem; left: 5px; bottom: 3px; }
+
+/* ===== De stand: rustig en donker, als een ranglijst (december 2026) =====
+   Geen paarse vlakken en ballonnen meer: een donkere kaart zoals de profielkaart, met alleen een dun
+   streepje in de kleur van de competitie, en de top drie onder elkaar. */
+.stand-kaart { background: #141518; color: #f3f1ec; border-radius: 14px; box-shadow: none; border: 1px solid rgb(255 255 255 / 0.06); padding: 16px 16px 8px; }
+.stand-kaart::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--van), var(--tot)); }
+.stand-kaart::after { display: none; }
+.stand-kaart-kop { margin-bottom: 8px; }
+.stand-kaart-kop strong { font-size: 1.2rem; }
+.stand-kaart-kop small { color: rgb(243 241 236 / 0.6); opacity: 1; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.68rem; }
+.stand-kaart .standen-logo { width: 34px; height: 34px; border-radius: 8px; background: #fff; display: grid; place-items: center; }
+.stand-kaart .standen-logo img { width: 26px; height: 26px; }
+.stand-kaart-merk { width: 34px; height: 34px; border-radius: 8px; }
+.stand-podium { display: block; }
+.stand-podium li { display: grid; grid-template-columns: 26px 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; text-align: left; padding: 9px 0 !important; border-top: 1px solid rgb(255 255 255 / 0.08); }
+.stand-podium .plek-1, .stand-podium .plek-2, .stand-podium .plek-3 { order: 0; }
+.stand-nr, .stand-podium .plek-1 .stand-nr { font-size: 1.35rem; opacity: 1; color: rgb(243 241 236 / 0.55); text-align: center; }
+.stand-podium .plek-1 .stand-nr { color: var(--accent); }
+.stand-embleem, .stand-coureur, .stand-podium .plek-1 .stand-embleem, .stand-podium .plek-1 .stand-coureur { width: 34px; height: 34px; box-shadow: none; font-size: 0.7rem; }
+.stand-embleem { background: #fff; }
+.stand-embleem img { width: 74%; height: 74%; }
+.stand-coureur i { font-size: 0.75rem; right: -5px; bottom: -4px; }
+.stand-podium strong { font-size: 1rem; font-weight: 700; }
+.stand-pt { background: none; padding: 0; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.stand-kaart .stand-fotobron { margin: 4px 0 0; }
+.beker-kaart .beker-kort .beker-duel { border-color: rgb(255 255 255 / 0.08); }
