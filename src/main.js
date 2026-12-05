@@ -1595,10 +1595,10 @@ async function toonVandaag({ plek = null } = {}) {
   };
   const nieuwsBlok = async () => {
     const [lezen, koppen] = await Promise.all([verhalenHtml().catch(() => ''), sportnieuwsHtml()]);
-    // Eerst de koppen (Laatste nieuws, in rood), daaronder de verhalen om in de app te lezen.
+    // Eerst de koppen (Laatste nieuws), daaronder de verhalen om in de app te lezen (Kijkwijzer sportnieuws); beide kopjes in rood.
     const html = [
       koppen && `<h3 class="nieuws-sub laatste-nieuws"><span>Laatste nieuws</span></h3>${koppen}`,
-      lezen && `<div class="nieuws-verhalen">${lezen}</div>`,
+      lezen && `<h3 class="nieuws-sub laatste-nieuws"><span>Kijkwijzer sportnieuws</span></h3>${lezen}`,
     ].filter(Boolean).join('');
     if (nr !== schermNr || !html) return;
     document.getElementById('sportnieuws').innerHTML = html;

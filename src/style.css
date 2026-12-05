@@ -1730,8 +1730,6 @@ span.keuze-foto.zonder-foto, span.coureur-foto.zonder-foto { display: grid; plac
 .stand-kaart-merk.f1-logo { flex: none; }
 .keuze-merk.f1-logo { width: 54px; min-width: 54px; }
 
-/* Sportnieuws op Vandaag: Laatste nieuws (koppen) in rood bovenaan, daaronder de verhalen. */
+/* Sportnieuws op Vandaag: Laatste nieuws (koppen) en Kijkwijzer sportnieuws (verhalen), beide kopjes in rood. */
 .nieuws-sub.laatste-nieuws { border-top-color: var(--accent); }
 .nieuws-sub.laatste-nieuws span { color: var(--accent); }
-.nieuws-verhalen { margin-top: 14px; padding-top: 4px; border-top: 1px solid var(--lijn); }
-.nieuws-verhalen:first-child { margin-top: 0; border-top: 0; }
