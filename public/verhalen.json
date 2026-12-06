@@ -1,6 +1,205 @@
 {
-  "gemaakt": "2026-12-06T06:47",
+  "gemaakt": "2026-12-06T23:46",
   "verhalen": [
+    {
+      "id": "2026-12-06-verstappen-wint-abu-dhabi",
+      "datum": "2026-12-06",
+      "tijd": "23:46",
+      "sport": "f1",
+      "titel": "Verstappen sluit seizoen af met zege in Abu Dhabi",
+      "intro": "Max Verstappen heeft de laatste Grand Prix van het jaar gewonnen. In de voorlaatste ronde ging hij Oscar Piastri voorbij, waarna de emoties loskwamen.",
+      "artikel": [
+        "Verstappen startte als vierde op het circuit van Yas Marina, maar lag na één ronde al tweede achter wereldkampioen Kimi Antonelli. Polesitter Isack Hadjar, zijn teamgenoot, verloor bij de start meteen terrein en werd uiteindelijk achtste. Na een vroege pitstop kwam Verstappen voor Antonelli te liggen, maar met problemen aan zijn stuurbekrachtiging moest hij de Italiaan weer laten gaan.",
+        "McLaren koos voor één pitstop en leek daarmee de race te winnen. Verstappen vocht zich in de slotfase langs George Russell en Antonelli naar voren en pakte daarna ook Piastri, die van zijn team de leiding van Lando Norris had overgenomen. Antonelli werd derde.",
+        "Voor Verstappen was het een beladen week: een oom van hem overleed vlak voor het raceweekend, en het was zijn laatste race met race-engineer Gianpiero Lambiase. \"Ik heb de eerste race met hem gewonnen en nu de laatste ook. Het is perfect\", zei Verstappen, die toegaf dat hij het in de laatste ronde niet droog kon houden.",
+        "Uren na de finish kreeg Norris vijf seconden straf voor het afsnijden van een chicane in zijn duel met Russell. Daardoor zakte hij naar de vijfde plaats en pakte Red Bull alsnog de derde plek bij de constructeurs, één puntje voor McLaren. Verstappen eindigt het seizoen met vijf zeges als tweede in het WK."
+      ],
+      "namen": [
+        "Max Verstappen",
+        "Oscar Piastri",
+        "Kimi Antonelli",
+        "Lando Norris",
+        "Isack Hadjar",
+        "Red Bull Racing",
+        "McLaren"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642570"
+        },
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642595"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/formule-1/2026-11/grote-prijs-van-abu-dhabi-met-heerlijke-inhaalactie-als-orgelpunt-max-verstappen-knokt-zich-naar-felbevochten-zege-bij-seizoenseinde-in-abu-dhabi~1796028294182/"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/06/heel-zure-tijdstraf-voor-lando-norris-mclaren-ziet-lucratieve-ereplaats-alsnog-naar-red-bull-gaan~1796579170233/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-ajax-tweede-twente-verliest",
+      "datum": "2026-12-06",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Ajax naar plek twee na 4-0 tegen Utrecht, Twente verliest in Deventer",
+      "intro": "Ajax heeft FC Utrecht met 4-0 verslagen en staat nu tweede in de Eredivisie. FC Twente zakte naar de derde plaats door een 3-2 nederlaag bij Go Ahead Eagles.",
+      "artikel": [
+        "In de Johan Cruijff Arena was Tolu Arokodare de grote man met twee doelpunten vlak voor rust, zijn achtste en negende van het seizoen. Na ruim een uur schoof Julian Brandt de 3-0 binnen en invaller Rayane Bounida maakte er in de slotfase met een stiftje 4-0 van. Ajax is nu zeven duels op rij ongeslagen; Utrecht verloor voor het eerst onder interim-trainer Mark Otten.",
+        "In Deventer werd de Overijsselse derby in de 64ste minuut even stilgelegd nadat vuurpijlen van buiten het stadion op het veld waren beland. Victor Edvardsen had Go Ahead op voorsprong gezet, Ramiz Zerrouki maakte gelijk. Direct na de hervatting scoorde Mathis Suray, waarna Marko Pjaca uit een hoekschop de 2-2 maakte. Robbin Weijenberg besliste het duel met een schot via de paal.",
+        "Door de nederlaag staat Twente nu vijf punten achter koploper PSV. Ajax heeft Twente ingehaald en is de eerste achtervolger."
+      ],
+      "namen": [
+        "Ajax",
+        "FC Utrecht",
+        "FC Twente",
+        "Go Ahead Eagles",
+        "PSV",
+        "Tolu Arokodare",
+        "Julian Brandt",
+        "Robbin Weijenberg"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642584"
+        },
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642596"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-oranje-loting-ek-kwalificatie",
+      "datum": "2026-12-06",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Oranje loot gunstig voor kwalificatie EK 2028",
+      "intro": "Het Nederlands elftal treft in de kwalificatie voor het EK 2028 Slovenië of Noord-Ierland als sterkste tegenstander. In welke groep Oranje komt, hangt af van de Nations League.",
+      "artikel": [
+        "Omdat Oranje in de kwartfinales van de Nations League staat, zijn er twee mogelijke groepen. Wint Nederland eind maart van Portugal, dan komt het in groep C met Slovenië, IJsland en Bulgarije; die kwalificatie begint in september 2027. Bij verlies volgt groep G, met Noord-Ierland, Montenegro, Luxemburg en Litouwen, die al in juni begint.",
+        "Op de wereldranglijst staat Nederland negende. Slovenië is nummer 49, Noord-Ierland 63 en Litouwen met plek 163 de zwakste mogelijke tegenstander. Volgens een berekening van Voetbal International is de groep van vijf op papier de makkelijkste van de twee.",
+        "Bondscoach Xavi Hernández is niet ontevreden, maar waarschuwt voor onderschatting. \"Het wordt moeilijk, maar het had erger gekund. Er zijn geen kleintjes meer\", zei hij. Het EK wordt van 9 juni tot en met 9 juli 2028 gespeeld in het Verenigd Koninkrijk en Ierland."
+      ],
+      "namen": [
+        "Oranje",
+        "Slovenië",
+        "Noord-Ierland",
+        "Portugal",
+        "Xavi Hernández"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642625"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/loting-van-de-ek-kwalificatie-geduid-zo-gunstig-of-ongunstig-is-het-voor-oranje"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-arsenal-gelijk-bij-tottenham",
+      "datum": "2026-12-06",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Arsenal laat punten liggen bij Tottenham na omhaal Kudus",
+      "intro": "Koploper Arsenal heeft in de Noord-Londense derby met 1-1 gelijkgespeeld bij Tottenham Hotspur. De voorsprong op Manchester City blijft vier punten.",
+      "artikel": [
+        "Mohammed Kudus zette Tottenham na 38 minuten op voorsprong met een halve omhaal op aangeven van Andy Robertson. Spurs kreeg daarna kansen genoeg om de marge te vergroten, maar faalde. Arsenal-coach Mikel Arteta greep vroeg in met wissels, en in de 74ste minuut kopte Gabriel een vrije trap van Declan Rice binnen. Pedro Porro raakte daarna nog de lat.",
+        "Bij Tottenham stonden Jan Paul van Hecke en Micky van de Ven centraal in de verdediging; Jurriën Timber speelde als rechtsback bij Arsenal. Xavi Simons is nog geblesseerd en keert mogelijk later deze maand terug.",
+        "Arsenal liet een kans liggen: ook Manchester City, Liverpool en Brighton speelden deze speelronde niet goed. Van de Ven baalde van de late gelijkmaker uit een standaardsituatie: \"We trainen daar veel op.\""
+      ],
+      "namen": [
+        "Arsenal",
+        "Tottenham Hotspur",
+        "Mohammed Kudus",
+        "Micky van de Ven",
+        "Jan Paul van Hecke",
+        "Jurriën Timber"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642631"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/arsenal-redt-punt-in-noord-londense-derby-na-kunststukje-kudus"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/late-gelijkmaker-arsenal-frustreert-van-de-ven-we-trainen-daar-veel-op"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-kok-wint-500-meter-thialf",
+      "datum": "2026-12-06",
+      "tijd": "23:46",
+      "sport": "schaatsen",
+      "titel": "Femke Kok wint eindelijk weer, Nederlandse mannen opnieuw zonder zege",
+      "intro": "Femke Kok heeft op de laatste dag van de wereldbeker in Thialf de 500 meter gewonnen, haar eerste zege van het seizoen. Bij de mannen bleef een Nederlandse overwinning weer uit.",
+      "artikel": [
+        "Kok, geplaagd door een heupblessure, klokte 37,22 en versloeg Angel Daleman (37,34), die alle vier de 500 meters van dit seizoen had gewonnen. Suzanne Schulting werd derde. Het is al de vijfde keer op rij dat dit drietal het podium vormt. \"Ik weet natuurlijk wat ik kan\", zei Kok opgelucht. Marijke Groenewoud won de afvalkoers.",
+        "Bij de mannen won Jordan Stolz de 500 meter in 34,21, zijn 51ste wereldbekerzege. Stefan Westenbroek was als zesde de beste Nederlander; Sebas Diniz viel vlak na de start. De Tsjech Metodej Jílek, die zaterdag het wereldrecord op de 10.000 meter verbeterde, won ook de massastart, met Jorian ten Cate als derde.",
+        "Daarmee is het al zeven wereldbekerweekenden op rij dat geen Nederlandse man een klassieke afstand wint. Volgens de NOS is dat deze eeuw nog niet eerder voorgekomen."
+      ],
+      "namen": [
+        "Femke Kok",
+        "Angel Daleman",
+        "Suzanne Schulting",
+        "Jordan Stolz",
+        "Marijke Groenewoud",
+        "Metodej Jílek"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642567"
+        },
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642580"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-friese-derby-vuurwerk",
+      "datum": "2026-12-06",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Heerenveen wint Friese derby die drie keer werd stilgelegd",
+      "intro": "sc Heerenveen heeft SC Cambuur met 2-1 verslagen in een derby die werd ontsierd door vuurwerk uit het uitvak. Heerenveen won voor de zevende keer op rij, een clubrecord.",
+      "artikel": [
+        "Cambuur kwam in het Abe Lenstra Stadion op voorsprong, maar Dylan Vente en Maxence Rivera, met een harde knal, draaiden de wedstrijd om. Heerenveen, onder trainer Robin Veldman, won daarmee zeven Eredivisieduels op rij.",
+        "De wedstrijd lag drie keer stil, na bekers en vuurwerk vanuit het vak van Cambuur. In de 84ste minuut stuurde scheidsrechter Danny Makkelie de spelers naar binnen. Het KNVB-protocol schrijft dan eigenlijk voor dat een duel wordt beëindigd, maar burgemeester Avine Fokkens-Kelder liet de laatste minuten toch spelen. \"Als ik akkoord zou zijn gegaan met het beëindigen van de wedstrijd, was het buiten veel erger geworden\", zei ze tegen de NOS.",
+        "Na afloop was het rond het stadion onrustig: volgens Omrop Fryslân voerde de Mobiele Eenheid charges uit nadat er met stenen was gegooid."
+      ],
+      "namen": [
+        "sc Heerenveen",
+        "SC Cambuur",
+        "Dylan Vente",
+        "Danny Makkelie"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642562"
+        },
+        {
+          "naam": "NOS Nieuws",
+          "url": "https://nos.nl/l/2642632"
+        }
+      ]
+    },
     {
       "id": "2026-12-06-chelsea-verslaat-liverpool-city-gelijk",
       "datum": "2026-12-06",
