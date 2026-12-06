@@ -2584,7 +2584,7 @@ const verhaalDatum = (v) => {
   return v.tijd ? `${dag} ${v.tijd}` : dag;
 };
 // Een verhaal in een lijst: foto, sport en tijd, de kop en in rood 'Lees'. De bronnen staan op de verhaalpagina.
-// groot: de eerste op Vandaag, met de foto breed bovenaan. intro: alleen in het overzicht Alle verhalen.
+// intro: alleen in het overzicht Alle verhalen. (groot, met de foto breed bovenaan, wordt sinds 6 dec niet meer gebruikt.)
 function verhaalRegel(v, { groot = false, intro = false } = {}) {
   return `<li><a class="verhaal-regel sport-${veilig(v.sport)}${groot ? ' is-groot' : ''}" href="#/verhaal/${encodeURIComponent(v.id)}">
     <span class="verhaal-foto" data-verhaal-foto="${veilig(v.id)}" aria-hidden="true"><span>${veilig(SPORT_NAAM[v.sport] ?? 'Sport')}</span></span>
@@ -2638,7 +2638,7 @@ async function verhalenHtml() {
   const data = await haalVerhalen();
   const lijst = verhalenVoorJou(data.verhalen, await watIkVolg(), 3);
   verhalenHtml.laatste = lijst;
-  return lijst.length ? `<ol class="verhalen op-vandaag">${lijst.map((v, i) => verhaalRegel(v, { groot: i === 0 })).join('')}</ol>` : '';
+  return lijst.length ? `<ol class="verhalen op-vandaag">${lijst.map((v) => verhaalRegel(v)).join('')}</ol>` : '';
 }
 
 // Alle verhalen: eerst wat bij jou past, daarna de rest, per dag.
