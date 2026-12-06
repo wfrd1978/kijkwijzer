@@ -1,6 +1,226 @@
 {
-  "gemaakt": "2026-12-05T23:46",
+  "gemaakt": "2026-12-06T06:47",
   "verhalen": [
+    {
+      "id": "2026-12-06-chelsea-verslaat-liverpool-city-gelijk",
+      "datum": "2026-12-06",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Chelsea te sterk voor tien man van Liverpool, City morst punten bij Brentford",
+      "intro": "Manchester City en Liverpool verloren zaterdag terrein in de Premier League. City speelde laat gelijk bij Brentford, Liverpool ging met 3-0 onderuit bij Chelsea.",
+      "artikel": [
+        "Op Stamford Bridge was Chelsea de betere ploeg. Aanvoerder Moisés Caicedo kopte na een kwartier een hoekschop binnen. Liverpool kwam met tien man te staan toen Bradley Barcola een tweede gele kaart kreeg. Emmanuel Emegha, die als invaller het veld in kwam, tikte in de slotfase een terugspringende bal binnen: zijn vierde doelpunt in vier duels. Estêvão maakte er nog 3-0 van.",
+        "Manchester City leek bij Brentford op weg naar de zege na een strafschop van Erling Haaland vlak voor rust. Twee minuten voor tijd ging het mis: Marc Guéhi werkte een voorzet weg tegen ploeggenoot Rúben Dias aan, en Igor Thiago schoof de bal over de lijn. Eindstand 1-1.",
+        "Bij Manchester United begon het duel met Coventry City anderhalf uur later, omdat boze supporters de spelersbus bij het trainingscomplex tegenhielden. Op het veld won United met 3-1, met twee assists en een doelpunt van Bruno Fernandes. Koploper Arsenal speelt zondag de derby bij Tottenham Hotspur."
+      ],
+      "namen": [
+        "Chelsea",
+        "Liverpool",
+        "Manchester City",
+        "Brentford",
+        "Manchester United",
+        "Arsenal",
+        "Emmanuel Emegha",
+        "Erling Haaland",
+        "Moisés Caicedo"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642409"
+        },
+        {
+          "naam": "Sporza (Chelsea - Liverpool)",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/eng/premier-league/2026-2027/regulier/14/chelsea-liverpool-chelsea-herleeft-helemaal-dankzij-ijzersterk-middenveld-met-lavia-en-boekt-knappe-zege-tegen-10-koppig-liverpool~1784280189348/"
+        },
+        {
+          "naam": "Sporza (Brentford - Manchester City)",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/eng/premier-league/2026-2027/regulier/14/brentford-manchester-city-knulligste-doelpunt-van-het-weekend-man-city-lijdt-puntenverlies-na-late-goal-igor-thiago-die-profiteert-van-slapstickmoment~1784280246996/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-barcelona-wint-van-celta-raphinha",
+      "datum": "2026-12-06",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Barcelona wint ook zonder Lamine Yamal, Raphinha al op 21 goals",
+      "intro": "FC Barcelona versloeg Celta de Vigo met 4-1 en boekte zijn vijftiende zege in zestien competitieduels. Invaller Raphinha scoorde twee keer.",
+      "artikel": [
+        "Barcelona moest het zonder de geblesseerde Lamine Yamal doen; hij speelt dit kalenderjaar niet meer. Trainer Hansi Flick liet ook Raphinha en Pedri eerst op de bank. Een strafschop voor Barcelona werd na tussenkomst van de VAR teruggedraaid. Vlak voor rust schoot Gavi een losse bal hard in de korte hoek: zijn eerste doelpunt van het seizoen.",
+        "Na een klein uur bracht Flick Raphinha en Pedri in. Anthony Gordon maakte direct daarna de 2-0, waarna Raphinha twee keer toesloeg. De Braziliaan staat nu op 21 competitiedoelpunten. Volgens de NOS haalden deze eeuw alleen Lionel Messi en Cristiano Ronaldo de grens van twintig goals in Spanje zo vroeg in het seizoen. Zijn tweede treffer was volgens Voetbal International zijn honderdste voor Barcelona. Williot Swedberg deed in de slotfase nog iets terug.",
+        "Barcelona heeft nu 45 punten. Real Madrid (bij Athletic Bilbao) en Atlético Madrid (tegen Real Betis) spelen zondag. Dinsdag wacht Barcelona in de Champions League een thuisduel met Manchester City."
+      ],
+      "namen": [
+        "FC Barcelona",
+        "Celta de Vigo",
+        "Raphinha",
+        "Gavi",
+        "Anthony Gordon",
+        "Lamine Yamal"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642489"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/lamine-loos-barca-verplettert-ook-celta-met-dank-aan-centurion-raphinha"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/spa/laliga-ea-sports/2026-2027/regulier/15/fc-barcelona-celta-de-vigo-helemaal-klaar-voor-kraker-tegen-man-city-barcelona-haalt-ook-zonder-yamal-uit-tegen-celta-de-vigo~1788774909042/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-nec-wint-ruim-bij-sparta",
+      "datum": "2026-12-06",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "NEC wint met 3-0 bij Sparta, Monteiro scoort in zijn oude buurt",
+      "intro": "NEC besliste het uitduel met Sparta Rotterdam al voor rust. Door de zege klimt de ploeg weg uit de onderste regionen van de Eredivisie.",
+      "artikel": [
+        "Clement Bischoff was de grote man in de eerste helft. Hij passeerde Sparta-verdediger Boyd Reith en schoot hard raak, en profiteerde later van slordigheid in de Rotterdamse defensie voor zijn tweede doelpunt. Jamiro Monteiro maakte na een goed opgezette aanval nog voor de pauze de 0-3. Na rust kwam Sparta iets beter in het spel, maar meer dan een lattenschot van Marvin Young leverde dat niet op.",
+        "Voor Monteiro was het een bijzondere avond. Hij groeide vlak bij Het Kasteel op en speelde nog in de jeugd van Sparta. \"Ik kom hier vandaan. Ik woonde op één minuut afstand\", zei hij na afloop bij ESPN.",
+        "NEC staat nu twaalfde met 17 punten, Sparta is vijftiende. Opvallend: NEC is na de zege van Willem II de enige Eredivisieclub die thuis nog niet heeft gewonnen. Op 20 december, tegen ADO Den Haag, krijgen de Nijmegenaren daar voor de winterstop nog één kans voor."
+      ],
+      "namen": [
+        "NEC",
+        "Sparta Rotterdam",
+        "Jamiro Monteiro",
+        "Clement Bischoff"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642470"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/nec-uitblinker-monteiro-genoot-van-thuisduel-met-sparta-ik-kom-hier-vandaan"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-olislagers-excuses-racismerel",
+      "datum": "2026-12-06",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Olislagers biedt excuses aan na ophef over oude racistische berichten",
+      "intro": "Na de plaatsing voor het WK 2027 reageerden Marisa Olislagers en Esmee Brugts op de ophef rond racistische Instagramreacties uit 2017 binnen het Nederlands vrouwenelftal.",
+      "artikel": [
+        "Deze week doken oude reacties op onder een vakantiefoto van Lynn Wilms, waarin enkele huidige en voormalige internationals het n-woord gebruikten. Het ging om Olislagers, Caitlin Dijkstra, Janou Levels en de nu niet geselecteerde Kayleigh van Dooren. Instagram heeft de berichten inmiddels verwijderd.",
+        "Olislagers, toen zeventien, zei na de zege op Slovenië veel spijt te hebben. \"Ik herken mezelf er totaal niet in en zou het tegenwoordig nooit meer zeggen\", vertelde ze bij de NOS. Ze sprak met haar ploeggenoten van kleur en noemde die gesprekken heel emotioneel.",
+        "Esmee Brugts zei dat het nieuws hard aankwam in de groep, ook bij haar. Toch zag ze volgens eigen zeggen \"oprechte excuses en spijt in de ogen\". Ze is blij dat de KNVB gevolgen heeft aangekondigd, bijvoorbeeld in de vorm van maatschappelijke activiteiten. Oranje plaatste zich zaterdag met een 3-0 zege op Slovenië voor het WK van 2027 in Brazilië."
+      ],
+      "namen": [
+        "Oranje",
+        "Marisa Olislagers",
+        "Esmee Brugts",
+        "Lynn Wilms"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642473"
+        },
+        {
+          "naam": "FCUpdate",
+          "url": "https://www.fcupdate.nl/voetbalnieuws/2026/12/oranje-leeuwinnen-esmee-brugts-marisa-olislagers-reactie-racisme-instagram"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-wiklund-en-stolz-winnen-thialf-lancee-zilver",
+      "datum": "2026-12-06",
+      "tijd": "06:47",
+      "sport": "schaatsen",
+      "titel": "Eerste wereldbekermedaille voor Lancee, Stolz pakt vijftigste zege",
+      "intro": "Ragne Wiklund won in Thialf voor de derde keer dit seizoen de 1.500 meter. Gioya Lancee werd verrassend tweede, Joy Beune derde. Bij de mannen won Jordan Stolz de 1.000 meter voor Joep Wennemars.",
+      "artikel": [
+        "Wiklund reed 1.53,23 en was bijna twee seconden sneller dan de rest. Lancee opende snel in haar rit tegen Merel Conijn en kwam tot 1.55,04, een persoonlijk record. Beune bleef daar met 1.55,05 precies één honderdste achter. Antoinette Rijpma-de Jong werd ondanks rugklachten vierde, Conijn zesde.",
+        "Voor Lancee betekende het zilver veel na zware weken in Azië. \"Dit is mijn eerste wereldbekermedaille, daar ben ik gewoon blij mee. Ik vind zilver ook mooier dan brons\", zei ze. Beune was teleurgesteld: ze had in eigen land willen winnen.",
+        "Op de 1.000 meter herstelde Stolz zich van zijn mislukte 1.500 meter van vrijdag. Met 1.07,15 boekte de Amerikaan zijn vijftigste wereldbekerzege. Wennemars werd met 1.07,46 tweede, net als op de 1.500 meter, dankzij een sterke slotronde. Ning Zhongyan pakte brons. Zondag is de laatste dag van de wereldbeker in Heerenveen."
+      ],
+      "namen": [
+        "Gioya Lancee",
+        "Ragne Wiklund",
+        "Joy Beune",
+        "Jordan Stolz",
+        "Joep Wennemars"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642427"
+        },
+        {
+          "naam": "Schaatsen.nl",
+          "url": "https://www.schaatsen.nl/nieuws/zilveren-gioya-lancee-blij-dat-ik-dit-met-mijn-dierbaren-kan-vieren/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-napoli-verliest-van-lecce",
+      "datum": "2026-12-06",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Napoli met Lang en Beukema verliest thuis van Lecce",
+      "intro": "Napoli ging in de Serie A met 0-1 onderuit tegen Lecce, ondanks 24 doelpogingen. Noa Lang en Sam Beukema stonden in de basis; Kevin De Bruyne ontbrak.",
+      "artikel": [
+        "Al in de negende minuut kreeg Napoli een strafschop, maar Scott McTominay schoot die niet raak. Een minuut later scoorde Willem Geubbels voor Lecce met een afstandsschot dat van richting veranderde. Een kopdoelpunt van Amir Rrahmani werd afgekeurd voor buitenspel.",
+        "Lang was vaak aanspeelpunt en gaf een gevaarlijke voorzet, maar werd na ruim een uur gewisseld. Napoli bleef aanvallen zonder resultaat. De Bruyne zat door spiervermoeidheid niet bij de selectie, net als vorige week.",
+        "Voor Napoli is het een slechte voorbereiding op het Champions League-duel van dinsdag met Club Brugge. In de Serie A dreigt de achterstand op koploper Lazio op te lopen. Elders speelde Inter na een 4-1 achterstand bij rust nog 4-4 gelijk bij promovendus Frosinone, met twee doelpunten in de slotminuten."
+      ],
+      "namen": [
+        "Napoli",
+        "Lecce",
+        "Noa Lang",
+        "Sam Beukema",
+        "Kevin De Bruyne",
+        "Inter"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/napoli-beleeft-avond-vol-frustratie-24-doelpogingen-en-geen-goal-tegen-lecce"
+        },
+        {
+          "naam": "Sporza (Napoli - Lecce)",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/ita/serie-a-enilive/2026-2027/regulier/14/napoli-lecce-slechte-generale-repetitie-voor-komst-club-brugge-napoli-verliest-zonder-kevin-de-bruyne-van-lecce~1784286905855/"
+        },
+        {
+          "naam": "Sporza (Frosinone - Inter)",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/ita/serie-a-enilive/2026-2027/regulier/14/frosinone-internazionale-dramatisch-einde-van-straffe-thuisreputatie-inter-redt-punt-bij-promovendus-frosinone-dankzij-slotoffensief~1784287026754/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-henrique-bravo-conflict-soudal",
+      "datum": "2026-12-06",
+      "tijd": "06:47",
+      "sport": "wielrennen",
+      "titel": "Klimtalent Henrique Bravo wil weg bij Soudal-Quick Step, zaak bij het TAS",
+      "intro": "De twintigjarige Braziliaan Henrique Bravo wil naar Pinarello-Q36.5, hoewel hij nog twee jaar vastligt bij Soudal-Quick Step. Volgens Sporza ligt de zaak bij de UCI en het sporttribunaal TAS.",
+      "artikel": [
+        "Bravo won dit jaar de Ronde van Lombardije voor beloften, werd derde in de Giro Next Gen en vijfde in de Ronde van de Toekomst. Soudal-Quick Step haalde hem naar Europa en wil dat zijn contract voor 2027 en 2028 wordt nagekomen. De ploeg deed hem volgens Sporza drie keer een beter voorstel.",
+        "Zijn manager Andrew McQuaid zegt dat het contract met het opleidingsteam in oktober is beëindigd en dat de gesprekken met de nieuwe ploeg pas daarna begonnen. \"Alles is volgens de regels verlopen\", zei hij tegen Sporza. Bravo wil deze week al aansluiten bij het trainingskamp van Pinarello-Q36.5.",
+        "Krijgt Soudal-Quick Step gelijk, dan riskeert Bravo een boete en volgens zijn manager een schorsing van drie maanden. Ook Pinarello-Q36.5 kan sancties krijgen. Beide ploegen reageerden niet op vragen van Sporza."
+      ],
+      "namen": [
+        "Henrique Bravo",
+        "Soudal-Quick Step",
+        "Pinarello-Q36.5"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/05/pinarello-q365-peutert-goudklompje-henrique-bravo-los-bij-soudal-quick-step-zaak-rond-contractbreuk-ligt-bij-het-tas~1796488230979/"
+        }
+      ]
+    },
     {
       "id": "2026-12-05-psv-wint-laat-bij-az",
       "datum": "2026-12-05",
