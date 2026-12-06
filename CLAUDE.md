@@ -111,3 +111,7 @@ Het nieuwe ontwerp is af (stap 19–24).
 | 26 | Deze week: eerst als blok op Vandaag ("Straks deze week"), daarna (op verzoek) een eigen knop onderin |
 | 26b | Nieuw voor jou op Vandaag: elke dag een recent verschenen film of serie bij jouw diensten, in jouw smaak |
 | 27 | Nieuws op Vandaag; eerst samen een gratis, toegestane bron kiezen |
+
+## Geplande taken (als de bouwsessie kwijt is)
+
+Aan de bouwsessie gekoppeld: 'Sportverhalen Kijkwijzer' (dagelijks 06:43 en 23:43, `public/verhalen.json`), 'Onderhoud sportgegevens Kijkwijzer' (elke 8e van de maand, 19:54) en de herinneringen 'wintersportkalenders bijwerken' (1 maart 2027) en 'zomersportkalenders bijwerken' (1 oktober 2027). De opdrachten staan privé in de account bij de geplande taken. Is de sessie weg: in een nieuwe sessie met deze repository de taken opzoeken (list_triggers), hun opdracht overnemen, opnieuw aan de nieuwe sessie koppelen (zelfde tijden), de oude verwijderen en een proefrun doen.
