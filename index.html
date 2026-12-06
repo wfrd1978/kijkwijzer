@@ -36,19 +36,32 @@
       }
       #opening .o-naam span { display: inline-block; opacity: 0; transform: translateY(0.45em); filter: blur(6px);
         animation: opening-letter 0.7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(0.2s + var(--i) * 0.08s); }
-      /* De ij van KIJK is klein; twee rode ballen rollen over de letters binnen, vallen boven de ij op hun plek,
+      /* De ij van KIJK is klein; twee voetballen stuiteren over de letters binnen, vallen boven de ij op hun plek,
          fronsen en knipperen (dan zijn het de puntjes van de ij, en ogen). */
       #opening .o-ijk { display: inline-flex; align-items: baseline; font-size: 0.7em; gap: 0.07em; margin: 0 0.05em; 
         animation: ijk-krimp 0.45s cubic-bezier(.3,1.35,.5,1) 2.05s both; }
       #opening .o-oog { position: absolute; top: -0.3em; width: 0.24em; height: 0.24em; border-radius: 50%; background: #e63b2e;
-        transform: translate(9em, -0.5em);
+        transform: translate(9em, -2.4em);
         animation: oog-rol 1.3s cubic-bezier(.25,.6,.3,1) 1.15s both, oog-frons 0.35s 2.55s both, oog-knipper 0.6s 3s; }
       #opening .o-oog.l { left: 50%; margin-left: -0.12em; clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 100%); }
       #opening .o-oog.r { right: -0.01em; clip-path: polygon(0 0, 100% 38%, 100% 100%, 0 100%); animation-delay: 1.27s, 2.55s, 3s; }
       #opening .o-oog::after { content: ''; position: absolute; width: 30%; height: 30%; left: 18%; top: 18%; border-radius: 50%;
         background: rgb(255 255 255 / 0.55); animation: oog-glans 1.4s 1.15s both; }
-      @keyframes oog-rol { 0% { transform: translate(9em, -0.5em) rotate(900deg); } 72% { transform: translate(0, -0.5em) rotate(0deg); }
-        86% { transform: translate(0, 0.04em); } 93% { transform: translate(0, -0.06em); } 100% { transform: none; } }
+      /* Stuiterend binnen: telkens lager, over de letters naar links, tot hij boven de ij blijft liggen. */
+      @keyframes oog-rol {
+        0% { transform: translate(9em, -2.4em) rotate(760deg); animation-timing-function: cubic-bezier(.5,0,1,.6); }
+        24% { transform: translate(6.4em, 0) rotate(560deg); animation-timing-function: cubic-bezier(0,.4,.5,1); }
+        42% { transform: translate(4.4em, -1.3em) rotate(400deg); animation-timing-function: cubic-bezier(.5,0,1,.6); }
+        60% { transform: translate(2.5em, 0) rotate(240deg); animation-timing-function: cubic-bezier(0,.4,.5,1); }
+        72% { transform: translate(1.3em, -0.6em) rotate(120deg); animation-timing-function: cubic-bezier(.5,0,1,.6); }
+        84% { transform: translate(0.4em, 0) rotate(30deg); animation-timing-function: cubic-bezier(0,.4,.5,1); }
+        92% { transform: translate(0.1em, -0.18em) rotate(6deg); animation-timing-function: cubic-bezier(.5,0,1,.6); }
+        100% { transform: none; } }
+      /* Een voetbal tijdens het stuiteren; bij het landen wordt hij het rode oog. */
+      #opening .o-oog::before { content: ''; position: absolute; inset: 0; border-radius: 50%;
+        background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><clipPath id='c'><circle cx='50' cy='50' r='49'/></clipPath></defs><circle cx='50' cy='50' r='49' fill='%23fff'/><g clip-path='url(%23c)' fill='%23161616'><polygon points='50.0,33.0 66.2,44.7 60.0,63.8 40.0,63.8 33.8,44.7'/><polygon points='41.2,15.1 35.7,-1.6 50.0,-12.0 64.3,-1.6 58.8,15.1'/><polygon points='80.4,30.8 94.7,20.5 109.0,30.8 103.5,47.6 85.9,47.6'/><polygon points='77.6,73.0 91.9,83.4 86.4,100.2 68.8,100.2 63.4,83.4'/><polygon points='36.6,83.4 31.2,100.2 13.6,100.2 8.1,83.4 22.4,73.0'/><polygon points='14.1,47.6 -3.5,47.6 -9.0,30.8 5.3,20.5 19.6,30.8'/></g><g stroke='%23161616' stroke-width='3'><line x1='50.0' y1='33.0' x2='50.0' y2='14.0'/><line x1='66.2' y1='44.7' x2='84.2' y2='38.9'/><line x1='60.0' y1='63.8' x2='71.2' y2='79.1'/><line x1='40.0' y1='63.8' x2='28.8' y2='79.1'/><line x1='33.8' y1='44.7' x2='15.8' y2='38.9'/></g><circle cx='50' cy='50' r='48' fill='none' stroke='%23161616' stroke-width='2'/></svg>") center / 100% no-repeat; animation: oog-bal 1.6s 1.15s both; }
+      #opening .o-oog.r::before { animation-delay: 1.27s; }
+      @keyframes oog-bal { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
       /* De ij begint even groot als de andere letters en krimpt zodra de ogen erop vallen. */
       @keyframes ijk-krimp { from { font-size: 1em; gap: 0; margin: 0; } }
       @keyframes oog-glans { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
