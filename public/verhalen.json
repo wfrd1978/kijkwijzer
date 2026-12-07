@@ -1,6 +1,222 @@
 {
-  "gemaakt": "2026-12-07T06:48",
+  "gemaakt": "2026-12-07T23:48",
   "verhalen": [
+    {
+      "id": "2026-12-07-minister-wil-praten-over-duels-zonder-uitfans",
+      "datum": "2026-12-07",
+      "tijd": "23:48",
+      "sport": "voetbal",
+      "titel": "Minister en 'voetbalburgemeester' willen grens trekken na vuurwerkincidenten",
+      "intro": "Na het vuurwerk bij de Friese derby en bij Go Ahead Eagles-FC Twente zet minister Van Weel van Justitie wedstrijden zonder uitsupporters op tafel. SC Cambuur neemt zondag zelf al geen fans mee naar Ajax.",
+      "artikel": [
+        "Minister David van Weel van Justitie en Veiligheid reageerde maandag fel op het weekend, waarin de Friese derby tussen Heerenveen en Cambuur en het Overijsselse duel tussen Go Ahead Eagles en FC Twente door vuurwerk werden stilgelegd. Volgens hem rijst steeds nadrukkelijker de vraag of uitsupporters nog wel welkom kunnen zijn. \"De situatie van afgelopen weekeinde vereist dat we hier een grens moeten trekken\", zei hij. Hij wil er snel over praten met burgemeesters, politie, Openbaar Ministerie en de clubs.",
+        "Ook Paul Depla, burgemeester van Breda en voorzitter van de commissie die over competitieplanning en openbare orde gaat, vindt dat de daders voorlopig niet in een stadion thuishoren. Beiden steunen wel de keuze van de burgemeester van Heerenveen om de derby om veiligheidsredenen te laten uitspelen, hoewel scheidsrechter Danny Makkelie het duel drie keer stillegde.",
+        "Cambuur trekt zelf ook een conclusie: de club neemt zondag geen supporters mee naar het uitduel met Ajax, om tijd te hebben de daders op te sporen en te straffen. Daarnaast deed de NS aangifte nadat supporters na de derby een intercity op station Heerenveen vernielden; de schade loopt volgens het spoorbedrijf in de tienduizenden euro's."
+      ],
+      "namen": [
+        "SC Cambuur",
+        "Heerenveen",
+        "Go Ahead Eagles",
+        "FC Twente",
+        "Ajax",
+        "David van Weel",
+        "Paul Depla"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642767"
+        },
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642738"
+        },
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642746"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/minister-van-justitie-stelt-uitfans-ter-discussie-moeten-hier-een-grens-trekken"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-feyenoord-zonder-hadj-moussa-naar-viking",
+      "datum": "2026-12-07",
+      "tijd": "23:48",
+      "sport": "voetbal",
+      "titel": "Feyenoord zonder Hadj Moussa naar Viking, Van Bronckhorst blijft rustig",
+      "intro": "Feyenoord speelt dinsdag om 18.45 uur in de Champions League bij Viking FK in Stavanger. De ploeg wacht al negen duels op een zege en mist uitblinker Anis Hadj Moussa.",
+      "artikel": [
+        "Na de pijnlijke nederlaag bij Willem II moet Feyenoord meteen door naar Noorwegen. Anis Hadj Moussa hield klachten over aan dat duel en bleef in Nederland om te herstellen; de club hoopt hem zondag tegen FC Groningen terug te hebben. Gjivai Zechiël, die geblesseerd uitviel in De Klassieker, trainde maandag weer volledig mee en is wel inzetbaar.",
+        "Trainer Giovanni van Bronckhorst gaat naar eigen zeggen niets drastisch veranderen. Hij vertelde dat hij zondag even voor zijn eigen prijzenkast was gaan staan: \"Ze geven kracht om weer door te gaan.\" Over het gemis van Hadj Moussa wees hij erop dat ook Nacho Ferri en Luciano Valente regelmatig scoren.",
+        "Viking speelt op kunstgras, een ondergrond waarop Feyenoord vooraf niet heeft getraind. Volgens Van Bronckhorst is dat geen probleem, omdat de meeste spelers erop zijn opgeleid. Doelman Florian Kastenmeier zei dat Feyenoord de laatste weken vooral pech had met het benutten van kansen, maar noemde Viking door de recente resultaten wel de favoriet."
+      ],
+      "namen": [
+        "Feyenoord",
+        "Viking FK",
+        "Giovanni van Bronckhorst",
+        "Anis Hadj Moussa",
+        "Gjivai Zechiël",
+        "Florian Kastenmeier"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642772"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/van-bronckhorst-over-gemis-hadj-moussa-nacho-staat-op-hetzelfde-aantal"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/kastenmeier-mist-beetje-geluk-bij-feyenoord-en-schuift-favorietenrol-naar-viking"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-oranjevrouwen-in-pot-twee-wk-loting",
+      "datum": "2026-12-07",
+      "tijd": "23:48",
+      "sport": "voetbal",
+      "titel": "Oranjevrouwen in pot twee bij WK-loting en zeker van een topland",
+      "intro": "Oranje staat negende op de nieuwe FIFA-ranglijst, maar valt daarmee net buiten pot één voor de WK-loting van vrijdag. In de groepsfase wacht dus sowieso een van de acht beste landen.",
+      "artikel": [
+        "De FIFA maakte maandag de nieuwe wereldranglijst bekend, waarop Nederland twee plekken steeg naar de negende plaats. Voor pot één is dat net te weinig: daarin zitten Spanje, Engeland, Duitsland, de Verenigde Staten, Japan, Frankrijk, Canada en gastland Brazilië.",
+        "De ploeg van bondscoach Arjan Veurink plaatste zich zaterdag voor het toernooi door in de beslissende play-offs Slovenië te verslaan. Drie WK-plaatsen worden nog vergeven via intercontinentale play-offs eind februari en begin maart; die landen gaan automatisch in pot vier.",
+        "De loting is vrijdag rond 17.30 uur. Het WK in Brazilië begint op 24 juni en de finale is op 25 juli in het Maracanã in Rio de Janeiro."
+      ],
+      "namen": [
+        "Oranje",
+        "Arjan Veurink"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642699"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-sevilla-wint-met-6-1-van-malaga",
+      "datum": "2026-12-07",
+      "tijd": "23:48",
+      "sport": "voetbal",
+      "titel": "Ook Sevilla scoort zes keer: 6-1 tegen hekkensluiter Málaga",
+      "intro": "Een dag na de 5-6 van Real Betis bij Atlético Madrid won ook stadgenoot Sevilla ruim: Málaga ging met 6-1 onderuit in het Ramón Sánchez Pizjuán.",
+      "artikel": [
+        "Rubén Vargas zette Sevilla na acht minuten op voorsprong, maar een eigen doelpunt van Kike Salas maakte het snel weer gelijk. Daarna liep de thuisploeg uit via Gabriel Suazo, Youssouf Fofana, opnieuw Vargas, Peque Fernández en Isaac Romero.",
+        "Volgens Voetbal International maakte Sevilla voor het eerst sinds het seizoen 2016/17 weer zes doelpunten in een competitieduel. Samen kwamen de twee clubs uit Sevilla in één speelronde op twaalf treffers, net als in het seizoen 1934/35.",
+        "Sevilla staat na de zege vijfde met 25 punten, vijf minder dan Betis. Málaga blijft met vijf punten laatste in LaLiga. Barcelona gaat aan kop met 45 punten, voor Real Madrid (37) en Atlético (34)."
+      ],
+      "namen": [
+        "Sevilla",
+        "Málaga",
+        "Real Betis",
+        "Rubén Vargas"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/sevilla-volgt-voorbeeld-real-betis-na-historische-avond-in-madrid"
+        },
+        {
+          "naam": "ESPN",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401882778/malaga-sevilla"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-fa-cup-loting-man-utd-naar-chelsea",
+      "datum": "2026-12-07",
+      "tijd": "23:48",
+      "sport": "voetbal",
+      "titel": "FA Cup: Manchester United loot Chelsea, Pochettino terug op Stamford Bridge",
+      "intro": "In de derde ronde van de FA Cup gaat Manchester United naar Chelsea. Voor de nieuwe United-manager Mauricio Pochettino is het een weerzien met zijn oude club.",
+      "artikel": [
+        "Pochettino was in 2023/24 één seizoen manager van Chelsea en vertrok in mei 2024. Sinds eind vorige maand leidt hij Manchester United. Het duel is een van zes ontmoetingen tussen twee Premier League-clubs in deze ronde.",
+        "Titelhouder Manchester City moet naar Exeter City uit League Two, Arsenal reist af naar Bradford City en Liverpool speelt bij Nottingham Forest. Tottenham Hotspur gaat naar Mansfield Town, Newcastle United naar Blackburn Rovers en Sunderland ontvangt streekgenoot Middlesbrough.",
+        "De wedstrijden worden gespeeld rond het weekend van 9 januari."
+      ],
+      "namen": [
+        "Manchester United",
+        "Chelsea",
+        "Mauricio Pochettino",
+        "Manchester City",
+        "Arsenal",
+        "Liverpool"
+      ],
+      "bronnen": [
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/cm792j5y2vdvo"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/fa-cup-loting-brengt-pochettino-met-manchester-united-terug-op-stamford-bridge"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-decathlon-kooij-tour-naesen-stopt",
+      "datum": "2026-12-07",
+      "tijd": "23:48",
+      "sport": "wielrennen",
+      "titel": "Kooij wil weer naar de Tour, Naesen stopt na 2027 en Seixas twijfelt",
+      "intro": "Bij de ploegpresentatie van Decathlon-CMA CGM sprak Olav Kooij de wens uit opnieuw de Tour te rijden. Ploeggenoot Oliver Naesen maakte bekend dat 2027 zijn laatste seizoen wordt.",
+      "artikel": [
+        "Olav Kooij (25) won dit jaar, ondanks maanden aan de kant door een virus, zeven koersen, waaronder de eerste massasprint van de Tour. \"Ik wil mijn beste niveau halen en het liefst weer winnen in de Tour\", zei hij. Zijn precieze programma voor 2027 ligt nog niet vast.",
+        "De twintigjarige Fransman Paul Seixas maakt van het WK op de weg in Frankrijk (wegrit op 29 augustus) zijn grootste doel. Of hij de Giro of de Tour rijdt, laat hij nog open. Zijn contract loopt na 2027 af en hij bevestigde dat hij gesprekken voert; UAE en Visma-Lease a Bike toonden al belangstelling.",
+        "De Belg Oliver Naesen (36) begint aan zijn dertiende en laatste profseizoen. \"Het is met een grote glimlach\", zei hij. Daarna hoopt hij ploegleider te worden. Over Seixas zei Naesen dat de ploeg elk bod financieel kan evenaren, maar dat de keuze bij de renner zelf ligt."
+      ],
+      "namen": [
+        "Olav Kooij",
+        "Paul Seixas",
+        "Oliver Naesen",
+        "Decathlon-CMA CGM"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642748"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/07/oliver-naesen-zwaait-na-komend-wielerseizoen-af-en-wil-ploegleider-worden-het-is-met-een-grote-glimlach~1796644734562/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-fury-joshua-fightweek-cardiff",
+      "datum": "2026-12-07",
+      "tijd": "23:48",
+      "sport": "vechtsport",
+      "titel": "Fightweek in Cardiff: Fury en Joshua treffen elkaar eindelijk",
+      "intro": "Tyson Fury en Anthony Joshua staan in de nacht van vrijdag op zaterdag tegenover elkaar in het Principality Stadium in Cardiff. De ringwalks zijn rond 02.00 uur Nederlandse tijd.",
+      "artikel": [
+        "Ruim tien jaar werd over het duel tussen de twee Britse zwaargewichten gepraat, nu komt het er echt van. Fury (38) staat op 36 zeges, twee nederlagen en één gelijkspel; Joshua (37) won 30 van zijn 34 partijen, 27 keer door knock-out. Er staat een WBA-titel in het zwaargewicht op het spel.",
+        "In Cardiff worden 70.000 tot 80.000 toeschouwers verwacht. De avond begint vrijdag; de hoofdpartij is pas rond 01.00 uur Britse tijd, zodat er in de Verenigde Staten op een gunstig tijdstip gekeken kan worden. Wereldwijd is het gevecht te zien op Netflix. Woensdag is de laatste persconferentie, donderdag de weging.",
+        "Ook in aanloop naar de partij is er strijd: Joshua's promotor Eddie Hearn stelde voor dat de twee met een stootkrachtmachine bepalen wie als laatste de ring in loopt. Het kamp van Fury noemde dat idee belachelijk. Op dezelfde avond bokst onder meer Deontay Wilder tegen Martin Bakole."
+      ],
+      "namen": [
+        "Tyson Fury",
+        "Anthony Joshua",
+        "Deontay Wilder",
+        "Martin Bakole"
+      ],
+      "bronnen": [
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/boxing/articles/c83vg55exrgxo"
+        },
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/boxing/articles/ck0jxv7p5z50o"
+        }
+      ]
+    },
     {
       "id": "2026-12-07-atletico-verliest-van-betis-real-gelijk",
       "datum": "2026-12-07",
