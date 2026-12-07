@@ -1,6 +1,199 @@
 {
-  "gemaakt": "2026-12-06T23:46",
+  "gemaakt": "2026-12-07T06:48",
   "verhalen": [
+    {
+      "id": "2026-12-07-atletico-verliest-van-betis-real-gelijk",
+      "datum": "2026-12-07",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "Atlético verliest gekke wedstrijd van Betis (5-6), Real Madrid blijft steken in Bilbao",
+      "intro": "Atlético Madrid, woensdag de tegenstander van PSV, verloor thuis een wedstrijd met elf doelpunten van Real Betis. Real Madrid speelde met tien man gelijk bij Athletic Bilbao, waardoor Barcelona verder uitloopt.",
+      "artikel": [
+        "In het Metropolitano leek Atlético via Marc Pubill en Giuliano Simeone op een rustige avond af te stevenen. Tussen de 39ste en 55ste minuut sloeg Betis echter vier keer toe, via Isco, Abde Ezzalzouli, Cucho Hernández en Nelson Deossa. Álex Baena en Jonathan David brachten de stand weer gelijk, en Álex Grimaldo zette Atlético op 5-4 met een strafschop die hij na een eerste misser over mocht nemen.",
+        "Daarna was het nog niet klaar. Oud-AZ-spits Troy Parrott rolde vijf minuten voor tijd de 5-5 binnen, en in de negen minuten blessuretijd schoof Abde Ezzalzouli de bal langs Jan Oblak: 5-6. Atlético blijft derde, maar staat volgens de NOS nu elf punten achter koploper Barcelona.",
+        "Real Madrid moest in Bilbao al vroeg met tien man verder, na een rode kaart voor Aurélien Tchouaméni, die zijn voet hard op de enkel van een tegenstander zette. Aymeric Laporte kopte Athletic kort na rust op voorsprong, maar Dean Huijsen tikte vijf minuten later de gelijkmaker binnen. Denzel Dumfries viel in; invaller Kylian Mbappé miste in de slotfase een grote kans. Barcelona heeft nu acht punten meer dan Real."
+      ],
+      "namen": [
+        "Atlético Madrid",
+        "Real Betis",
+        "Real Madrid",
+        "Athletic Bilbao",
+        "FC Barcelona",
+        "Troy Parrott",
+        "Dean Huijsen",
+        "Denzel Dumfries",
+        "PSV"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642615"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/vijf-goals-niet-genoeg-voor-atletico-in-knotsgekke-generale-voor-psv-uit"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/spa/laliga-ea-sports/2026-2027/regulier/15/atletico-madrid-real-betis-oortjetrek-was-niet-eens-strafste-moment-atletico-verliest-waanzinnige-rollercoastermatch-met-11-goals-van-real-betis~1788774973798/"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/spa/laliga-ea-sports/2026-2027/regulier/15/athletic-bilbao-real-madrid-smerige-ingreep-van-tchouameni-luidt-opnieuw-puntenverlies-in-tienkoppig-real-madrid-beleeft-snertdag-in-bilbao~1788774913849/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-mijnans-blessure-valt-mee",
+      "datum": "2026-12-07",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "Blessure Mijnans valt mee, maar PSV moet het tot januari zonder topscorer doen",
+      "intro": "Sven Mijnans is in januari weer terug op de training van PSV. Tot die tijd mist hij vier wedstrijden, onder meer het Champions League-duel met Atlético Madrid van woensdag.",
+      "artikel": [
+        "Mijnans maakte zaterdag in Alkmaar na negen minuten de 0-1 tegen zijn oude club AZ, maar moest even later in tranen naar de kant. PSV vreesde voor iets ernstigs, maar de schade valt mee. Om wat voor blessure het gaat, maakt de club uit privacyoverwegingen niet bekend. \"Op het moment dat het gebeurde, vreesden we even voor een serieuze blessure\", zei Mijnans, die de uitslag van het onderzoek een opluchting noemt.",
+        "De middenvelder mist de duels met Atlético Madrid, Telstar, Vitesse in de KNVB Beker en PEC Zwolle. Hij is met tien doelpunten de clubtopscorer in de Eredivisie. Volgens de NOS lukte dat bij PSV niemand meer zo snel sinds Hirving Lozano.",
+        "Zijn uitval dwingt trainer Peter Bosz tot aanpassingen. PSV speelt al sinds vorig seizoen zonder echte diepe spits, met twee aanvallende middenvelders die om beurten voorin opduiken. Nu wordt de Amerikaan Ricardo Pepi, net terug van een blessure, weer de eerste keus in de punt. Bosz heeft er vertrouwen in, maar de ploeg zal haar spel op een klassieke nummer 9 moeten afstemmen. PSV gaat de laatste weken voor de winterstop in als koploper, met nog alleen Ajax in de buurt."
+      ],
+      "namen": [
+        "PSV",
+        "Sven Mijnans",
+        "Ricardo Pepi",
+        "Peter Bosz",
+        "Atlético Madrid",
+        "AZ"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642639"
+        },
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642656"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/opluchting-bij-psv-blessure-mijnans-valt-mee"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-milan-wint-door-omhaal-jashari",
+      "datum": "2026-12-07",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "Omhaal Jashari helpt Milan langs Parma, Juventus met Koopmeiners ruim langs Udinese",
+      "intro": "AC Milan won zondag met 1-0 van Parma dankzij een omhaal van invaller Ardon Jashari. Omdat de andere topclubs punten morsten, sluit Milan weer aan bij de top.",
+      "artikel": [
+        "Milan kreeg tegen laagvlieger Parma lang geen bal tussen de palen. Pas in de 83ste minuut viel het doelpunt: een mislukte voorzet van Alphadjo Cissé bleef in de lucht hangen en Jashari, die was ingevallen voor de geblesseerde Adrien Rabiot, haalde met een omhaal uit. Parma-doelman Giovanni Daffara zat er volgens Sporza nog aan, maar kon de bal niet houden. Voor de Zwitser, oud-speler van Club Brugge, was het een welkom moment na een moeizame start in Italië.",
+        "Lazio, AS Roma, Internazionale en Como lieten dit weekend allemaal punten liggen. Milan heeft nu evenveel punten als Roma en Inter; koploper Lazio staat drie punten hoger.",
+        "Juventus herstelde zich van de 3-0 nederlaag bij Como van vorige week. Tegen Udinese, met Jurgen Ekkelenkamp de hele wedstrijd in de ploeg, opende Christian Kabasele met een eigen doelpunt de score. Daarna scoorden ook Nick Woltemade, Kerem Alajbegovic en Jérémie Boga. Teun Koopmeiners speelde 83 minuten mee. Juventus is zevende, net onder de Europese plaatsen."
+      ],
+      "namen": [
+        "AC Milan",
+        "Parma",
+        "Ardon Jashari",
+        "Juventus",
+        "Udinese",
+        "Teun Koopmeiners",
+        "Jurgen Ekkelenkamp"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/ac-milan-uitzondering-onder-de-topclubs-koopmeiners-kijkt-met-juve-weer-omhoog"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/ita/serie-a-enilive/2026-2027/regulier/14/ac-milan-parma-wat-een-moment-voor-ardon-jashari-ex-club-speler-knalt-ac-milan-met-omhaal-in-slotminuten-naar-zege-tegen-parma~1784286913847/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-dortmund-wint-revierderby",
+      "datum": "2026-12-07",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "Dortmund met Veerman wint Revierderby, Schalke scoort thuis nog altijd niet",
+      "intro": "Borussia Dortmund won zondag met 0-1 bij Schalke 04 en is weer koploper van de Bundesliga. Joey Veerman speelde de hele wedstrijd.",
+      "artikel": [
+        "Serhou Guirassy maakte in de negentiende minuut het enige doelpunt. Daarna was vooral doelman Gregor Kobel de man van de middag: op zijn verjaardag hield hij Schalke met een reeks reddingen van het scoren af. Ook invaller Edin Dzeko kwam niet langs hem. Voor Veerman was het zijn eerste derby als speler van Dortmund.",
+        "Voor promovendus Schalke werd het een pijnlijk record. De club scoorde in geen van zijn eerste zes thuiswedstrijden in de Bundesliga. Trainer Miron Muslic wees op de kansen in de tweede helft, maar zei ook: \"Adil Aouchiche is onze topscorer met twee doelpunten en we zijn bijna halverwege december. Dan weet je wel wat het probleem is.\" Hij hoopt in de winter op aanvallende versterkingen.",
+        "Dortmund heeft na twaalf wedstrijden één punt meer dan Bayern München. Schalke speelt over twee weken thuis tegen hekkensluiter Borussia Mönchengladbach."
+      ],
+      "namen": [
+        "Borussia Dortmund",
+        "Schalke 04",
+        "Joey Veerman",
+        "Gregor Kobel",
+        "Serhou Guirassy",
+        "Bayern München"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/dortmund-dankt-tovenarij-van-uitblinker-in-revierderby-negatief-record-schalke"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/schalke-blijft-droogstaan-muslic-bijt-van-zich-af-richting-eigen-aanhang"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-van-schip-stopt-havik-leitao-winnen-rotterdam",
+      "datum": "2026-12-07",
+      "tijd": "06:48",
+      "sport": "wielrennen",
+      "titel": "Van Schip neemt afscheid in Rotterdam, Havik en Leitão winnen de Zesdaagse",
+      "intro": "De loopbaan van baanrenner Jan-Willem van Schip zit erop. Zijn laatste wedstrijd was de Zesdaagse van Rotterdam, die werd gewonnen door Yoeri Havik en de Portugees Iúri Leitão.",
+      "artikel": [
+        "De 32-jarige Van Schip, twee keer wereldkampioen, maakte in het najaar al bekend dat hij na de Zesdaagse in Ahoy zou stoppen. In de strijd om de eindzege speelde hij geen rol. Voor Havik is het zijn vierde zege in Rotterdam: eerder won hij met Wim Stroetinga (2020), Niki Terpstra (2022) en Van Schip zelf (2023).",
+        "Van Schip werd op de wielerbaan uitgebreid gehuldigd. De andere renners vormden een erehaag en op het grote scherm waren boodschappen van familie, vrienden en collega's te zien. Annemiek van Vleuten vertelde dat hij altijd een van de eersten was die een berichtje stuurde als zij weer eens geblesseerd was.",
+        "Havik en Van Schip werden samen Europees kampioen (2021) en wereldkampioen koppelkoers (2023). Van Schip stond ook bekend om zijn eigenzinnige sturen en fietsopstellingen, die geregeld door de wielerbond UCI werden afgekeurd, en om spraakmakende diskwalificaties."
+      ],
+      "namen": [
+        "Jan-Willem van Schip",
+        "Yoeri Havik",
+        "Iúri Leitão",
+        "Annemiek van Vleuten"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2642622"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/10/07/eigenzinnige-jan-willem-van-schip-hangt-na-zesdaagse-van-rotterdam-koersschoenen-aan-de-haak~1791365159584/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-vanthourenhout-wint-ruddervoorde",
+      "datum": "2026-12-07",
+      "tijd": "06:48",
+      "sport": "veldrijden",
+      "titel": "Vanthourenhout wint weer, nu in Ruddervoorde",
+      "intro": "Michael Vanthourenhout heeft de Superprestige-cross van Ruddervoorde gewonnen. Het was zijn eerste zege sinds eind oktober.",
+      "artikel": [
+        "Veel toprenners zaten op trainingskamp in Spanje, maar Vanthourenhout koos voor de cross in eigen streek. Lange tijd reed hij vooraan met Joran Wyseure en de verrassend sterke Zwitser Kevin Kuhn. In de laatste ronde kwam Wyseure stil te staan, nadat hij eerder veel werk had gedaan om een gat te dichten.",
+        "Kuhn probeerde Vanthourenhout nog los te rijden, maar na een mindere bocht ging de Belg hem voorbij en was het snel beslist. Over de golven van het wasbord en door het zand liep hij verder uit. Kuhn werd tweede, Wyseure derde.",
+        "Voor Vanthourenhout is het de vijfde zege van het seizoen en de tweede op rij in Ruddervoorde. Hij won niet meer sinds de opening van de Superprestige in Overijse. De drukke kerstperiode in het veldrijden komt eraan."
+      ],
+      "namen": [
+        "Michael Vanthourenhout",
+        "Kevin Kuhn",
+        "Joran Wyseure"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/veldrijden/superprestige/2026/ruddervoorde-michael-vanthourenhout-maakt-in-ruddervoorde-einde-aan-de-droogte-met-zijn-eerste-zege-in-ruim-een-maand~1789391580312/"
+        }
+      ]
+    },
     {
       "id": "2026-12-06-verstappen-wint-abu-dhabi",
       "datum": "2026-12-06",
