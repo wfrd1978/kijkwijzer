@@ -1,6 +1,250 @@
 {
-  "gemaakt": "2026-12-08T06:46",
+  "gemaakt": "2026-12-08T23:46",
   "verhalen": [
+    {
+      "id": "2026-12-08-feyenoord-verliest-bij-viking",
+      "datum": "2026-12-08",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Feyenoord verliest ook bij Viking: tien duels zonder zege",
+      "intro": "Feyenoord heeft in de Champions League met 3-2 verloren bij Viking in Stavanger. Het is de tiende wedstrijd op rij zonder overwinning, voor het eerst in de clubgeschiedenis.",
+      "artikel": [
+        "Het begin was rampzalig. Na twaalf minuten verloor de 19-jarige verdediger Thijs Kraaijeveld de bal in de opbouw, waarna Kristoffer Askildsen de 1-0 maakte. Kort daarna liep topscorer Peter Christiansen uit de rug van Kraaijeveld en schoot de 2-0 binnen. Givairo Read deed snel iets terug met een schot in de korte hoek, maar trainer Giovanni van Bronckhorst haalde Kraaijeveld toch al na 25 minuten naar de kant.",
+        "Daarna kreeg Feyenoord weinig meer tegen en zocht het de gelijkmaker, maar uit een vrije trap kopte Gianni Stensness in de 77ste minuut de 3-1 binnen. Luciano Valente maakte het in de slotfase nog spannend. Diep in de blessuretijd leek invaller Gaoussou Diarra de 3-3 te maken, maar de VAR keurde de treffer af wegens hands. Opvallend: de 17-jarige Jerayno Schaken stond in de basis en werd de op één na jongste basisspeler ooit in de Champions League voor een Nederlandse club.",
+        "\"Voor elke wedstrijd hameren we erop dat we scherp moeten beginnen, maar dan gebeurt het toch. Dat is onacceptabel\", zei aanvoerder Valente. Van Bronckhorst noemde zichzelf een vechter en denkt niet aan opstappen. Met één zege uit zes duels staat Feyenoord op de 32ste plaats. Doorgaan wordt heel moeilijk: in januari volgen nog Galatasaray (uit) en RB Leipzig (thuis)."
+      ],
+      "namen": [
+        "Feyenoord",
+        "Viking FK",
+        "Giovanni van Bronckhorst",
+        "Thijs Kraaijeveld",
+        "Jerayno Schaken",
+        "Luciano Valente",
+        "Givairo Read"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642938"
+        },
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642945"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/feyenoord-na-rampzalige-start-strijdend-ten-onder-tegen-viking"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/eur/uefa-champions-league/2026-2027/leaguefase/06/viking-fk-feyenoord-feyenoord-zet-historisch-slechte-reeks-op-10-wedstrijden-zonder-zege-na-nederlaag-tegen-viking~1781707149578/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-raphinha-beslist-barcelona-city",
+      "datum": "2026-12-08",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Raphinha beslist topduel: Barcelona wint van Manchester City",
+      "intro": "Barcelona heeft in Camp Nou met 2-1 gewonnen van Manchester City en gaat voorlopig aan kop in de Champions League. Raphinha maakte het winnende doelpunt.",
+      "artikel": [
+        "Barcelona miste Lamine Yamal, Pedri en Frenkie de Jong, en speelde met Rodri, Dani Olmo en Fermín López op het middenveld. Na ruim een half uur gaf Anthony Gordon na een aanval via Raphinha en Karim Adeyemi een voorzet die via de vingers van keeper Gianluigi Donnarumma bij Fermín López kwam. Die kopte de 1-0 binnen.",
+        "Barcelona was de betere ploeg, maar City kwam een kwartier voor tijd toch langszij. Erling Haaland kopte bij de tweede paal raak, zijn 63ste doelpunt in 63 duels in de Champions League. Kort daarna rondde Raphinha een mooie aanval via Adeyemi en Olmo af in de verre hoek: 2-1, zijn vijfde treffer in dit toernooi. In de blessuretijd kopte City-verdediger Abdoekodir Choesanov nog op de paal.",
+        "Voor Barcelona was het de negende zege op rij in alle competities. De Catalanen staan in elk geval tot woensdag boven Real Madrid, dat dan bij Arsenal speelt. Manchester City staat voorlopig tiende; blijft dat zo, dan moet het na acht speelronden de tussenronde in."
+      ],
+      "namen": [
+        "FC Barcelona",
+        "Manchester City",
+        "Raphinha",
+        "Erling Haaland",
+        "Fermín López",
+        "Anthony Gordon"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642950"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/uitblinkende-raphinha-bezorgt-barcelona-koppositie-na-cl-kraker-met-city"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/eur/uefa-champions-league/2026-2027/leaguefase/06/fc-barcelona-manchester-city-roze-yamal-zag-dat-het-goed-was-barcelona-wint-dankzij-raphinha-eerste-prestigeduel-met-man-city-sinds-2016~1781707088947/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-bayern-verliest-van-slavia-psg-gelijk",
+      "datum": "2026-12-08",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Bayern krijgt er vijf tegen van Slavia Praag, PSG redt punt bij Villa",
+      "intro": "Bayern München heeft thuis met 3-5 verloren van Slavia Praag, de tweede Europese nederlaag op rij. Paris Saint-Germain speelde in Birmingham 1-1 tegen Aston Villa.",
+      "artikel": [
+        "Bayern miste onder meer Harry Kane, Jamal Musiala en Manuel Neuer. Linksback Hiroki Ito zette de ploeg van Vincent Kompany vroeg op voorsprong, maar daarna nam Slavia het over. David Jurásek scoorde twee keer en gaf twee assists, de 20-jarige Pool Oskar Kubiak kopte en schoof ook twee keer raak. Lennart Karl en Michael Olise brachten Bayern nog terug tot 3-4, maar na balverlies van Kim Min-jae maakte de 19-jarige Mubarak Suleiman de 3-5.",
+        "Het is pas de derde keer dat Bayern in de Champions League vijf doelpunten tegenkrijgt. Met acht punten uit zes duels staat de Duitse kampioen voorlopig zestiende; de eerste acht gaan rechtstreeks door, de nummers 9 tot en met 24 spelen een tussenronde.",
+        "Bij Aston Villa stond Ian Maatsen in de basis. Leon Goretzka schoot Villa in de eerste helft op voorsprong, waarna doelpunten van Ferran Torres en Nicolas Jackson werden afgekeurd voor buitenspel. In de 89ste minuut kopte Willian Pacho op aangeven van Vitinha de gelijkmaker binnen. PSG staat voorlopig derde."
+      ],
+      "namen": [
+        "Bayern München",
+        "Slavia Praag",
+        "Vincent Kompany",
+        "David Jurásek",
+        "Paris Saint-Germain",
+        "Aston Villa",
+        "Ian Maatsen"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642952"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/gehavend-bayern-houdt-open-huis-tegen-slavia-praag-psg-ontsnapt"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/eur/uefa-champions-league/2026-2027/leaguefase/06/bayern-munchen-slavia-praag-nu-is-het-echt-crisis-voor-kompany-bayern-munchen-slikt-5-goals-tegen-slavia-praag-en-verliest-opnieuw-in-europa~1788020226163/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-nederlanders-champions-league-dinsdag",
+      "datum": "2026-12-08",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Assists van Zirkzee en Lang, afgekeurde goal Malen",
+      "intro": "Ook bij andere Champions League-duels waren Nederlanders betrokken. Napoli won dankzij een assist van Noa Lang, Manchester United speelde gelijk en AS Roma kwam niet tot scoren.",
+      "artikel": [
+        "Manchester United, met Matthijs de Ligt centraal achterin, kwam tegen RB Leipzig op voorsprong nadat Joshua Zirkzee goed wegdraaide en Mason Mount de bal gaf: 1-0. Na rust maakte Ridle Baku de verdiende gelijkmaker. Het bleef 1-1, waardoor United de tweede zege onder trainer Mauricio Pochettino liet liggen.",
+        "Bij Napoli stonden Noa Lang en Sam Beukema in de basis tegen Club Brugge, de oude club van Lang. Hij gaf de assist op de 1-0 van Rasmus Højlund. Nicolò Tresoldi maakte gelijk, maar in de slotfase benutte Kevin De Bruyne een strafschop: 2-1.",
+        "Donyell Malen dacht AS Roma vlak voor rust op voorsprong te zetten tegen Sporting, maar stond buitenspel. Marten de Roon viel nog in; het werd 0-0. Bij AEK Athene tegen Galatasaray (3-3) ontstond na het laatste doelpunt een opstootje, waarbij Barış Alper Yılmaz rood kreeg. Hij mist daardoor het duel met Feyenoord in januari."
+      ],
+      "namen": [
+        "Joshua Zirkzee",
+        "Matthijs de Ligt",
+        "Manchester United",
+        "Noa Lang",
+        "Sam Beukema",
+        "Napoli",
+        "Donyell Malen",
+        "Marten de Roon",
+        "AS Roma",
+        "Galatasaray"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642952"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/man-united-verspeelt-tweede-zege-onder-pochettino-lang-van-waarde-voor-napoli"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/eur/uefa-champions-league/2026-2027/leaguefase/06/napoli-club-brugge-uitgerekend-de-bruyne-dient-club-brugge-zure-nederlaag-toe-pijnlijk-penaltymoment-laat-blauw-zwart-gefrustreerd-achter-in-napels~1788020284819/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-mclaren-protest-tijdstraf-norris",
+      "datum": "2026-12-08",
+      "tijd": "23:46",
+      "sport": "f1",
+      "titel": "McLaren vecht tijdstraf Norris aan, derde plek Red Bull nog niet zeker",
+      "intro": "McLaren heeft officieel een herziening aangevraagd van de tijdstraf die Lando Norris kreeg in Abu Dhabi. Daardoor is de derde plek van Red Bull bij de constructeurs nog niet definitief.",
+      "artikel": [
+        "Norris kreeg zondag in de seizoensfinale vijf seconden straf, omdat hij in een duel met George Russell een bocht afsneed en daar voordeel van had. Door die straf eindigde McLaren in het constructeurskampioenschap op de vierde plaats, één plek achter Red Bull Racing, het team van Max Verstappen. Het verschil in prijzengeld is volgens de NOS ongeveer tien miljoen euro.",
+        "McLaren stelt dat Norris van de baan moest omdat Russell hem te weinig ruimte gaf. Ook wijst het team erop dat Norris zijn plek in de slotronde even teruggaf aan Russell. De wedstrijdleiding zag dat niet als het vrijwillig afstaan van de positie. Red Bull vindt de straf juist duidelijk terecht.",
+        "Bij zo'n verzoek, het right of review, moet McLaren nieuw en relevant bewijs aanleveren dat de stewards nog niet hadden. Wordt de straf geschrapt, dan eindigen de tweede plek van Oscar Piastri en de vierde van Norris samen precies goed voor McLaren: één punt boven Red Bull."
+      ],
+      "namen": [
+        "McLaren",
+        "Lando Norris",
+        "Red Bull Racing",
+        "George Russell",
+        "Oscar Piastri",
+        "Max Verstappen"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642944"
+        },
+        {
+          "naam": "Motorsport.com",
+          "url": "https://nl.motorsport.com/f1/news/mclaren-vecht-uitslag-gp-abu-dhabi-aan-om-derde-plek-in-f1-stand-terug-te-krijgen/10881655/"
+        },
+        {
+          "naam": "Motorsport.com",
+          "url": "https://nl.motorsport.com/f1/news/red-bull-f1-straf-voor-lando-norris-in-gp-abu-dhabi-was-duidelijk/10881583/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-twente-mist-weghorst-van-rooij-adelgaard",
+      "datum": "2026-12-08",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "FC Twente dit jaar zonder Weghorst, Van Rooij en Adelgaard",
+      "intro": "FC Twente moet het de rest van 2026 doen zonder Wout Weghorst, Bart van Rooij en Aske Adelgaard. Alle drie zijn geblesseerd; hoe lang ze precies uitvallen, is nog niet bekend.",
+      "artikel": [
+        "De drie basisspelers werken in Nederland aan hun herstel en reizen niet mee naar Denemarken, waar Twente deze week in de Conference League tegen Aarhus GF speelt. Ze missen ook het laatste groepsduel met Kairat Almaty en kort daarna de topper tegen Feyenoord. Nader onderzoek moet uitwijzen wanneer ze terugkeren. Verdediger Ruud Nijstad raakte vorige week in het verloren bekerduel met Fortuna Sittard al geblesseerd en is waarschijnlijk maanden uitgeschakeld.",
+        "Ook kreeg Twente slecht nieuws van de UEFA: twee boetes van samen 73.000 euro voor het gedrag van supporters bij de uitwedstrijd tegen SC Freiburg. Voor vuurwerk moet de club 28.000 euro betalen, voor het gooien van bekers op het veld 45.000 euro. Daarmee komen de Europese boetes voor Twente dit seizoen op 120.000 euro."
+      ],
+      "namen": [
+        "FC Twente",
+        "Wout Weghorst",
+        "Bart van Rooij",
+        "Aske Adelgaard",
+        "Ruud Nijstad"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642886"
+        },
+        {
+          "naam": "FC Twente",
+          "url": "https://www.fctwente.nl/nieuws/fc-twente-zonder-van-rooij-adelgaard-en-weghorst-naar-denemarken"
+        },
+        {
+          "naam": "FC Twente",
+          "url": "https://www.fctwente.nl/nieuws/uefa-legt-fc-twente-boete-op-van-73-000"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-velzeboer-anoc-award",
+      "datum": "2026-12-08",
+      "tijd": "23:46",
+      "sport": "schaatsen",
+      "titel": "Velzeboer gekozen tot beste vrouwelijke sporter van de Winterspelen",
+      "intro": "Shorttrackster Xandra Velzeboer heeft in Hongkong de ANOC Award gekregen als beste vrouwelijke sporter van de Olympische Winterspelen van Milaan en Cortina.",
+      "artikel": [
+        "Velzeboer won in februari goud op zowel de 500 als de 1000 meter. Op de 500 meter verbeterde ze in de halve finale ook nog het wereldrecord, en op de 1000 meter versloeg ze verrassend de Canadese favoriete Courtney Sarault. Samen met het aflossingsgoud van Peking 2022 heeft ze nu drie olympische titels. \"Ik was op een missie. Ik ben blij dat het zo heeft uitgepakt\", zei ze bij de uitreiking.",
+        "De prijs wordt sinds 2014 uitgereikt door de ANOC, de wereldwijde koepel van 206 nationale olympische comités. Eerder wonnen Ireen Wüst (2014) en Sven Kramer (2022, voor zijn hele loopbaan) er een. Velzeboer is ook dit seizoen in vorm: op de World Tour is ze op de 500 meter nog ongeslagen. Ze is daarnaast genomineerd voor de verkiezing Sportvrouw van het Jaar."
+      ],
+      "namen": [
+        "Xandra Velzeboer",
+        "Courtney Sarault"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642881"
+        },
+        {
+          "naam": "KNSB",
+          "url": "https://www.knsb.nl/nieuws/xandra-velzeboer-ontvangt-prestigieuze-anoc-award-voor-prestaties-op-winterspelen/"
+        }
+      ]
+    },
     {
       "id": "2026-12-08-barcelona-city-zonder-pedri",
       "datum": "2026-12-08",
