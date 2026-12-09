@@ -1,6 +1,145 @@
 {
-  "gemaakt": "2026-12-08T23:46",
+  "gemaakt": "2026-12-09T06:47",
   "verhalen": [
+    {
+      "id": "2026-12-09-psv-moet-winnen-van-atletico",
+      "datum": "2026-12-09",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "PSV moet tegen Atlético eerste thuiszege in Champions League pakken",
+      "intro": "PSV ontvangt woensdagavond Atlético Madrid. Met vier punten uit vijf duels staat de ploeg van Peter Bosz onder de streep, dus winnen is bijna noodzakelijk.",
+      "artikel": [
+        "PSV won dit Champions League-seizoen alleen bij FC Porto (0-1). Thuis werd het gelijk tegen Shakhtar Donetsk en verloor de ploeg van Club Brugge, en uit ging het mis tegen RB Leipzig en Real Madrid. Daardoor is PSV voorlopig 31ste. De nummers 9 tot en met 24 gaan naar de tussenronde, de eerste acht rechtstreeks naar de achtste finales. Na vanavond volgen in januari nog Viking (uit) en VfB Stuttgart (thuis).",
+        "In Eindhoven gaat het vooral over de manier van spelen. Bosz zet met Kodai Sano een voetballende middenvelder op de controlerende plek, en PSV is in Europa een paar keer pijnlijk geraakt op de counter. Oud-Ajacied Lasse Schöne, die onder Bosz dezelfde rol had, neemt het voor de trainer op: \"Ik vind het niet naïef.\" Volgens hem lieten alle goede Europese campagnes van Nederlandse clubs de afgelopen tien jaar aanvallend voetbal zien.",
+        "De geblesseerde Sven Mijnans wordt naar verwachting vervangen door Ricardo Pepi. Atlético haalde in de Champions League nog geen punt buiten Madrid; aanvoerder Koke wil dat zijn ploeg vanaf de eerste minuut scherp is. PSV verloor alle zes eerdere duels met de Spanjaarden. De aftrap is om 21.00 uur, live op Ziggo Sport 1."
+      ],
+      "namen": [
+        "PSV",
+        "Atlético Madrid",
+        "Peter Bosz",
+        "Kodai Sano",
+        "Ricardo Pepi",
+        "Koke"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2642966"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/dit-is-het-speelschema-van-psv-in-de-champions-league"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/kijk-gratis-naar-champions-league-kraker-tussen-psv-en-atletico-madrid"
+        },
+        {
+          "naam": "Voetbalprimeur",
+          "url": "https://www.voetbalprimeur.nl/nieuws/2167954/de-vermoedelijke-opstelling-van-psv-tegen-atletico-madrid.html"
+        },
+        {
+          "naam": "Voetbalprimeur",
+          "url": "https://www.voetbalprimeur.nl/videos/2167968/koke-wil-afrekenen-met-slechte-reeks-atletico.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-arsenal-real-madrid-rice-contract",
+      "datum": "2026-12-09",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "Arsenal treft foutloos Real Madrid, Rice tekent bij tot 2031",
+      "intro": "Arsenal speelt woensdagavond in de Champions League tegen Real Madrid, de enige ploeg met vijf zeges uit vijf duels. Een dag eerder verlengde Declan Rice zijn contract.",
+      "artikel": [
+        "Real Madrid staat bovenaan in de Champions League met de maximale vijftien punten. Arsenal is al twintig Europese duels ongeslagen, maar trainer José Mourinho liet zich daar op de persconferentie niet door imponeren: volgens hem telt alleen dit seizoen. Of Kylian Mbappé kan spelen, is nog niet zeker. Hij miste een training, maar reisde wel mee naar Londen. \"Hij wil spelen en doet dat alleen niet als het niet kan\", zei Mourinho.",
+        "Arsenal kreeg dinsdag goed nieuws: middenvelder Declan Rice tekende een nieuw contract tot 2031, met een optie op nog een jaar. Zijn oude contract liep in 2028 af. De 27-jarige Engelsman kwam in 2023 voor ruim 100 miljoen pond over van West Ham en was vorig seizoen belangrijk bij het eerste Engelse kampioenschap van Arsenal in 22 jaar. De club hoopt ook snel de contracten van onder anderen Jurriën Timber en David Raya te verlengen."
+      ],
+      "namen": [
+        "Arsenal",
+        "Real Madrid",
+        "Declan Rice",
+        "José Mourinho",
+        "Kylian Mbappé",
+        "Jurriën Timber"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/real-madrid-trainer-mourinho-vecht-het-weer-uit-met-pers-alles-verbaast-jullie"
+        },
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/cmd71jwdjrnro"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-hadjar-snelste-bandentest-abu-dhabi",
+      "datum": "2026-12-09",
+      "tijd": "06:48",
+      "sport": "f1",
+      "titel": "Hadjar snelste in laatste F1-test, Verstappen sloeg over",
+      "intro": "Isack Hadjar reed in de bandentest na de seizoensfinale in Abu Dhabi de snelste tijd. Max Verstappen deed niet mee, Ferrari had een moeizame dag.",
+      "artikel": [
+        "Bij de traditionele test van één dag reed elk team met één auto op de banden van Pirelli voor 2027 en met een tweede auto voor een jonge coureur. Hadjar, die zaterdag nog op pole stond, klokte 1.24,870 en was daarmee bijna zes tienden sneller dan Lando Norris van McLaren. Mercedes-testrijder Fred Vesti werd derde, Red Bull-talent Ayumu Iwasa vierde.",
+        "Verstappen was de enige coureur van de vier topteams die niet reed. Op de vraag of hij wilde testen, zei hij volgens The Race kortweg \"absolutely not\". Bij Ferrari ging het mis: zowel Charles Leclerc als Lewis Hamilton viel stil met motorproblemen. Hamilton reed maar twintig ronden en eindigde als laatste op de tijdenlijst.",
+        "Voor de meeste teams draaide het om kennis van de nieuwe banden. Franco Colapinto van Alpine reed 117 ronden, bijna twee raceafstanden. \"Het is bijna alsof 2027 vandaag is begonnen\", zei hij. Daarmee zit het Formule 1-seizoen erop; de seizoenslancering van 2027 is in Milaan."
+      ],
+      "namen": [
+        "Isack Hadjar",
+        "Max Verstappen",
+        "Red Bull Racing",
+        "Ferrari",
+        "Lewis Hamilton",
+        "Charles Leclerc",
+        "Lando Norris"
+      ],
+      "bronnen": [
+        {
+          "naam": "The Race",
+          "url": "https://www.the-race.com/formula-1/what-happened-in-end-of-season-f1-2026-test/"
+        },
+        {
+          "naam": "Motorsport.com",
+          "url": "https://nl.motorsport.com/f1/news/red-bull-snelste-in-f1-bandentest-abu-dhabi-ferrari-geteisterd-door-motorproblemen/10881569/"
+        },
+        {
+          "naam": "Motorsport.com",
+          "url": "https://nl.motorsport.com/f1/news/formule-1-houdt-seizoenslancering-2027-in-milaan/10881584/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-wec-2027-ford-en-mclaren",
+      "datum": "2026-12-09",
+      "tijd": "06:48",
+      "sport": "motorsport",
+      "titel": "WEC 2027: 35 auto's, met Ford en McLaren in de topklasse",
+      "intro": "Het wereldkampioenschap endurance heeft de deelnemerslijst voor 2027 gepubliceerd. In de Hypercar-klasse komen Ford en McLaren erbij.",
+      "artikel": [
+        "Ford debuteert met de GT41 en McLaren met de MCL-HY. Beide merken wonnen in het verleden de 24 uur van Le Mans en kozen startnummers die naar die successen verwijzen. Ze nemen het op tegen kampioen Toyota, Ferrari met een flink vernieuwde auto, en Aston Martin, BMW, Cadillac en Genesis. Zo strijden acht grote merken om de titel in de topklasse.",
+        "Ook in de GT-klasse LMGT3 is het druk, met negen merken. Lexus vervangt de RC F door een nieuwe GR. In totaal staan er 35 auto's op de lijst, en Silverstone keert voor het eerst sinds 2019 terug op de kalender.",
+        "Het seizoen begint op 27 maart in Qatar. Daarna volgen Imola, Silverstone, Spa-Francorchamps, de 24 uur van Le Mans (12 en 13 juni), Interlagos, Austin en Fuji. De finale is op 6 november in Bahrein."
+      ],
+      "namen": [
+        "FIA World Endurance Championship",
+        "Ford",
+        "McLaren",
+        "Toyota Gazoo Racing",
+        "Ferrari"
+      ],
+      "bronnen": [
+        {
+          "naam": "FIA WEC",
+          "url": "https://www.fiawec.com/en/news/new-manufacturers-and-models-highlight-2027-fia-wec-entry-list/13993"
+        },
+        {
+          "naam": "Motorsport.com",
+          "url": "https://nl.motorsport.com/wec/news/wec-onthult-deelnemerslijst-met-35-autos-nu-ford-en-mclaren-naar-hypercar-komen/10881474/"
+        }
+      ]
+    },
     {
       "id": "2026-12-08-feyenoord-verliest-bij-viking",
       "datum": "2026-12-08",
