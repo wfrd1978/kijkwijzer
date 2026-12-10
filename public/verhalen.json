@@ -1,6 +1,151 @@
 {
-  "gemaakt": "2026-12-10T06:47",
+  "gemaakt": "2026-12-10T23:46",
   "verhalen": [
+    {
+      "id": "2026-12-10-nec-en-az-winnen-in-europa-league",
+      "datum": "2026-12-10",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "NEC en AZ winnen laat in de Europa League",
+      "intro": "NEC won in Armenië met 3-2 van Ararat-Armenia dankzij een treffer van Bryan Linssen vlak voor tijd. AZ versloeg Sturm Graz met tien man door een late kopbal van invaller Bendegúz Kovács: 1-0.",
+      "artikel": [
+        "NEC speelde in Jerevan bij vorst op een deels bevroren veld. De Armeense hekkensluiter kwam twee keer op voorsprong via de Braziliaan França, terwijl Noé Lebreton en invaller Kaj Sierhuis telkens gelijk maakten. Aanvoerder Tjaronn Chery moest na rust het veld verlaten nadat hij op een glad stuk was uitgegleden. Vlak voor het einde krulde de 36-jarige Linssen de bal in de bovenhoek, zijn vijfde goal in deze Europa League. Trainer Dick Schreuder en Linssen waren na afloop boos over de staat van het veld, dat ze gevaarlijk noemden.",
+        "Door de zege staat NEC vierde in de competitiefase. In de eredivisie is het beeld anders: daar staat de ploeg twaalfde.",
+        "AZ moest in de stromende regen in Alkmaar een groot deel van de tweede helft met tien man spelen, nadat Ro-Zangelo Daal een tweede gele kaart kreeg. Keeper Jari De Busser hield de ploeg in de wedstrijd, waarna invaller Kovács in de slotfase met zijn eerste doelpunt voor de club de winst binnenkopte. \"Ik ben de gelukkigste man van de avond\", zei hij.",
+        "AZ staat met twaalf punten zevende. In januari wachten nog Dinamo Zagreb en Benfica; de beste acht gaan direct naar de achtste finales, de nummers 9 tot en met 24 spelen een tussenronde. Trainer Leeroy Echteld is in de eredivisie wel twee duels geschorst, en directeur Merijn Zeeman kreeg een boete van 1000 euro voor hun gedrag tegenover de scheidsrechter na de wedstrijd tegen PSV."
+      ],
+      "namen": [
+        "NEC",
+        "AZ",
+        "Bryan Linssen",
+        "Bendegúz Kovács",
+        "Ro-Zangelo Daal",
+        "Leeroy Echteld",
+        "FC Ararat-Armenia",
+        "SK Sturm Graz"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS – NEC wint in Armenië",
+          "url": "https://nos.nl/l/2643234"
+        },
+        {
+          "naam": "NOS – AZ wint van Sturm Graz",
+          "url": "https://nos.nl/l/2643233"
+        },
+        {
+          "naam": "NOS – schorsing Echteld en boete Zeeman",
+          "url": "https://nos.nl/l/2643174"
+        },
+        {
+          "naam": "Voetbal International – NEC",
+          "url": "https://www.vi.nl/nieuws/topscorer-linssen-bezorgt-nec-uiterst-moeizame-zege-op-armeense-ijsbaan"
+        },
+        {
+          "naam": "Voetbal International – AZ",
+          "url": "https://www.vi.nl/nieuws/az-vecht-zich-ondanks-oliedomme-rode-kaart-daal-in-slotfase-langs-sturm-graz"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-ajax-en-twente-verliezen-wel-tussenronde",
+      "datum": "2026-12-10",
+      "tijd": "23:46",
+      "sport": "voetbal",
+      "titel": "Ajax en Twente verliezen, maar zeker van tussenronde Conference League",
+      "intro": "Ajax ging met 2-0 onderuit bij het Belgische Sint-Truiden en FC Twente verloor met 1-0 van AGF Aarhus. Beide clubs zijn toch zeker van minstens een tussenronde, maar zakten uit de top acht.",
+      "artikel": [
+        "Ajax begon op het kunstgras van Sint-Truiden met vijf andere spelers dan in de competitie tegen FC Utrecht. De thuisploeg, dertiende in België en voor het eerst sinds lang weer in Europa, kreeg de beste kansen. Vlak na rust zette spits Samed Bazdar STVV op voorsprong en vlak voor tijd maakte hij ook de 2-0. Een rode kaart voor de 17-jarige Abdellah Ouazane werd na tussenkomst van de VAR teruggedraaid: de scheidsrechter had hem verward met een ploeggenoot.",
+        "Het was de eerste nederlaag van Ajax sinds half oktober. De ploeg van Míchel blijft op negen punten en zakt van de vierde naar de tiende plaats. Volgende week is Getafe de laatste tegenstander in de competitiefase.",
+        "Twente, dat kampt met negen geblesseerden onder wie Wout Weghorst, verloor in Randers, waar Aarhus tijdelijk speelt. De 19-jarige invaller Frederik Emmery besliste het duel ruim twintig minuten voor tijd. Het was de vierde nederlaag van Twente in vijf wedstrijden. Met negen punten staat de ploeg van John van den Brom twaalfde.",
+        "Alleen de beste acht gaan direct door naar de achtste finales; de nummers 9 tot en met 24 spelen eerst een tussenronde."
+      ],
+      "namen": [
+        "Ajax",
+        "FC Twente",
+        "Sint-Truidense VV",
+        "AGF Aarhus",
+        "Samed Bazdar",
+        "Míchel",
+        "John van den Brom"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS – Ajax",
+          "url": "https://nos.nl/l/2643253"
+        },
+        {
+          "naam": "NOS – Twente",
+          "url": "https://nos.nl/l/2643254"
+        },
+        {
+          "naam": "Voetbal International – Ajax",
+          "url": "https://www.vi.nl/nieuws/inspiratieloos-ajax-blameert-zich-in-belgie-en-zakt-weg-uit-topacht"
+        },
+        {
+          "naam": "Voetbal International – Twente",
+          "url": "https://www.vi.nl/nieuws/pover-fc-twente-geeft-goede-uitgangspositie-uit-handen-in-denemarken"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/eur/uefa-conference-league/2026-2027/leaguefase/05/stvv-ajax-stvv-schrijft-mooiste-pagina-in-clubgeschiedenis-met-straffe-stunt-tegen-ajax-en-staat-mee-aan-leiding-in-conference-league~1781706309843/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-picnic-postnl-geen-worldtour-licentie",
+      "datum": "2026-12-10",
+      "tijd": "23:46",
+      "sport": "wielrennen",
+      "titel": "Picnic-PostNL krijgt geen WorldTour-licentie voor 2027",
+      "intro": "De Nederlandse wielerploeg Picnic-PostNL heeft te horen gekregen dat ze volgend jaar niet in de WorldTour mag rijden, het hoogste niveau. Dat melden de NOS en Cyclingnews; de UCI maakt het vrijdag officieel bekend.",
+      "artikel": [
+        "Volgens een bron binnen de ploeg werd het nieuws donderdag aan de ploeg gemeld. Volgens Cyclingnews, dat zich baseert op Velo, geldt het zowel voor de mannen- als de vrouwenploeg en zijn de renners al ingelicht. De ploeg zelf wil niet reageren zolang de UCI niets officieel heeft gecommuniceerd.",
+        "Er was al lang onzekerheid. Eind 2025 kreeg Picnic-PostNL als enige WorldTour-ploeg een licentie voor maar één jaar, en in oktober ontbrak de ploeg op de eerste lijst van complete aanvragen. Volgens Cyclingnews kon de ploeg niet voor een heel jaar salarissen garanderen. Sportief was het ook een zwaar jaar: de mannenploeg eindigde als 29e op de UCI-ranglijst. Daarnaast kwam de ploeg dit jaar in opspraak door berichten over een angstcultuur.",
+        "Wat er nu gebeurt, is onduidelijk. Mogelijk gaat de ploeg verder als ProTeam, een niveau lager, en moet ze dan op uitnodigingen hopen voor koersen als de Tour de France. Het kan ook zijn dat de ploeg helemaal geen proflicentie krijgt. Renners kunnen hun contract vaak openbreken als de ploeg haar status verliest, maar in december zijn er weinig plekken meer vrij."
+      ],
+      "namen": [
+        "Team Picnic PostNL"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2643257"
+        },
+        {
+          "naam": "Cyclingnews",
+          "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/picnic-postnl-teams-reportedly-denied-worldtour-licences-for-2027/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-wheatley-teambaas-aston-martin",
+      "datum": "2026-12-10",
+      "tijd": "23:46",
+      "sport": "f1",
+      "titel": "Jonathan Wheatley wordt teambaas van Aston Martin",
+      "intro": "Aston Martin heeft Jonathan Wheatley aangesteld als nieuwe teambaas. Hij begint op 1 januari en werkt daar weer samen met ontwerper Adrian Newey, net als vroeger bij Red Bull.",
+      "artikel": [
+        "Wheatley vertrok eerder dit jaar al na korte tijd als teambaas bij Audi. Bij Red Bull werkte hij bijna twintig jaar samen met Newey; hij groeide daar uit tot sportief directeur, terwijl Newey de kampioensauto's ontwierp.",
+        "Newey was eind vorig jaar tijdelijk zelf teambaas geworden. Door de komst van Wheatley kan hij zich weer helemaal richten op het technische werk. \"De aanstelling van Jonathan was het laatste stukje van de puzzel\", zei Newey.",
+        "Wheatley is de vierde teambaas van Aston Martin in vier jaar. Het team had een teleurstellend seizoen: met 7 punten werd het tiende en laatste bij de constructeurs. \"Het lijdt geen twijfel dat het team een moeilijke periode doormaakt\", erkende Wheatley, maar hij zegt veel vertrouwen te hebben in de mensen en de ambitie van de renstal."
+      ],
+      "namen": [
+        "Aston Martin",
+        "Jonathan Wheatley",
+        "Adrian Newey"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/10/succesduo-herenigd-jonathan-wheatley-wordt-bij-aston-martin-opnieuw-teambaas-naast-adrian-newey~1796921578725/"
+        },
+        {
+          "naam": "Motorsport.com",
+          "url": "https://nl.motorsport.com/f1/news/officieel-aston-martin-presenteert-jonathan-wheatley-als-nieuwe-f1-teambaas/10882062/"
+        }
+      ]
+    },
     {
       "id": "2026-12-10-porto-wint-op-anfield",
       "datum": "2026-12-10",
@@ -1806,141 +1951,6 @@
         {
           "naam": "NOS Sport (1.500 en 1.000 meter)",
           "url": "https://nos.nl/l/2642427"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-conijn-en-grevelt-winnen-in-thialf",
-      "datum": "2026-12-05",
-      "tijd": "10:15",
-      "sport": "schaatsen",
-      "titel": "Conijn en Grevelt winnen in Thialf, Daleman voor het eerst verslagen",
-      "intro": "Op de eerste dag van de wereldbeker in Heerenveen wonnen Merel Conijn (5.000 meter) en Isabel Grevelt (1.000 meter). Grevelt maakte een einde aan de zegereeks van Angel Daleman.",
-      "artikel": [
-        "Merel Conijn won vrijdagavond in Thialf de 5.000 meter in 6.49,92. Wereldbekerleider Ragne Wiklund lag tot in de slotronde voor, maar kwam uiteindelijk twee honderdsten tekort. Het is de eerste individuele wereldbekerzege voor Conijn, die een week eerder nog ziek was. Omdat de vijf kilometer dit seizoen alleen in Heerenveen wordt verreden, is één zege genoeg: Conijn mag eind februari naar het WK afstanden in Peking.",
-        "Op de 1.000 meter zorgde Isabel Grevelt voor een verrassing. Ze reed 1.14,51 en bleef Angel Daleman, die alle zes eerdere wereldbekerwedstrijden won, 0,09 seconde voor. Wiklund werd derde, Femke Kok vierde. Kok is door een heupblessure nog niet op haar best. Daleman nam het sportief op: \"Je kunt niet altijd zes gooien.\"",
-        "Bij de mannen won de Chinees Ning Zhongyan de 1.500 meter met ruime voorsprong, in een baanrecord van 1.42,40. Joep Wennemars werd tweede in 1.43,96: zijn eerste wereldbekermedaille op deze afstand. Jordan Stolz begon razendsnel, maar zakte terug naar de vierde plaats. De wereldbeker in Thialf gaat dit weekend verder."
-      ],
-      "namen": [
-        "Merel Conijn",
-        "Isabel Grevelt",
-        "Angel Daleman",
-        "Ragne Wiklund",
-        "Femke Kok",
-        "Joep Wennemars",
-        "Ning Zhongyan",
-        "Jordan Stolz"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642301"
-        },
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642312"
-        },
-        {
-          "naam": "Schaatsen.nl",
-          "url": "https://www.schaatsen.nl/nieuws/merel-conijn-wint-maar-wk-nog-onduidelijk/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-van-t-wout-wint-500-meter-peking",
-      "datum": "2026-12-05",
-      "tijd": "10:15",
-      "sport": "schaatsen",
-      "titel": "Van 't Wout wint 500 meter in Peking, zilver voor Velzeboer",
-      "intro": "Shorttracker Jens van 't Wout won bij de World Tour in Peking de 500 meter, zijn negende zege van het seizoen. Xandra Velzeboer werd tweede op de 1.000 meter.",
-      "artikel": [
-        "In de finale van de 500 meter liet Jens van 't Wout de Canadees William Dandjinou halverwege binnendoor achter zich en reed hij onbedreigd naar de winst. Dandjinou werd struikelend tweede. In de kwartfinales doken beide rivalen al onder de 40 seconden. Kay Huisman haalde de finale niet: hij werd na een inhaalactie in de halve finale gediskwalificeerd.",
-        "Het is de negende World Tour-zege van Van 't Wout dit seizoen. Hij leidt ruim in het klassement van de 500 meter en heeft in de algemene stand bijna twee keer zoveel punten als de nummer twee. Later op de dag plaatste hij zich ook voor de finale van de 1.500 meter.",
-        "Bij de vrouwen kwam Xandra Velzeboer op de 1.000 meter halverwege aan de leiding, maar de Canadese Courtney Sarault ging haar in de laatste ronde nog voorbij. De Zuid-Koreaanse Choi Min-jeong, die de vorige vier 1.000 meters won, strandde al in de halve finale. De Nederlandse vrouwen plaatsten zich voor de finale van de aflossing; de mannen zijn op dat onderdeel al uitgeschakeld."
-      ],
-      "namen": [
-        "Jens van 't Wout",
-        "William Dandjinou",
-        "Kay Huisman",
-        "Xandra Velzeboer",
-        "Courtney Sarault",
-        "Choi Min-jeong"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642358"
-        },
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642361"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-verstappen-tweede-in-training-abu-dhabi",
-      "datum": "2026-12-05",
-      "tijd": "10:15",
-      "sport": "f1",
-      "titel": "Verstappen snelste in eerste training Abu Dhabi, tweede achter Norris in de tweede",
-      "intro": "Max Verstappen begon het laatste raceweekend van het jaar met de snelste tijd in de eerste training. In de tweede sessie was Lando Norris 0,141 seconde sneller.",
-      "artikel": [
-        "In de eerste vrije training in Abu Dhabi was Verstappen ruim twee tienden sneller dan Charles Leclerc, terwijl hij als enige van de topcoureurs op de mediumband reed. In de tweede training zette Norris op de zachte band de snelste tijd neer; Verstappen werd tweede.",
-        "Er staat nog één prijs op het spel: de derde plaats bij de constructeurs, goed voor ongeveer 10 miljoen euro extra prijzengeld. Red Bull en McLaren hebben na 22 races evenveel punten. Volgens GPblog staat Red Bull nu voor omdat het meer races won.",
-        "Het is ook het laatste weekend van Verstappen met race-engineer Gianpiero Lambiase. Na bijna tien jaar samen vertrekt Lambiase naar McLaren; volgend jaar praat Tom Hart met Verstappen over de radio. \"Onze vriendschap blijft bestaan\", zei Verstappen tegen de pers.",
-        "De derde training begint vandaag om 11.30 uur, de kwalificatie om 15.00 uur Nederlandse tijd. Zondag volgt de race."
-      ],
-      "namen": [
-        "Max Verstappen",
-        "Lando Norris",
-        "Charles Leclerc",
-        "Gianpiero Lambiase",
-        "Red Bull Racing",
-        "McLaren"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642240"
-        },
-        {
-          "naam": "GPblog",
-          "url": "https://www.gpblog.com/nl/nieuws/hoe-laat-rijdt-verstappen-vandaag-de-kwalificatie-in-abu-dhabi"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/04/max-verstappen-staat-na-10-jaar-voor-laatste-race-met-zijn-vaste-race-engineer-onze-vriendschap-blijft-bestaan~1796372935545/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-groningen-gelijk-bij-telstar",
-      "datum": "2026-12-05",
-      "tijd": "10:15",
-      "sport": "voetbal",
-      "titel": "Groningen weer zonder zege: 1-1 bij Telstar ondanks record Willumsson",
-      "intro": "FC Groningen speelde vrijdagavond met 1-1 gelijk bij Telstar. Brynjólfur Willumsson scoorde, maar invaller Rui Mendes maakte een kwartier voor tijd gelijk.",
-      "artikel": [
-        "Groningen was lang de betere ploeg in Velsen-Zuid. Na ruim een half uur schoot Willumsson raak na een pass van Pelle Clement: 0-1. Daarna liet Groningen kansen liggen, onder meer op Telstar-keeper Ronald Koeman junior. Oud-Groninger Rui Mendes maakte binnen drie minuten na zijn invalbeurt de gelijkmaker met een laag schot van twintig meter.",
-        "Willumsson scoorde in alle zeven uitduels van dit seizoen. Alleen Ove Kindvall (1967/68) en Luuk de Jong (2015/16) deden dat eerder in de eredivisie. Met tien goals deelt hij de topscorerslijst met ploeggenoot Thom van Bergen.",
-        "Toch blijft Groningen steken: het won zijn zevende eredivisieduel op rij niet en staat elfde. \"We laten het liggen. We hebben de totale controle en krijgen dan weer zo'n goal tegen\", zei trainer Dick Lukkien. Telstar blijft zestiende. Volgende week speelt Groningen thuis tegen Feyenoord."
-      ],
-      "namen": [
-        "FC Groningen",
-        "Telstar",
-        "Brynjólfur Willumsson",
-        "Rui Mendes",
-        "Thom van Bergen",
-        "Dick Lukkien"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642320"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/willumsson-evenaart-kindvall-en-de-jong-maar-baalt-van-achtste-duel-zonder-zege"
         }
       ]
     }
