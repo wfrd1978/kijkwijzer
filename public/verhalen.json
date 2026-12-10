@@ -1,6 +1,129 @@
 {
-  "gemaakt": "2026-12-09T23:46",
+  "gemaakt": "2026-12-10T06:47",
   "verhalen": [
+    {
+      "id": "2026-12-10-porto-wint-op-anfield",
+      "datum": "2026-12-10",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Porto van Farioli wint op Anfield, Dortmund laat Inter in slotfase vallen",
+      "intro": "Liverpool gaf woensdagavond in de Champions League een voorsprong weg tegen FC Porto en verloor met 1-2. Borussia Dortmund won diep in de blessuretijd van Internazionale.",
+      "artikel": [
+        "Liverpool begon zonder Virgil van Dijk en Ryan Gravenberch, met Cody Gakpo en Jeremie Frimpong op de bank. Na een doelpuntloze eerste helft zette Florian Wirtz de Engelsen na een uur op voorsprong. In de laatste tien minuten draaide de ploeg van de Italiaanse trainer Francesco Farioli de wedstrijd om: een schot van Pepê ging via een Liverpool-speler binnen en invaller Borja Sainz schoot vlak voor tijd in de rebound de 1-2 binnen.",
+        "Voor Porto is het een historische avond: het was de eerste zege ooit op Engelse bodem en de eerste overwinning ooit op Liverpool. Porto klimt naar een plek die recht geeft op de tussenronde. Liverpool zakt naar de zevende plaats en moet in de laatste twee speelrondes nog punten halen om zich rechtstreeks voor de achtste finales te plaatsen.",
+        "In Dortmund begon Joey Veerman in de basis. Federico Dimarco zette Inter vlak voor rust op 0-1, waarna Serhou Guirassy na ruim een uur een strafschop benutte. Maximilian Beier besliste het duel diep in de blessuretijd: 2-1.",
+        "Lille won met 0-1 bij VfB Stuttgart, de ploeg van Ramon Hendriks en een van de laatste twee tegenstanders van PSV in de competitiefase. Oud-Feyenoorder Ayase Ueda scoorde al na drie minuten."
+      ],
+      "namen": [
+        "FC Porto",
+        "Liverpool",
+        "Francesco Farioli",
+        "Borja Sainz",
+        "Florian Wirtz",
+        "Borussia Dortmund",
+        "Internazionale",
+        "Joey Veerman",
+        "Lille",
+        "Ayase Ueda"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/farioli-verrast-op-anfield-ueda-geeft-lille-nog-meer-hoop-in-champions-league"
+        },
+        {
+          "naam": "ESPN",
+          "url": "https://www.espn.com/soccer/report/_/gameId/401915369"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-nec-en-az-europa-league",
+      "datum": "2026-12-10",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "NEC in de vrieskou naar Armenië, AZ ontvangt Sturm Graz",
+      "intro": "NEC en AZ spelen donderdagavond tegelijk in de Europa League. Met minstens een punt bij de puntloze hekkensluiter Ararat Armenia lijkt NEC zeker van de top 24.",
+      "artikel": [
+        "NEC staat na vijf speelrondes achtste in de Europa League, een plek die rechtstreeks toegang geeft tot de achtste finales. De Nijmegenaren spelen in Jerevan tegen Ararat Armenia, dat nog geen punt haalde. Een gelijkspel is volgens de NOS waarschijnlijk al genoeg om minstens de tussenronde te halen.",
+        "Aanvoerder Tjaronn Chery wil daar niet mee bezig zijn. \"Het kan ook snel de andere kant opgaan\", zei hij in Armenië. Assistent Nick van der Velden stond de pers te woord, omdat hoofdtrainer Dick Schreuder wegens privéomstandigheden later naar de groep zou komen. Het wordt bitterkoud: voor de wedstrijd worden zo'n vijf graden onder nul verwacht.",
+        "AZ speelt op hetzelfde moment thuis tegen het Oostenrijkse Sturm Graz. Beide duels beginnen om 18.45 uur. Ararat Armenia-NEC is te zien op Ziggo Sport 1, AZ-Sturm Graz op Ziggo Sport Totaal. Beide wedstrijden zijn ook gratis te volgen via de livestream van Ziggo Sport Free."
+      ],
+      "namen": [
+        "NEC",
+        "AZ",
+        "Tjaronn Chery",
+        "Dick Schreuder",
+        "Ararat Armenia",
+        "Sturm Graz"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2643054"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/europa-league-duels-az-en-nec-tegelijk-op-deze-zender-moet-je-zijn"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-wk-darts-begint-littler-kist",
+      "datum": "2026-12-10",
+      "tijd": "06:47",
+      "sport": "darten",
+      "titel": "WK darts begint vrijdag: Littler opent tegen Christian Kist",
+      "intro": "Vrijdagavond begint in Alexandra Palace in Londen het WK darts van de PDC. Titelverdediger Luke Littler speelt op de openingsavond tegen de Nederlander Christian Kist.",
+      "artikel": [
+        "Het toernooi loopt van 11 december tot en met 3 januari. Er doen 128 spelers mee, die strijden om een totaal prijzengeld van 5 miljoen pond; de winnaar krijgt 1 miljoen. Littler won de titel de afgelopen twee keer en kan de eerste speler sinds Phil Taylor worden met drie wereldtitels op rij.",
+        "Nederland is met achttien spelers sterk vertegenwoordigd. Op de openingsavond (vanaf 20.00 uur Nederlandse tijd) speelt naast Kist ook Jeffrey de Graaf. Zaterdag volgen onder anderen Jeffrey de Zwaan, Wessel Nijman tegen landgenoot Jamai van den Herik, Maik Kuivenhoven en Niels Zonneveld.",
+        "Gian van Veen, als tweede geplaatst, komt zondagavond in actie tegen Fred Krueger. Michael van Gerwen, als zesde geplaatst, treft José Marques. Ook vijfvoudig wereldkampioen Raymond van Barneveld staat op het schema; hij speelt in de eerste ronde tegen Gemma Hayter."
+      ],
+      "namen": [
+        "Luke Littler",
+        "Christian Kist",
+        "Gian van Veen",
+        "Michael van Gerwen",
+        "Wessel Nijman",
+        "Raymond van Barneveld"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporting Life",
+          "url": "https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-draw-schedule-betting-odds-results-and-live-sky-sports-tv-coverage-for-the-ally-pally-showpiece/235778"
+        },
+        {
+          "naam": "Dartsnews",
+          "url": "https://dartsnews.com/pdc/a-legendary-five-time-world-champion-a-lakeside-winner-and-several-outsiders-meet-the-dutch-ally-pally-contingent"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-wereldbeker-veldrijden-glasgow",
+      "datum": "2026-12-10",
+      "tijd": "06:47",
+      "sport": "veldrijden",
+      "titel": "Wereldbeker veldrijden na twaalf jaar terug in Groot-Brittannië",
+      "intro": "Zondag rijden de veldrijders een wereldbekermanche in het Kelvingrove Park in Glasgow. Het is de eerste wereldbekercross op Britse bodem sinds Milton Keynes in het seizoen 2014-2015.",
+      "artikel": [
+        "De laatste winnaars op Britse grond waren Kevin Pauwels en Sanne Cant. Daarna bleef het lang stil: de cross in Milton Keynes leverde volgens organisator Flanders Classics zoveel herstelkosten aan het terrein op dat het jaren duurde voor er weer toestemming kwam. Het evenement in Glasgow wordt georganiseerd door British Cycling samen met Glasgow Life en EventScotland.",
+        "De belangstelling is groot. Volgens crossverantwoordelijke Chris Mannaerts van Flanders Classics waren er binnen een paar weken vijf- tot zevenduizend kaarten verkocht, sneller dan hij in België ooit meemaakte. Over het parcours is hij lovend: het park ligt dicht bij het centrum en de omloop is volgens hem helemaal natuurlijk, met veel klimmen en dalen."
+      ],
+      "namen": [
+        "Glasgow"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/09/-zo-n-ticketverkoop-nog-nooit-gebeurd-wereldbeker-veldrijden-is-jaren-na-klein-trauma-terug-in-groot-brittannie~1796813051883/"
+        },
+        {
+          "naam": "UCI Cyclo-cross World Cup",
+          "url": "https://www.ucicyclocrossworldcup.com/en/news/uci-cyclo-cross-world-cup-returns-to-great-britain"
+        }
+      ]
+    },
     {
       "id": "2026-12-09-pepi-redt-punt-psv-tegen-atletico",
       "datum": "2026-12-09",
@@ -1818,70 +1941,6 @@
         {
           "naam": "Voetbal International",
           "url": "https://www.vi.nl/nieuws/willumsson-evenaart-kindvall-en-de-jong-maar-baalt-van-achtste-duel-zonder-zege"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-malen-mist-penalty-roma-verliest",
-      "datum": "2026-12-05",
-      "tijd": "10:15",
-      "sport": "voetbal",
-      "titel": "Malen mist strafschop, AS Roma verliest voor het eerst",
-      "intro": "AS Roma verloor vrijdag met 1-0 bij Bologna, de eerste nederlaag van het seizoen in de Serie A. Invaller Donyell Malen zag zijn strafschop gestopt worden.",
-      "artikel": [
-        "Malen was niet helemaal fit en begon op de bank. Vlak voor rust zette Tommaso Pobega Bologna met een afstandsschot op 1-0. Na de pauze kwam Malen erin; hij versierde direct een penalty, maar keeper Łukasz Skorupski hield zijn inzet tegen. Roma kreeg daarna nog veel kansen, maar scoorde niet. Marten de Roon stond in de basis.",
-        "Trainer Gian Piero Gasperini was niet ontevreden over het spel. \"We creëerden veel kansen, maar konden ze niet afmaken\", zei hij bij DAZN. Hij gaf wel toe dat de gemiste penalty veel verschil maakte.",
-        "Roma blijft op 33 punten, twee achter koploper Lazio. Wint Lazio zondag van Atalanta, dan gaat het met vijf punten voorsprong de stadsderby van 13 december in. Eerst speelt Roma in de Champions League tegen Sporting Lissabon."
-      ],
-      "namen": [
-        "AS Roma",
-        "Bologna",
-        "Donyell Malen",
-        "Łukasz Skorupski",
-        "Gian Piero Gasperini",
-        "Marten de Roon"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642334"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/missende-malen-mag-zich-richting-lazio-clash-eerste-nederlaag-as-roma-aanrekenen"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/malen-stuit-op-penaltykiller-gasperini-mild-na-eerste-nederlaag-roma"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-05-paret-peintre-lymfeklierkanker",
-      "datum": "2026-12-05",
-      "tijd": "10:15",
-      "sport": "wielrennen",
-      "titel": "Aurélien Paret-Peintre behandeld voor lymfeklierkanker",
-      "intro": "Bij de Franse wielrenner Aurélien Paret-Peintre (30) van Decathlon CMA CGM is lymfeklierkanker vastgesteld. Hij is meteen met een behandeling begonnen.",
-      "artikel": [
-        "Paret-Peintre had het afgelopen jaar maagklachten waarvan de oorzaak lang onduidelijk bleef. Enkele weken geleden werd de ziekte ontdekt. Zijn ploeg maakte het nieuws vrijdag bekend; hij wordt behandeld op de afdeling hematologie van het ziekenhuis in Chambéry.",
-        "Op Instagram schrijft de renner dat hij positief blijft en zo snel mogelijk terug wil in het peloton. \"Mijn belangrijkste zorg is vandaag om beter te worden.\" Algemeen directeur Dominique Serieys liet weten dat de ploeg vol achter hem staat.",
-        "Paret-Peintre won in 2023 een etappe in de Giro d'Italia en reed vier keer de Tour de France, met een vijftiende plaats in 2021 als beste uitslag. Afgelopen zomer reed hij de Tour in dienst van Paul Seixas. Zijn laatste koers was in september de Ronde van Luxemburg, waar hij vierde werd. Zijn broer Valentin is ook prof."
-      ],
-      "namen": [
-        "Aurélien Paret-Peintre",
-        "Decathlon CMA CGM",
-        "Valentin Paret-Peintre",
-        "Paul Seixas"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642217"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/04/-mijn-belangrijkste-zorg-is-om-weer-beter-te-worden-aurelien-paret-peintre-getroffen-door-lymfeklierkanker~1796381112311/"
         }
       ]
     }
