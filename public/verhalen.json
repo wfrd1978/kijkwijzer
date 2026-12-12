@@ -1,6 +1,154 @@
 {
-  "gemaakt": "2026-12-11T23:46",
+  "gemaakt": "2026-12-12T06:47",
   "verhalen": [
+    {
+      "id": "2026-12-12-joshua-wint-van-fury",
+      "datum": "2026-12-12",
+      "tijd": "06:47",
+      "sport": "vechtsport",
+      "titel": "Joshua verslaat Fury op punten in teleurstellend gevecht",
+      "intro": "Anthony Joshua heeft in Cardiff de lang verwachte Britse krachtmeting met Tyson Fury gewonnen. Hij is daarmee voor de derde keer wereldkampioen bij de zwaargewichten, maar het publiek floot het gevecht uit.",
+      "artikel": [
+        "Ruim 74.000 toeschouwers zagen in het Principality Stadium in Cardiff hoe de 37-jarige Joshua na twaalf ronden de winst kreeg. Twee juryleden gaven hem 116-112, de derde kwam op een gelijkspel uit (114-114). Inzet was de WBA-titel, die vrijkwam doordat Oleksandr Oesyk al zijn gordels had afgestaan. Het gevecht begon pas na half drie 's nachts Nederlandse tijd, zodat het in Amerika op Netflix in de avond te zien was.",
+        "Van spektakel was weinig sprake. Fury (38) klemde Joshua steeds vast en de scheidsrechter moest beide boksers meermaals oproepen om meer te doen. Joshua werkte rustig zijn ronden af met de jab en losse rake klappen. Voor de laatste ronde vertrokken al supporters. \"Hij was vanavond de betere. Hij hield me vast en ik kreeg hem niet van me af\", gaf Fury toe.",
+        "Voor Joshua is de zege extra bijzonder: eind vorig jaar raakte hij betrokken bij een auto-ongeluk in Nigeria waarbij twee leden van zijn staf om het leven kwamen. Hij staat nu op 31 zeges en vier nederlagen en kan in 2027 op jacht naar meer titels. Een afgesproken revanche is er niet. Voor Fury, die voor de derde keer als prof verloor, is de vraag hoe lang hij nog doorgaat."
+      ],
+      "namen": [
+        "Anthony Joshua",
+        "Tyson Fury",
+        "Oleksandr Oesyk"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2643435"
+        },
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/boxing/articles/cry86e9jv18wo"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-glory-collision-10-arnhem",
+      "datum": "2026-12-12",
+      "tijd": "06:47",
+      "sport": "vechtsport",
+      "titel": "Drie wereldtitels op het spel bij GLORY in Arnhem",
+      "intro": "In het GelreDome staat zaterdagavond GLORY Collision 10 op het programma. Hoofdgevecht is Mory Kromah tegen Antonio Plazibat om de wereldtitel bij de zwaargewichten.",
+      "artikel": [
+        "Kromah (38-3-1) verdedigt zijn zwaargewichttitel tegen de Kroaat Plazibat, met wie het al langer schuurt: bij een eerder persmoment moest de beveiliging de twee uit elkaar halen. Kromah beloofde vooraf een knock-out binnen twee ronden. \"Die man gaat slapen\", zei hij volgens DAZN. Plazibat, die traint met UFC-ster Alex Pereira, denkt juist dat de kampioen veel te raken is.",
+        "Mohamed Touchassie verdedigt voor het eerst de lichtzwaargewichttitel die hij in juni won. Zijn uitdager is landgenoot en oud-kampioen Tarik Khbabez, die voor het eerst sinds oktober 2025 weer bij GLORY in de ring staat. Donovan Wisse krijgt in hetzelfde gewicht de Roemeen Stefan Latescu tegenover zich, die inviel voor de geblesseerde Miloš Cvjetićanin.",
+        "Daarnaast vechten acht welterweights in één avond om de titel, onder wie kampioen Chico Kwasi en Jay Overmeer. De winnaar moet drie partijen winnen. De voorrondes beginnen om 18.00 uur en zijn gratis op YouTube te zien; de hoofdkaart start om 20.00 uur en is in Nederland via pay-per-view op KIJK te volgen."
+      ],
+      "namen": [
+        "Mory Kromah",
+        "Antonio Plazibat",
+        "Mohamed Touchassie",
+        "Tarik Khbabez",
+        "Donovan Wisse",
+        "Chico Kwasi"
+      ],
+      "bronnen": [
+        {
+          "naam": "Vechtsport Info – Kromah tegen Plazibat",
+          "url": "https://www.vechtsportinfo.nl/nieuws/kromah-plazibat-glory-collision-10-arnhem"
+        },
+        {
+          "naam": "Vechtsport Info – de rest van de kaart",
+          "url": "https://www.vechtsportinfo.nl/nieuws/glory-collision-10-touchassie-welterweight-toernooi"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-kuijt-wint-met-leuven-in-genk",
+      "datum": "2026-12-12",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Kuijt wint ook competitiedebuut met OH Leuven, voor het eerst ooit in Genk",
+      "intro": "Dirk Kuijt heeft met Oud-Heverlee Leuven met 0-2 gewonnen bij KRC Genk. Nooit eerder won Leuven op bezoek bij de Limburgse topclub.",
+      "artikel": [
+        "Het was een bijzonder duel: bij Genk staat Timmy Simons aan het roer, de oud-PSV'er die in november bij Leuven vertrok en daar door Kuijt werd opgevolgd. Lang ging het gelijk op. Leuven had voor rust de beste kansen, maar Genk-keeper Tobe Leysen hield stand. Na rust kreeg Genk meer greep, zonder echt overtuigend te worden.",
+        "In het laatste kwartier sloeg Leuven toe. Invaller Kyan Vaesen, ooit kort bij Willem II, maakte de 0-1 en in de blessuretijd besliste invaller Abdoul Karim Traoré het duel. Nederlandse doelman Dani van den Heuvel hield de nul.",
+        "Kuijt won vorige week bij zijn debuut al in de beker van Royal Antwerp. Leuven stijgt met de zege van de veertiende naar de negende plaats, al heeft het een wedstrijd meer gespeeld. Volgende week vrijdag speelt de ploeg opnieuw bij Antwerp, nu in de competitie; op tweede kerstdag volgt tegen Westerlo de eerste thuiswedstrijd onder Kuijt."
+      ],
+      "namen": [
+        "Dirk Kuijt",
+        "Oud-Heverlee Leuven",
+        "KRC Genk",
+        "Timmy Simons",
+        "Dani van den Heuvel"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2643431"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/kuijt-geeft-met-overwinning-in-genk-vervolg-aan-vliegende-start-bij-leuven"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-heracles-tweede-periodetitel-nac-playoffs",
+      "datum": "2026-12-12",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Heracles pakt ook tweede periode, NAC zeker van play-offs",
+      "intro": "Koploper Heracles Almelo heeft in de Keuken Kampioen Divisie ook de tweede periodetitel gewonnen. Omdat de club al een play-offticket had, gaat dat naar nummer twee NAC Breda.",
+      "artikel": [
+        "Heracles stond tegen FC Volendam bij rust al met 3-0 voor. Verdediger Maurice Wrusch opende met een schot van zo'n dertig meter, daarna scoorden Damon Mirani en Chafik Abbas. Tien minuten voor tijd tikte David Tomic de 4-0 binnen in een leeg doel. Een week eerder won Heracles nog met 7-0 van FC Emmen.",
+        "NAC moest bij Jong AZ winnen om de tweede plek in deze periode veilig te stellen, met Jong Ajax op één punt. Moussa Soumano scoorde vlak voor rust, Jannes Van Hecke maakte er met een omhaal 0-2 van. Kiani Inge deed nog iets terug, maar NAC hield stand (1-2). Jong Ajax won wel met 4-1 van MVV, maar beloftenploegen mogen niet promoveren.",
+        "Achter NAC nam Almere City de derde plaats over door VVV-Venlo met 6-1 te verslaan. Almere staat nu drie punten achter NAC."
+      ],
+      "namen": [
+        "Heracles Almelo",
+        "NAC Breda",
+        "FC Volendam",
+        "Almere City",
+        "VVV-Venlo"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2643422"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/nac-verzekert-zich-in-het-kielzog-van-heracles-van-ticket-voor-play-offs"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-lloris-stopt",
+      "datum": "2026-12-12",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Wereldkampioen Hugo Lloris stopt op zijn 39ste",
+      "intro": "De Franse doelman Hugo Lloris, aanvoerder van het Frankrijk dat in 2018 wereldkampioen werd, zet een punt achter zijn loopbaan. Zijn laatste club was Los Angeles FC.",
+      "artikel": [
+        "Lloris begon bij OGC Nice en speelde daarna voor Olympique Lyon. In 2012 vertrok hij naar Tottenham Hotspur, waar hij elf seizoenen eerste keeper was. Hij speelde 447 wedstrijden voor de Londense club, waarvan 361 in de Premier League: een clubrecord. In 2019 haalde hij met Spurs de finale van de Champions League.",
+        "Met 145 interlands is hij recordinternational van Frankrijk, en hij was 121 keer aanvoerder. Naast de wereldtitel van 2018 verloor hij de EK-finale van 2016 en de WK-finale van 2022, en won hij in 2021 de Nations League.",
+        "Sinds eind 2023 speelde hij in de Amerikaanse MLS. \"Na drie geweldige seizoenen in Los Angeles heb ik besloten mijn loopbaan als profvoetballer te beëindigen\", liet hij via de club weten. Tottenham en de Franse bond eerden hem met lovende woorden."
+      ],
+      "namen": [
+        "Hugo Lloris",
+        "Frankrijk",
+        "Tottenham Hotspur",
+        "Los Angeles FC"
+      ],
+      "bronnen": [
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/cq9vw4n2g01po"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/hugo-lloris-39-zet-punt-achter-loopbaan"
+        }
+      ]
+    },
     {
       "id": "2026-12-11-oranjevrouwen-loten-japan-mexico-algerije",
       "datum": "2026-12-11",
@@ -1785,168 +1933,6 @@
         {
           "naam": "Voetbal International",
           "url": "https://www.vi.nl/nieuws/late-gelijkmaker-arsenal-frustreert-van-de-ven-we-trainen-daar-veel-op"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-06-kok-wint-500-meter-thialf",
-      "datum": "2026-12-06",
-      "tijd": "23:46",
-      "sport": "schaatsen",
-      "titel": "Femke Kok wint eindelijk weer, Nederlandse mannen opnieuw zonder zege",
-      "intro": "Femke Kok heeft op de laatste dag van de wereldbeker in Thialf de 500 meter gewonnen, haar eerste zege van het seizoen. Bij de mannen bleef een Nederlandse overwinning weer uit.",
-      "artikel": [
-        "Kok, geplaagd door een heupblessure, klokte 37,22 en versloeg Angel Daleman (37,34), die alle vier de 500 meters van dit seizoen had gewonnen. Suzanne Schulting werd derde. Het is al de vijfde keer op rij dat dit drietal het podium vormt. \"Ik weet natuurlijk wat ik kan\", zei Kok opgelucht. Marijke Groenewoud won de afvalkoers.",
-        "Bij de mannen won Jordan Stolz de 500 meter in 34,21, zijn 51ste wereldbekerzege. Stefan Westenbroek was als zesde de beste Nederlander; Sebas Diniz viel vlak na de start. De Tsjech Metodej Jílek, die zaterdag het wereldrecord op de 10.000 meter verbeterde, won ook de massastart, met Jorian ten Cate als derde.",
-        "Daarmee is het al zeven wereldbekerweekenden op rij dat geen Nederlandse man een klassieke afstand wint. Volgens de NOS is dat deze eeuw nog niet eerder voorgekomen."
-      ],
-      "namen": [
-        "Femke Kok",
-        "Angel Daleman",
-        "Suzanne Schulting",
-        "Jordan Stolz",
-        "Marijke Groenewoud",
-        "Metodej Jílek"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642567"
-        },
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642580"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-06-friese-derby-vuurwerk",
-      "datum": "2026-12-06",
-      "tijd": "23:46",
-      "sport": "voetbal",
-      "titel": "Heerenveen wint Friese derby die drie keer werd stilgelegd",
-      "intro": "sc Heerenveen heeft SC Cambuur met 2-1 verslagen in een derby die werd ontsierd door vuurwerk uit het uitvak. Heerenveen won voor de zevende keer op rij, een clubrecord.",
-      "artikel": [
-        "Cambuur kwam in het Abe Lenstra Stadion op voorsprong, maar Dylan Vente en Maxence Rivera, met een harde knal, draaiden de wedstrijd om. Heerenveen, onder trainer Robin Veldman, won daarmee zeven Eredivisieduels op rij.",
-        "De wedstrijd lag drie keer stil, na bekers en vuurwerk vanuit het vak van Cambuur. In de 84ste minuut stuurde scheidsrechter Danny Makkelie de spelers naar binnen. Het KNVB-protocol schrijft dan eigenlijk voor dat een duel wordt beëindigd, maar burgemeester Avine Fokkens-Kelder liet de laatste minuten toch spelen. \"Als ik akkoord zou zijn gegaan met het beëindigen van de wedstrijd, was het buiten veel erger geworden\", zei ze tegen de NOS.",
-        "Na afloop was het rond het stadion onrustig: volgens Omrop Fryslân voerde de Mobiele Eenheid charges uit nadat er met stenen was gegooid."
-      ],
-      "namen": [
-        "sc Heerenveen",
-        "SC Cambuur",
-        "Dylan Vente",
-        "Danny Makkelie"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642562"
-        },
-        {
-          "naam": "NOS Nieuws",
-          "url": "https://nos.nl/l/2642632"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-06-chelsea-verslaat-liverpool-city-gelijk",
-      "datum": "2026-12-06",
-      "tijd": "06:47",
-      "sport": "voetbal",
-      "titel": "Chelsea te sterk voor tien man van Liverpool, City morst punten bij Brentford",
-      "intro": "Manchester City en Liverpool verloren zaterdag terrein in de Premier League. City speelde laat gelijk bij Brentford, Liverpool ging met 3-0 onderuit bij Chelsea.",
-      "artikel": [
-        "Op Stamford Bridge was Chelsea de betere ploeg. Aanvoerder Moisés Caicedo kopte na een kwartier een hoekschop binnen. Liverpool kwam met tien man te staan toen Bradley Barcola een tweede gele kaart kreeg. Emmanuel Emegha, die als invaller het veld in kwam, tikte in de slotfase een terugspringende bal binnen: zijn vierde doelpunt in vier duels. Estêvão maakte er nog 3-0 van.",
-        "Manchester City leek bij Brentford op weg naar de zege na een strafschop van Erling Haaland vlak voor rust. Twee minuten voor tijd ging het mis: Marc Guéhi werkte een voorzet weg tegen ploeggenoot Rúben Dias aan, en Igor Thiago schoof de bal over de lijn. Eindstand 1-1.",
-        "Bij Manchester United begon het duel met Coventry City anderhalf uur later, omdat boze supporters de spelersbus bij het trainingscomplex tegenhielden. Op het veld won United met 3-1, met twee assists en een doelpunt van Bruno Fernandes. Koploper Arsenal speelt zondag de derby bij Tottenham Hotspur."
-      ],
-      "namen": [
-        "Chelsea",
-        "Liverpool",
-        "Manchester City",
-        "Brentford",
-        "Manchester United",
-        "Arsenal",
-        "Emmanuel Emegha",
-        "Erling Haaland",
-        "Moisés Caicedo"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642409"
-        },
-        {
-          "naam": "Sporza (Chelsea - Liverpool)",
-          "url": "https://sporza.be/nl/matches/voetbal/buitenland/eng/premier-league/2026-2027/regulier/14/chelsea-liverpool-chelsea-herleeft-helemaal-dankzij-ijzersterk-middenveld-met-lavia-en-boekt-knappe-zege-tegen-10-koppig-liverpool~1784280189348/"
-        },
-        {
-          "naam": "Sporza (Brentford - Manchester City)",
-          "url": "https://sporza.be/nl/matches/voetbal/buitenland/eng/premier-league/2026-2027/regulier/14/brentford-manchester-city-knulligste-doelpunt-van-het-weekend-man-city-lijdt-puntenverlies-na-late-goal-igor-thiago-die-profiteert-van-slapstickmoment~1784280246996/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-06-barcelona-wint-van-celta-raphinha",
-      "datum": "2026-12-06",
-      "tijd": "06:47",
-      "sport": "voetbal",
-      "titel": "Barcelona wint ook zonder Lamine Yamal, Raphinha al op 21 goals",
-      "intro": "FC Barcelona versloeg Celta de Vigo met 4-1 en boekte zijn vijftiende zege in zestien competitieduels. Invaller Raphinha scoorde twee keer.",
-      "artikel": [
-        "Barcelona moest het zonder de geblesseerde Lamine Yamal doen; hij speelt dit kalenderjaar niet meer. Trainer Hansi Flick liet ook Raphinha en Pedri eerst op de bank. Een strafschop voor Barcelona werd na tussenkomst van de VAR teruggedraaid. Vlak voor rust schoot Gavi een losse bal hard in de korte hoek: zijn eerste doelpunt van het seizoen.",
-        "Na een klein uur bracht Flick Raphinha en Pedri in. Anthony Gordon maakte direct daarna de 2-0, waarna Raphinha twee keer toesloeg. De Braziliaan staat nu op 21 competitiedoelpunten. Volgens de NOS haalden deze eeuw alleen Lionel Messi en Cristiano Ronaldo de grens van twintig goals in Spanje zo vroeg in het seizoen. Zijn tweede treffer was volgens Voetbal International zijn honderdste voor Barcelona. Williot Swedberg deed in de slotfase nog iets terug.",
-        "Barcelona heeft nu 45 punten. Real Madrid (bij Athletic Bilbao) en Atlético Madrid (tegen Real Betis) spelen zondag. Dinsdag wacht Barcelona in de Champions League een thuisduel met Manchester City."
-      ],
-      "namen": [
-        "FC Barcelona",
-        "Celta de Vigo",
-        "Raphinha",
-        "Gavi",
-        "Anthony Gordon",
-        "Lamine Yamal"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642489"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/lamine-loos-barca-verplettert-ook-celta-met-dank-aan-centurion-raphinha"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/buitenland/spa/laliga-ea-sports/2026-2027/regulier/15/fc-barcelona-celta-de-vigo-helemaal-klaar-voor-kraker-tegen-man-city-barcelona-haalt-ook-zonder-yamal-uit-tegen-celta-de-vigo~1788774909042/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-06-nec-wint-ruim-bij-sparta",
-      "datum": "2026-12-06",
-      "tijd": "06:47",
-      "sport": "voetbal",
-      "titel": "NEC wint met 3-0 bij Sparta, Monteiro scoort in zijn oude buurt",
-      "intro": "NEC besliste het uitduel met Sparta Rotterdam al voor rust. Door de zege klimt de ploeg weg uit de onderste regionen van de Eredivisie.",
-      "artikel": [
-        "Clement Bischoff was de grote man in de eerste helft. Hij passeerde Sparta-verdediger Boyd Reith en schoot hard raak, en profiteerde later van slordigheid in de Rotterdamse defensie voor zijn tweede doelpunt. Jamiro Monteiro maakte na een goed opgezette aanval nog voor de pauze de 0-3. Na rust kwam Sparta iets beter in het spel, maar meer dan een lattenschot van Marvin Young leverde dat niet op.",
-        "Voor Monteiro was het een bijzondere avond. Hij groeide vlak bij Het Kasteel op en speelde nog in de jeugd van Sparta. \"Ik kom hier vandaan. Ik woonde op één minuut afstand\", zei hij na afloop bij ESPN.",
-        "NEC staat nu twaalfde met 17 punten, Sparta is vijftiende. Opvallend: NEC is na de zege van Willem II de enige Eredivisieclub die thuis nog niet heeft gewonnen. Op 20 december, tegen ADO Den Haag, krijgen de Nijmegenaren daar voor de winterstop nog één kans voor."
-      ],
-      "namen": [
-        "NEC",
-        "Sparta Rotterdam",
-        "Jamiro Monteiro",
-        "Clement Bischoff"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2642470"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/nec-uitblinker-monteiro-genoot-van-thuisduel-met-sparta-ik-kom-hier-vandaan"
         }
       ]
     }
