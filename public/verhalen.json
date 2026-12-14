@@ -1,6 +1,102 @@
 {
-  "gemaakt": "2026-12-14T06:50",
+  "gemaakt": "2026-12-14T23:52",
   "verhalen": [
+    {
+      "id": "2026-12-14-valente-geen-aanvoerder-feyenoord",
+      "datum": "2026-12-14",
+      "tijd": "23:52",
+      "sport": "voetbal",
+      "titel": "Valente kwijt als aanvoerder, Feyenoord houdt vast aan Van Bronckhorst",
+      "intro": "Luciano Valente draagt de aanvoerdersband van Feyenoord niet meer, een dag nadat hij Giovanni van Bronckhorst bij zijn wissel geen hand gaf. De clubleiding houdt volgens ESPN wel vertrouwen in de trainer.",
+      "artikel": [
+        "Valente werd zondag gewisseld in de wedstrijd bij FC Groningen, die Feyenoord met 6-5 verloor. Op weg naar de bank liep hij Van Bronckhorst en de andere stafleden voorbij zonder ze een hand te geven. De trainer noemde dat na afloop \"schandalig\". Maandag meldde de NOS op basis van bronnen dat de 23-jarige middenvelder geen aanvoerder meer is. Of hij de band zelf heeft ingeleverd of dat de club heeft ingegrepen, is nog niet bekend. Valente had de band sinds augustus, na het vertrek van doelman Timon Wellenreuther.",
+        "Feyenoord won voor de elfde officiële wedstrijd op rij niet, de langste zegeloze reeks uit de clubgeschiedenis. De ploeg staat zesde in de Eredivisie, twaalf punten achter koploper PSV. Toch is een ontslag van Van Bronckhorst volgens ESPN niet aan de orde: algemeen directeur Robert Eenhoorn en technisch directeur Dévy Rigaux zouden in het wekelijkse gesprek met de trainer hun vertrouwen hebben uitgesproken.",
+        "Steun kwam er ook van Fortuna-trainer Danny Buijs, die bij Rondo zei dat Feyenoord Van Bronckhorst nu niet kan ontslaan. Oud-speler Jean-Paul Boëtius vond juist dat de trainer de situatie beter had kunnen lezen. Woensdag speelt Feyenoord in de KNVB Beker tegen GVVV, zondag volgt de laatste wedstrijd van het jaar thuis tegen FC Twente."
+      ],
+      "namen": [
+        "Feyenoord",
+        "Luciano Valente",
+        "Giovanni van Bronckhorst",
+        "GVVV",
+        "FC Twente"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2643843"
+        },
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2643805"
+        },
+        {
+          "naam": "Soccernews",
+          "url": "https://www.soccernews.nl/news/espn-van-bronckhorst-blijft-bij-feyenoord/"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/buijs-breekt-lans-voor-van-bronckhorst-ik-vind-dat-je-dat-niet-kan-maken"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-vasseur-stapt-op-bij-ferrari",
+      "datum": "2026-12-14",
+      "tijd": "23:52",
+      "sport": "f1",
+      "titel": "Fred Vasseur stapt per direct op als teambaas van Ferrari",
+      "intro": "Ferrari moet op zoek naar een nieuwe teambaas: Fred Vasseur vertrekt na vier seizoenen \"om persoonlijke redenen\". CEO Benedetto Vigna neemt het team tijdelijk over.",
+      "artikel": [
+        "Ferrari maakte maandagochtend bekend dat het het ontslag van de 58-jarige Fransman heeft aanvaard, precies een week na de seizoensfinale in Abu Dhabi. \"Na vier jaar aan het roer heb ik om persoonlijke redenen besloten mijn loopbaan in Maranello af te sluiten\", liet Vasseur weten. Voorzitter John Elkann bedankte hem voor zijn toewijding.",
+        "Vasseur kwam in januari 2023 over van Alfa Romeo als opvolger van Mattia Binotto. Onder hem werd Ferrari drie keer tweede bij de constructeurs, ook dit jaar achter Mercedes, maar de lang verwachte titel bleef uit; de laatste dateert van 2008. Dit seizoen won het team maar twee races: Charles Leclerc op Silverstone en Lewis Hamilton in Barcelona. In de laatste vier races kwam Ferrari niet verder dan een zesde plaats, en de twee coureurs kregen het ook nog met elkaar aan de stok.",
+        "Vigna neemt de leiding met onmiddellijke ingang waar. Ferrari wil voor de start van het seizoen 2027 een nieuwe teambaas hebben gevonden."
+      ],
+      "namen": [
+        "Fred Vasseur",
+        "Ferrari",
+        "Charles Leclerc",
+        "Lewis Hamilton"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2643782"
+        },
+        {
+          "naam": "The Race",
+          "url": "https://www.the-race.com/formula-1/vasseur-resigns-as-ferrari-team-principal/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-juventus-verliest-van-monza",
+      "datum": "2026-12-14",
+      "tijd": "23:52",
+      "sport": "voetbal",
+      "titel": "Goal Woltemade niet genoeg: Juventus verliest thuis van Monza",
+      "intro": "Juventus is maandag thuis met 1-2 onderuitgegaan tegen AC Monza. Nick Woltemade scoorde, maar een eigen doelpunt van Federico Gatti vlak voor tijd besliste het duel.",
+      "artikel": [
+        "Woltemade zette Juventus na 35 minuten op voorsprong; het was zijn vierde treffer in vijf wedstrijden. Lang leek dat genoeg, tot Idrissa Touré in de 77ste minuut na een hoekschop hard raak schoot. Drie minuten voor tijd probeerde Gatti met een sliding een lage voorzet te onderscheppen, maar hij werkte de bal langs zijn eigen keeper: 1-2. Teun Koopmeiners speelde de hele wedstrijd mee.",
+        "Voor Juventus is het een harde klap in de strijd om een Champions League-plek. De ploeg staat zevende en blijft negen punten achter AS Roma, de nummer vier, dat zondag de derby van Lazio verloor. Monza doet juist goede zaken in de onderste helft van de Serie A."
+      ],
+      "namen": [
+        "Juventus",
+        "Monza",
+        "Nick Woltemade",
+        "Teun Koopmeiners",
+        "Federico Gatti"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/juventus-verzuimt-met-beschamende-thuisnederlaag-in-te-lopen-op-roma"
+        },
+        {
+          "naam": "ESPN",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401874783/monza-juventus"
+        }
+      ]
+    },
     {
       "id": "2026-12-14-de-bruyne-assist-napoli-milan",
       "datum": "2026-12-14",
@@ -1808,111 +1904,6 @@
         {
           "naam": "Motorsport.com",
           "url": "https://nl.motorsport.com/f1/news/formule-1-houdt-seizoenslancering-2027-in-milaan/10881584/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-09-wec-2027-ford-en-mclaren",
-      "datum": "2026-12-09",
-      "tijd": "06:48",
-      "sport": "motorsport",
-      "titel": "WEC 2027: 35 auto's, met Ford en McLaren in de topklasse",
-      "intro": "Het wereldkampioenschap endurance heeft de deelnemerslijst voor 2027 gepubliceerd. In de Hypercar-klasse komen Ford en McLaren erbij.",
-      "artikel": [
-        "Ford debuteert met de GT41 en McLaren met de MCL-HY. Beide merken wonnen in het verleden de 24 uur van Le Mans en kozen startnummers die naar die successen verwijzen. Ze nemen het op tegen kampioen Toyota, Ferrari met een flink vernieuwde auto, en Aston Martin, BMW, Cadillac en Genesis. Zo strijden acht grote merken om de titel in de topklasse.",
-        "Ook in de GT-klasse LMGT3 is het druk, met negen merken. Lexus vervangt de RC F door een nieuwe GR. In totaal staan er 35 auto's op de lijst, en Silverstone keert voor het eerst sinds 2019 terug op de kalender.",
-        "Het seizoen begint op 27 maart in Qatar. Daarna volgen Imola, Silverstone, Spa-Francorchamps, de 24 uur van Le Mans (12 en 13 juni), Interlagos, Austin en Fuji. De finale is op 6 november in Bahrein."
-      ],
-      "namen": [
-        "FIA World Endurance Championship",
-        "Ford",
-        "McLaren",
-        "Toyota Gazoo Racing",
-        "Ferrari"
-      ],
-      "bronnen": [
-        {
-          "naam": "FIA WEC",
-          "url": "https://www.fiawec.com/en/news/new-manufacturers-and-models-highlight-2027-fia-wec-entry-list/13993"
-        },
-        {
-          "naam": "Motorsport.com",
-          "url": "https://nl.motorsport.com/wec/news/wec-onthult-deelnemerslijst-met-35-autos-nu-ford-en-mclaren-naar-hypercar-komen/10881474/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-08-feyenoord-verliest-bij-viking",
-      "datum": "2026-12-08",
-      "tijd": "23:46",
-      "sport": "voetbal",
-      "titel": "Feyenoord verliest ook bij Viking: tien duels zonder zege",
-      "intro": "Feyenoord heeft in de Champions League met 3-2 verloren bij Viking in Stavanger. Het is de tiende wedstrijd op rij zonder overwinning, voor het eerst in de clubgeschiedenis.",
-      "artikel": [
-        "Het begin was rampzalig. Na twaalf minuten verloor de 19-jarige verdediger Thijs Kraaijeveld de bal in de opbouw, waarna Kristoffer Askildsen de 1-0 maakte. Kort daarna liep topscorer Peter Christiansen uit de rug van Kraaijeveld en schoot de 2-0 binnen. Givairo Read deed snel iets terug met een schot in de korte hoek, maar trainer Giovanni van Bronckhorst haalde Kraaijeveld toch al na 25 minuten naar de kant.",
-        "Daarna kreeg Feyenoord weinig meer tegen en zocht het de gelijkmaker, maar uit een vrije trap kopte Gianni Stensness in de 77ste minuut de 3-1 binnen. Luciano Valente maakte het in de slotfase nog spannend. Diep in de blessuretijd leek invaller Gaoussou Diarra de 3-3 te maken, maar de VAR keurde de treffer af wegens hands. Opvallend: de 17-jarige Jerayno Schaken stond in de basis en werd de op één na jongste basisspeler ooit in de Champions League voor een Nederlandse club.",
-        "\"Voor elke wedstrijd hameren we erop dat we scherp moeten beginnen, maar dan gebeurt het toch. Dat is onacceptabel\", zei aanvoerder Valente. Van Bronckhorst noemde zichzelf een vechter en denkt niet aan opstappen. Met één zege uit zes duels staat Feyenoord op de 32ste plaats. Doorgaan wordt heel moeilijk: in januari volgen nog Galatasaray (uit) en RB Leipzig (thuis)."
-      ],
-      "namen": [
-        "Feyenoord",
-        "Viking FK",
-        "Giovanni van Bronckhorst",
-        "Thijs Kraaijeveld",
-        "Jerayno Schaken",
-        "Luciano Valente",
-        "Givairo Read"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2642938"
-        },
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2642945"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/feyenoord-na-rampzalige-start-strijdend-ten-onder-tegen-viking"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/eur/uefa-champions-league/2026-2027/leaguefase/06/viking-fk-feyenoord-feyenoord-zet-historisch-slechte-reeks-op-10-wedstrijden-zonder-zege-na-nederlaag-tegen-viking~1781707149578/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-08-raphinha-beslist-barcelona-city",
-      "datum": "2026-12-08",
-      "tijd": "23:46",
-      "sport": "voetbal",
-      "titel": "Raphinha beslist topduel: Barcelona wint van Manchester City",
-      "intro": "Barcelona heeft in Camp Nou met 2-1 gewonnen van Manchester City en gaat voorlopig aan kop in de Champions League. Raphinha maakte het winnende doelpunt.",
-      "artikel": [
-        "Barcelona miste Lamine Yamal, Pedri en Frenkie de Jong, en speelde met Rodri, Dani Olmo en Fermín López op het middenveld. Na ruim een half uur gaf Anthony Gordon na een aanval via Raphinha en Karim Adeyemi een voorzet die via de vingers van keeper Gianluigi Donnarumma bij Fermín López kwam. Die kopte de 1-0 binnen.",
-        "Barcelona was de betere ploeg, maar City kwam een kwartier voor tijd toch langszij. Erling Haaland kopte bij de tweede paal raak, zijn 63ste doelpunt in 63 duels in de Champions League. Kort daarna rondde Raphinha een mooie aanval via Adeyemi en Olmo af in de verre hoek: 2-1, zijn vijfde treffer in dit toernooi. In de blessuretijd kopte City-verdediger Abdoekodir Choesanov nog op de paal.",
-        "Voor Barcelona was het de negende zege op rij in alle competities. De Catalanen staan in elk geval tot woensdag boven Real Madrid, dat dan bij Arsenal speelt. Manchester City staat voorlopig tiende; blijft dat zo, dan moet het na acht speelronden de tussenronde in."
-      ],
-      "namen": [
-        "FC Barcelona",
-        "Manchester City",
-        "Raphinha",
-        "Erling Haaland",
-        "Fermín López",
-        "Anthony Gordon"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2642950"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/uitblinkende-raphinha-bezorgt-barcelona-koppositie-na-cl-kraker-met-city"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/eur/uefa-champions-league/2026-2027/leaguefase/06/fc-barcelona-manchester-city-roze-yamal-zag-dat-het-goed-was-barcelona-wint-dankzij-raphinha-eerste-prestigeduel-met-man-city-sinds-2016~1781707088947/"
         }
       ]
     }
