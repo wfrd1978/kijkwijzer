@@ -1,6 +1,122 @@
 {
-  "gemaakt": "2026-12-14T23:52",
+  "gemaakt": "2026-12-15T06:58",
   "verhalen": [
+    {
+      "id": "2026-12-15-hull-verslaat-tottenham",
+      "datum": "2026-12-15",
+      "tijd": "06:58",
+      "sport": "voetbal",
+      "titel": "Fouten kosten Tottenham de zege bij Hull City",
+      "intro": "Tottenham Hotspur verloor maandagavond met 2-0 bij promovendus Hull City. Beide doelpunten kwamen voort uit fouten van de Londenaren zelf.",
+      "artikel": [
+        "Na tien minuten ging het al mis voor de ploeg van trainer Roberto De Zerbi. Doelman Antonín Kinsky greep mis bij een lange bal en werkte die uiteindelijk zelf in zijn eigen doel. Kort daarna maakte Mohammed Kudus, oud-speler van Ajax, hands in het strafschopgebied. Oli McBurnie benutte de penalty: 2-0.",
+        "Daarna liet Hull het initiatief aan Tottenham, dat bijna tachtig procent balbezit had en 21 keer schoot, maar niet scoorde. Micky van de Ven kwam in de slotfase het dichtst bij een treffer: zijn inzet ging via de vingers van de keeper tegen de lat. Jan Paul van Hecke ontbrak door ziekte en Xavi Simons is nog langere tijd geblesseerd.",
+        "\"We hebben te veel fouten gemaakt, ook in de laatste pass\", zei De Zerbi na afloop bij de BBC. Tottenham was de laatste vier duels ongeslagen, maar scoort weinig: zestien goals in vijftien wedstrijden. Hull is nu vijf duels ongeslagen en staat zesde in de Premier League, vier punten achter nummer twee Manchester City."
+      ],
+      "namen": [
+        "Tottenham Hotspur",
+        "Hull City",
+        "Micky van de Ven",
+        "Mohammed Kudus",
+        "Roberto De Zerbi"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/persoonlijke-fouten-maken-einde-aan-sterke-serie-spurs"
+        },
+        {
+          "naam": "BBC Sport (samenvatting)",
+          "url": "https://www.bbc.co.uk/sport/football/videos/c98r7440xzgyo"
+        },
+        {
+          "naam": "BBC Sport (analyse)",
+          "url": "https://www.bbc.co.uk/sport/football/articles/cmlyjld7l890o"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-acerbi-stopt-met-voetbal",
+      "datum": "2026-12-15",
+      "tijd": "06:58",
+      "sport": "voetbal",
+      "titel": "Europees kampioen Acerbi (38) stopt met voetballen",
+      "intro": "De Italiaanse verdediger Francesco Acerbi heeft een punt gezet achter zijn loopbaan. Sinds zijn vertrek bij Inter afgelopen zomer zat hij zonder club.",
+      "artikel": [
+        "Acerbi maakte zijn besluit maandag bekend in een lange verklaring via zijn zaakwaarnemers. Hij was transfervrij sinds zijn contract bij Internazionale op 30 juni afliep, en werd nog in verband gebracht met clubs in de Verenigde Staten en Saudi-Arabië. \"Mijn verhaal als speler eindigt vandaag, maar mijn liefde voor het voetbal nooit\", schreef hij. Hij wil in een andere rol in de sport blijven, maar zei niet welke.",
+        "Zijn loopbaan was bijzonder. In 2013 kreeg hij twee keer de diagnose teelbalkanker, en hij worstelde ook met een alcoholverslaving en een depressie. Toch keerde hij terug op het hoogste niveau. Hij werd in 2021 Europees kampioen met Italië en won met Inter twee keer de Serie A.",
+        "De Champions League won hij niet: met Inter verloor hij twee keer de finale, de laatste vorig jaar tegen Paris Saint-Germain. Acerbi speelde 423 wedstrijden in de Serie A, onder meer voor Sassuolo, Lazio, AC Milan en Inter."
+      ],
+      "namen": [
+        "Francesco Acerbi",
+        "Inter",
+        "Italië"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/europees-kampioen-acerbi-38-zet-punt-achter-fascinerende-loopbaan"
+        },
+        {
+          "naam": "Football Italia",
+          "url": "https://football-italia.net/acerbi-announces-retirement-at-age-38/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-michael-smith-naar-anderson-wk-darts",
+      "datum": "2026-12-15",
+      "tijd": "06:58",
+      "sport": "darten",
+      "titel": "Sterke Michael Smith treft Anderson, Huybrechts al uit WK darts",
+      "intro": "Oud-wereldkampioen Michael Smith speelde maandag op het WK darts de beste partij van het toernooi tot nu toe. Kim Huybrechts verloor kansloos van de Japanner Haruki Muramatsu.",
+      "artikel": [
+        "Smith, wereldkampioen in 2023, won in Alexandra Palace met 3-0 van de Australiër Brody Klinge, met een gemiddelde van bijna 106. In de laatste set gooide hij zelfs 121 gemiddeld. In de tweede ronde wacht nu Gary Anderson, ooit zijn leermeester. \"Ik heb twee vreselijke jaren gehad, maar de laatste weken voel ik me echt goed\", zei Smith.",
+        "Ook Rob Cross, wereldkampioen in 2018, ging met 3-0 door, tegen debutant Derek Coulson uit Wales. Europees kampioen Ross Smith won met 3-1 van Rusty-Jake Rodriguez; het was zijn eerste zege op het WK in drie jaar.",
+        "Voor de Belg Kim Huybrechts zat het toernooi er na één wedstrijd al op. Muramatsu won met 3-0 en boekte zijn eerste overwinning op een WK sinds 2012. Dinsdag speelt onder anderen de Nederlander Alexander Merkx in de middagsessie (vanaf 13.30 uur) tegen Alan Soutar; 's avonds komen Jonny Clayton en Damon Heta in actie."
+      ],
+      "namen": [
+        "Michael Smith",
+        "Gary Anderson",
+        "Kim Huybrechts",
+        "Rob Cross",
+        "Alexander Merkx"
+      ],
+      "bronnen": [
+        {
+          "naam": "PDC",
+          "url": "https://www.pdc.tv/news/2026/december/14/sensational-smith-sets-anderson-showdown-world-darts-championship/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-pinas-knock-out-ufc-335",
+      "datum": "2026-12-15",
+      "tijd": "06:58",
+      "sport": "vechtsport",
+      "titel": "Pinas sluit eerste UFC-jaar af met knock-out in ronde één",
+      "intro": "Damian Pinas won op UFC 335 in Las Vegas binnen drie minuten van invaller Chris Ewert. Het was zijn vierde zege in de UFC, alle vier in de eerste ronde.",
+      "artikel": [
+        "De 24-jarige vechter, geboren in Suriname, ging voor dit gevecht omhoog naar het halfzwaargewicht. Zijn eerste tegenstander, Baisangur Susurkaev, moest afhaken met een gebroken voet; de Chileen Ewert maakte als vervanger zijn UFC-debuut. Die zocht de strijd op en raakte Pinas een paar keer stevig, maar na 2 minuten en 31 seconden ging hij neer na een rechtse van Pinas.",
+        "\"Ik bleef staan en sloeg met hem mee. Dat was een slecht idee, maar het werkte\", zei Pinas na afloop met een lach. Hij staat nu op twaalf zeges en één nederlaag, en vier op vier in de UFC.",
+        "Pinas wil in 2027 een plek op de ranglijst veroveren en in 2028 kampioen worden. Een nieuwe tegenstander of datum is er nog niet; de UFC-kalender voor dit jaar is af. Op dezelfde avond pakte Diego Lopes de BMF-titel door Charles Oliveira in 58 seconden te verslaan."
+      ],
+      "namen": [
+        "Damian Pinas",
+        "Diego Lopes",
+        "Charles Oliveira"
+      ],
+      "bronnen": [
+        {
+          "naam": "Vechtsport Info",
+          "url": "https://www.vechtsportinfo.nl/nieuws/damian-pinas-ewert-ufc-335-knock-out"
+        },
+        {
+          "naam": "Cageside Press",
+          "url": "https://cagesidepress.com/2026/12/14/whats-next-ufc-335-winners/"
+        }
+      ]
+    },
     {
       "id": "2026-12-14-valente-geen-aanvoerder-feyenoord",
       "datum": "2026-12-14",
@@ -1772,138 +1888,6 @@
         {
           "naam": "Sporza",
           "url": "https://sporza.be/nl/2026/12/09/ook-roubaix-zege-van-van-aert-volstond-niet-belgen-vallen-naast-de-prijzen-op-uci-gala-dat-een-uae-feestje-werd~1796830603512/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-09-djokovic-recorddeelname-australian-open",
-      "datum": "2026-12-09",
-      "tijd": "23:46",
-      "sport": "tennis",
-      "titel": "Djokovic voor de 22ste keer naar de Australian Open",
-      "intro": "Novak Djokovic doet in januari mee aan de Australian Open. Met 22 deelnames gaat hij Roger Federer voorbij.",
-      "artikel": [
-        "De 39-jarige Serviër won het toernooi in Melbourne al tien keer. Bij de vorige editie haalde hij de finale, die hij verloor van Carlos Alcaraz. Djokovic, nu twaalfde van de wereld, jaagt op zijn 25ste grandslamtitel. Wint hij, dan wordt hij de oudste grandslamwinnaar ooit in het enkelspel.",
-        "Jannik Sinner, de nummer twee van de wereld, is geblesseerd en ontbreekt. Verder heeft de hele top honderd bij de mannen zich ingeschreven, onder wie Tallon Griekspoor en Botic van de Zandschulp. Bij de vrouwen doen 97 van de beste honderd mee, maar geen Nederlandse speelster is rechtstreeks geplaatst."
-      ],
-      "namen": [
-        "Novak Djokovic",
-        "Tallon Griekspoor",
-        "Botic van de Zandschulp"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643002"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-09-psv-moet-winnen-van-atletico",
-      "datum": "2026-12-09",
-      "tijd": "06:48",
-      "sport": "voetbal",
-      "titel": "PSV moet tegen Atlético eerste thuiszege in Champions League pakken",
-      "intro": "PSV ontvangt woensdagavond Atlético Madrid. Met vier punten uit vijf duels staat de ploeg van Peter Bosz onder de streep, dus winnen is bijna noodzakelijk.",
-      "artikel": [
-        "PSV won dit Champions League-seizoen alleen bij FC Porto (0-1). Thuis werd het gelijk tegen Shakhtar Donetsk en verloor de ploeg van Club Brugge, en uit ging het mis tegen RB Leipzig en Real Madrid. Daardoor is PSV voorlopig 31ste. De nummers 9 tot en met 24 gaan naar de tussenronde, de eerste acht rechtstreeks naar de achtste finales. Na vanavond volgen in januari nog Viking (uit) en VfB Stuttgart (thuis).",
-        "In Eindhoven gaat het vooral over de manier van spelen. Bosz zet met Kodai Sano een voetballende middenvelder op de controlerende plek, en PSV is in Europa een paar keer pijnlijk geraakt op de counter. Oud-Ajacied Lasse Schöne, die onder Bosz dezelfde rol had, neemt het voor de trainer op: \"Ik vind het niet naïef.\" Volgens hem lieten alle goede Europese campagnes van Nederlandse clubs de afgelopen tien jaar aanvallend voetbal zien.",
-        "De geblesseerde Sven Mijnans wordt naar verwachting vervangen door Ricardo Pepi. Atlético haalde in de Champions League nog geen punt buiten Madrid; aanvoerder Koke wil dat zijn ploeg vanaf de eerste minuut scherp is. PSV verloor alle zes eerdere duels met de Spanjaarden. De aftrap is om 21.00 uur, live op Ziggo Sport 1."
-      ],
-      "namen": [
-        "PSV",
-        "Atlético Madrid",
-        "Peter Bosz",
-        "Kodai Sano",
-        "Ricardo Pepi",
-        "Koke"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2642966"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/dit-is-het-speelschema-van-psv-in-de-champions-league"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/kijk-gratis-naar-champions-league-kraker-tussen-psv-en-atletico-madrid"
-        },
-        {
-          "naam": "Voetbalprimeur",
-          "url": "https://www.voetbalprimeur.nl/nieuws/2167954/de-vermoedelijke-opstelling-van-psv-tegen-atletico-madrid.html"
-        },
-        {
-          "naam": "Voetbalprimeur",
-          "url": "https://www.voetbalprimeur.nl/videos/2167968/koke-wil-afrekenen-met-slechte-reeks-atletico.html"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-09-arsenal-real-madrid-rice-contract",
-      "datum": "2026-12-09",
-      "tijd": "06:48",
-      "sport": "voetbal",
-      "titel": "Arsenal treft foutloos Real Madrid, Rice tekent bij tot 2031",
-      "intro": "Arsenal speelt woensdagavond in de Champions League tegen Real Madrid, de enige ploeg met vijf zeges uit vijf duels. Een dag eerder verlengde Declan Rice zijn contract.",
-      "artikel": [
-        "Real Madrid staat bovenaan in de Champions League met de maximale vijftien punten. Arsenal is al twintig Europese duels ongeslagen, maar trainer José Mourinho liet zich daar op de persconferentie niet door imponeren: volgens hem telt alleen dit seizoen. Of Kylian Mbappé kan spelen, is nog niet zeker. Hij miste een training, maar reisde wel mee naar Londen. \"Hij wil spelen en doet dat alleen niet als het niet kan\", zei Mourinho.",
-        "Arsenal kreeg dinsdag goed nieuws: middenvelder Declan Rice tekende een nieuw contract tot 2031, met een optie op nog een jaar. Zijn oude contract liep in 2028 af. De 27-jarige Engelsman kwam in 2023 voor ruim 100 miljoen pond over van West Ham en was vorig seizoen belangrijk bij het eerste Engelse kampioenschap van Arsenal in 22 jaar. De club hoopt ook snel de contracten van onder anderen Jurriën Timber en David Raya te verlengen."
-      ],
-      "namen": [
-        "Arsenal",
-        "Real Madrid",
-        "Declan Rice",
-        "José Mourinho",
-        "Kylian Mbappé",
-        "Jurriën Timber"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/real-madrid-trainer-mourinho-vecht-het-weer-uit-met-pers-alles-verbaast-jullie"
-        },
-        {
-          "naam": "BBC Sport",
-          "url": "https://www.bbc.co.uk/sport/football/articles/cmd71jwdjrnro"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-09-hadjar-snelste-bandentest-abu-dhabi",
-      "datum": "2026-12-09",
-      "tijd": "06:48",
-      "sport": "f1",
-      "titel": "Hadjar snelste in laatste F1-test, Verstappen sloeg over",
-      "intro": "Isack Hadjar reed in de bandentest na de seizoensfinale in Abu Dhabi de snelste tijd. Max Verstappen deed niet mee, Ferrari had een moeizame dag.",
-      "artikel": [
-        "Bij de traditionele test van één dag reed elk team met één auto op de banden van Pirelli voor 2027 en met een tweede auto voor een jonge coureur. Hadjar, die zaterdag nog op pole stond, klokte 1.24,870 en was daarmee bijna zes tienden sneller dan Lando Norris van McLaren. Mercedes-testrijder Fred Vesti werd derde, Red Bull-talent Ayumu Iwasa vierde.",
-        "Verstappen was de enige coureur van de vier topteams die niet reed. Op de vraag of hij wilde testen, zei hij volgens The Race kortweg \"absolutely not\". Bij Ferrari ging het mis: zowel Charles Leclerc als Lewis Hamilton viel stil met motorproblemen. Hamilton reed maar twintig ronden en eindigde als laatste op de tijdenlijst.",
-        "Voor de meeste teams draaide het om kennis van de nieuwe banden. Franco Colapinto van Alpine reed 117 ronden, bijna twee raceafstanden. \"Het is bijna alsof 2027 vandaag is begonnen\", zei hij. Daarmee zit het Formule 1-seizoen erop; de seizoenslancering van 2027 is in Milaan."
-      ],
-      "namen": [
-        "Isack Hadjar",
-        "Max Verstappen",
-        "Red Bull Racing",
-        "Ferrari",
-        "Lewis Hamilton",
-        "Charles Leclerc",
-        "Lando Norris"
-      ],
-      "bronnen": [
-        {
-          "naam": "The Race",
-          "url": "https://www.the-race.com/formula-1/what-happened-in-end-of-season-f1-2026-test/"
-        },
-        {
-          "naam": "Motorsport.com",
-          "url": "https://nl.motorsport.com/f1/news/red-bull-snelste-in-f1-bandentest-abu-dhabi-ferrari-geteisterd-door-motorproblemen/10881569/"
-        },
-        {
-          "naam": "Motorsport.com",
-          "url": "https://nl.motorsport.com/f1/news/formule-1-houdt-seizoenslancering-2027-in-milaan/10881584/"
         }
       ]
     }
