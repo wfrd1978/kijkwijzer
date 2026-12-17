@@ -1,6 +1,199 @@
 {
-  "gemaakt": "2026-12-17T06:47",
+  "gemaakt": "2026-12-17T23:58",
   "verhalen": [
+    {
+      "id": "2026-12-17-tiental-ajax-verliest-van-getafe-tussenronde",
+      "datum": "2026-12-17",
+      "tijd": "23:58",
+      "sport": "voetbal",
+      "titel": "Tiental Ajax verliest laat van Getafe en moet tussenronde in",
+      "intro": "Ajax leek met tien man op weg naar de achtste finales van de Conference League, maar gaf in de slotfase tegen Getafe een 1-0 voorsprong weg: 1-2.",
+      "artikel": [
+        "Al na een paar minuten stond Ajax met tien man. Spits Tolu Arokodare sloeg in een duel met zijn arm naar achteren en raakte verdediger Abdel Abqar vol in het gezicht. Na het bekijken van de beelden gaf de scheidsrechter rood. Ajax was gewaarschuwd: Getafe schakelde de Amsterdammers in 2020 ook al uit in de Europa League, met veel geprovoceer en tijdrekken.",
+        "Toch kwam Ajax op voorsprong. De 19-jarige Aaron Bouwman, die pas op het laatste moment in de ploeg kwam voor Dies Janse, dribbelde na twintig minuten vanaf eigen helft naar voren en schoot raak. Marc ter Stegen, terug na een blessure, had lang weinig te doen. Rayane Bounida liet na rust de 2-0 liggen.",
+        "In de slotfase sloeg Getafe toch toe: invaller Alberto Risco maakte in de 83ste minuut gelijk en Zaid Romero kopte even later de 1-2 binnen. Daardoor zakte Ajax naar de zeventiende plek. Op 18 en 25 februari speelt de ploeg van Míchel Sánchez in de tussenronde tegen Universitatea Craiova of SK Brann; de loting is op 15 januari. Volgens VI wacht bij winst AS Monaco of SC Freiburg in de achtste finales."
+      ],
+      "namen": [
+        "Ajax",
+        "Getafe",
+        "Tolu Arokodare",
+        "Aaron Bouwman",
+        "Marc-André ter Stegen"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2644430"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/getafe-toont-zich-weer-een-plaaggeest-voor-ajax-na-vroege-rode-kaart-tolu"
+        },
+        {
+          "naam": "Voetbal International (vervolg Ajax)",
+          "url": "https://www.vi.nl/nieuws/dit-is-het-vervolg-van-ajax-in-de-conference-league-bij-tussenronde"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-twente-bij-eerste-acht-conference-league",
+      "datum": "2026-12-17",
+      "tijd": "23:58",
+      "sport": "voetbal",
+      "titel": "Twente wint van Kairat en slaat tussenronde over",
+      "intro": "FC Twente versloeg Kairat Almaty met 1-0 en eindigde dankzij de late nederlaag van Ajax als achtste in de Conference League. Daarmee gaat de ploeg rechtstreeks naar de achtste finales.",
+      "artikel": [
+        "Twente begon de laatste speelronde als nummer twaalf. Krzysztof Kurowski kopte in de dertiende minuut een voorzet van Younes Taha binnen, maar die ene goal was lang niet genoeg: de Tukkers stonden virtueel net buiten de eerste acht. Lucas Vennegoor of Hesselink en Daouda Weidmann kregen nog kansen, maar de 2-0 viel niet.",
+        "Het verlossende nieuws kwam uit Amsterdam. Toen Getafe in de 83ste minuut gelijkmaakte tegen Ajax, klonk er gejuich in de Grolsch Veste en schoof Twente naar plek acht. Na de 1-2 van Getafe bleef dat zo.",
+        "Volgens Voetbal International is Twente de eerste Nederlandse club die de tussenronde overslaat sinds de UEFA in 2024 de opzet van de Europese toernooien veranderde. Geen enkele Eredivisieclub eindigde sindsdien zelfs maar bij de eerste tien van een competitiefase. De ploeg van John van den Brom hoort op 26 februari bij de loting wie de tegenstander in de achtste finales wordt."
+      ],
+      "namen": [
+        "FC Twente",
+        "Kairat Almaty",
+        "Krzysztof Kurowski",
+        "John van den Brom"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2644428"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/fc-twente-zorgt-voor-eredivisie-primeur-met-plek-bij-eerste-acht"
+        },
+        {
+          "naam": "Voetbal International (vervolg)",
+          "url": "https://www.vi.nl/nieuws/dit-is-het-vervolg-van-ajax-in-de-conference-league-bij-tussenronde"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-nec-wint-doelpuntenfestijn-bij-excelsior-31",
+      "datum": "2026-12-17",
+      "tijd": "23:58",
+      "sport": "voetbal",
+      "titel": "NEC overleeft doelpuntenfestijn bij Excelsior '31",
+      "intro": "NEC heeft zich na een spannend bekerduel bij derdedivisionist Excelsior '31 geplaatst voor de achtste finales van de KNVB Beker: 3-4. Daarin wacht een uitwedstrijd bij sc Heerenveen.",
+      "artikel": [
+        "De amateurs uit Rijssen, die eerder ADO Den Haag al uitschakelden, maakten het de verliezend finalist van vorig seizoen erg lastig. NEC speelde zonder trainer Dick Schreuder, die afwezig was door het overlijden van zijn moeder, en liet onder meer Tjaronn Chery, Bryan Linssen en Dusan Tadic thuis.",
+        "Basisdebutant Yassin Moslih kopte NEC binnen een minuut op voorsprong, maar Kevin Peppels en Sam Holsink zetten Excelsior '31 na NEC-fouten op 2-1. Na rust maakten Willum Thór Willumsson en Kevin Kers er 2-3 van. Holsink zorgde opnieuw voor de gelijkmaker, waarna Clement Bischoff tien minuten voor tijd na een snelle rush de winnende goal maakte.",
+        "Bij de thuisploeg was de trots groter dan de teleurstelling. 'Natuurlijk ben ik een beetje teleurgesteld dat we eruit liggen, maar de trots overheerst', zei trainer Daniël Nijhof tegen VI. Er zaten vierduizend toeschouwers op Sportpark De Koerbelt."
+      ],
+      "namen": [
+        "NEC",
+        "Excelsior '31",
+        "SC Heerenveen",
+        "Clement Bischoff"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2644410"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/trots-overheerst-bij-excelsior-31-had-een-heroische-avond-kunnen-worden"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-price-uit-van-duijvenbode-en-wattimena-door-wk-darts",
+      "datum": "2026-12-17",
+      "tijd": "23:58",
+      "sport": "darten",
+      "titel": "Price al uit WK darts, Van Duijvenbode en Wattimena door",
+      "intro": "Oud-wereldkampioen Gerwyn Price is in de eerste ronde van het WK darts uitgeschakeld. Dirk van Duijvenbode en Jermaine Wattimena wonnen hun openingspartij; debutant Stef Kosters verloor.",
+      "artikel": [
+        "Price, als nummer drie geplaatst en wereldkampioen in 2021, verloor in Alexandra Palace met 2-3 in sets van de Australiër Raymond Smith. De Welshman begon met een finish van 167 en stond 2-1 voor, maar zakte daarna weg. Na Jonny Clayton is hij al de tweede Welshe topper die na één partij naar huis moet, en dat een maand nadat hij de Grand Slam won.",
+        "Van Duijvenbode won met 3-1 van de Zuid-Afrikaan Rudie van Staden, maar was niet tevreden over zijn wisselvallige spel. In de tweede ronde treft hij Raymond van Barneveld. 'Ik ben door hem gaan darten', zei Van Duijvenbode daarover. Wattimena was in de avondsessie te sterk voor de Argentijn Jesús Salate; hij wil dit keer verder komen dan de laatste 32.",
+        "Voor de 30-jarige amateur Kosters was zijn WK-debuut snel voorbij. Hij verloor met 3-0 van de Oostenrijker Mensur Suljović en won maar één leg. 'Ik weet ook dat ik beter kan', zei hij."
+      ],
+      "namen": [
+        "Gerwyn Price",
+        "Raymond Smith",
+        "Dirk van Duijvenbode",
+        "Jermaine Wattimena",
+        "Stef Kosters",
+        "Raymond van Barneveld"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2644357"
+        },
+        {
+          "naam": "Sporza (liveblog WK darts)",
+          "url": "https://sporza.be/nl/2026/12/07/sensatie-op-het-wk-darts-ook-gerwyn-price-sneuvelt-al-in-de-eerste-ronde-door-stuntende-raymond-smith~1796639974972/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-van-der-heijden-en-sweeck-winnen-mol",
+      "datum": "2026-12-17",
+      "tijd": "23:58",
+      "sport": "veldrijden",
+      "titel": "Inge van der Heijden en Laurens Sweeck winnen in Mol",
+      "intro": "Inge van der Heijden won de HG Cross in Mol na een sprint met Julie Brouwers, haar tweede zege op rij. Bij de mannen boekte Laurens Sweeck op zijn verjaardag zijn eerste overwinning in meer dan een jaar.",
+      "artikel": [
+        "Van der Heijden reed bijna de hele wedstrijd aan kop, maar werd twee keer bijgehaald door de Belgische Julie Brouwers en de Slowaakse Viktoria Chladonova. Chladonova moest in de laatste ronde in het zand afhaken. In de sprint was Van der Heijden een half wiel sneller dan Brouwers, die op zo'n twaalf kilometer van het parcours woont. 'Ik hoopte op de sprint, wat gelukt is', zei de Nederlandse.",
+        "Bij de mannen leek Joran Wyseure eerst weg te rijden, maar zijn ploeggenoot Sweeck kwam terug dankzij sterke passages door het zand. Samen reden ze weg; in de voorlaatste ronde bleef Sweeck op een zandstrook op de fiets terwijl Wyseure moest afstappen. Dat gaf de doorslag. Sweeck had dit seizoen nog maar één toptienplek, een zevende plaats.",
+        "De 18-jarige Belg Giel Lejeune werd derde en stond voor het eerst op het podium bij de profs. Veel grote namen ontbraken in Mol, de eerste van een reeks zandcrossen rond de kerst."
+      ],
+      "namen": [
+        "Inge van der Heijden",
+        "Julie Brouwers",
+        "Laurens Sweeck",
+        "Joran Wyseure"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza (vrouwen)",
+          "url": "https://sporza.be/nl/matches/veldrijden/hg-cross-vrouwen/2026/mol-net-niet-voor-julie-brouwers-belgische-remonteert-inge-van-der-heijden-aan-zilvermeer-maar-buigt-het-hoofd-in-de-sprint~1789390261321/"
+        },
+        {
+          "naam": "Sporza (mannen)",
+          "url": "https://sporza.be/nl/matches/veldrijden/hg-cross/2026/mol-een-verrijzenis-in-mol-laurens-sweeck-zweeft-door-het-zand-naar-eerste-zege-in-meer-dan-een-jaar-tijd~1789389901819/"
+        },
+        {
+          "naam": "Sporza (Sweeck)",
+          "url": "https://sporza.be/nl/2026/12/17/-dan-denk-je-eens-na-over-je-carriere-laurens-sweeck-kruipt-uit-diep-dal-met-verjaardagscadeau-voor-zichzelf~1797534132972/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-lease-a-bike-tour-vingegaard-van-aert-brennan",
+      "datum": "2026-12-17",
+      "tijd": "23:58",
+      "sport": "wielrennen",
+      "titel": "Lease a Bike met Vingegaard, Van Aert en Brennan naar de Tour",
+      "intro": "De ploeg die vanaf 2027 Lease a Bike heet, gaat met Jonas Vingegaard als kopman naar de Tour de France. Wout van Aert en Matthew Brennan jagen op ritzeges; er zit voor het derde jaar op rij geen Nederlander in de Tourploeg.",
+      "artikel": [
+        "Vingegaard wil de Tour voor de derde keer winnen, na 2022 en 2023. Dit jaar moest hij na een val opgeven. De Deen kiest voor een andere aanloop, met onder meer de Ronde van Romandië en de Ronde van Zwitserland, twee rittenkoersen die hij nog nooit won. Hij krijgt hulp van onder anderen Sepp Kuss, Victor Campenaerts, Christophe Laporte, Louis Barré en Davide Piganzoli.",
+        "Van Aert, die dit jaar Parijs-Roubaix won, richt zich in het voorjaar opnieuw op de Ronde van Vlaanderen en Roubaix. Volgens Sporza rijdt hij daarna de Tour én de Vuelta, maar niet het WK op de weg. Brennan is extra gemotiveerd omdat de Tour in Groot-Brittannië begint.",
+        "In de Giro is Matteo Jorgenson de kopman, in de Vuelta Piganzoli. De ploeg heet niet langer Visma-Lease a Bike omdat Visma als naamsponsor stopt. Oud-renner Nathan Van Hooydonck leidt als sportief directeur de sportieve staf; hij zei tegen Sporza dat hij niets weet van onderhandelingen met toptalent Paul Seixas."
+      ],
+      "namen": [
+        "Team Visma–Lease a Bike",
+        "Jonas Vingegaard",
+        "Wout van Aert",
+        "Matthew Brennan"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2644358"
+        },
+        {
+          "naam": "Sporza (programma Van Aert)",
+          "url": "https://sporza.be/nl/2026/12/17/dit-is-het-programma-van-wout-van-aert-in-2027~1797496950532/"
+        },
+        {
+          "naam": "Sporza (Van Hooydonck)",
+          "url": "https://sporza.be/nl/2026/12/17/lease-a-bike-wil-met-nathan-van-hooydonck-als-sportief-directeur-weer-het-allerbeste-team-worden-paul-seixas-dat-zien-we-nog-wel~1797513905832/"
+        }
+      ]
+    },
     {
       "id": "2026-12-17-ajax-en-twente-jagen-op-top-acht-conference-league",
       "datum": "2026-12-17",
@@ -1657,194 +1850,6 @@
         {
           "naam": "Voetbal International",
           "url": "https://www.vi.nl/nieuws/tovervoet-van-joey-veerman-bejubeld-in-duitsland"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-emegha-geblesseerd-city-chelsea",
-      "datum": "2026-12-12",
-      "tijd": "23:58",
-      "sport": "voetbal",
-      "titel": "Emegha valt geblesseerd uit bij 3-3 tussen City en Chelsea",
-      "intro": "Chelsea speelde in een wild duel met 3-3 gelijk bij Manchester City, maar verloor al vroeg spits Emmanuel Emegha met een hamstringblessure.",
-      "artikel": [
-        "Emegha, die in vorm was, greep na ongeveer 25 minuten zonder duel naar zijn hamstring en moest in tranen met hulp van het veld. Hij miste het begin van het seizoen ook al met een hamstringblessure en scoorde de laatste weken tegen Leeds United, Nottingham Forest en Liverpool. Trainer Xabi Alonso wacht de medische testen af: \"Het is een enorme tegenvaller voor iedereen.\"",
-        "Levi Colwill zette Chelsea uit een ingestudeerde vrije trap op voorsprong. Na rust maakte Erling Haaland gelijk en zette Iliman Ndiaye, met zijn eerste goal voor City, de thuisploeg voor. Oud-City-spelers Morgan Rogers en Cole Palmer draaiden de stand om naar 2-3, waarna Colwill na een botsing met zijn eigen doelman Emiliano Martínez de bal in eigen doel kreeg. Haaland schoot in blessuretijd een grote kans op de winst over.",
-        "Liverpool kwam thuis niet verder dan 0-0 tegen Leeds United. Virgil van Dijk ontbrak met een knieblessure, waarmee een reeks van 53 competitieduels op rij als leider van zijn ploeg eindigde. Ook Ryan Gravenberch speelde niet; Cody Gakpo miste de grootste kansen."
-      ],
-      "namen": [
-        "Emmanuel Emegha",
-        "Chelsea",
-        "Manchester City",
-        "Liverpool",
-        "Virgil van Dijk",
-        "Cody Gakpo"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643524"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/drama-voor-emegha-chelsea-spits-in-tranen-na-nieuwe-hamstringblessure"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/buitenland/eng/premier-league/2026-2027/regulier/15/manchester-city-chelsea-na-knotsgekke-partij-met-twee-ellenlange-var-interventies-man-city-en-chelsea-delen-de-punten-na-spektakelstuk-met-zes-doelpunten~1784280487316/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-nuis-brons-wiklund-stavanger",
-      "datum": "2026-12-12",
-      "tijd": "23:58",
-      "sport": "schaatsen",
-      "titel": "Nuis pakt 99ste wereldbekermedaille, Wiklund wint alles in Stavanger",
-      "intro": "Kjeld Nuis veroverde in Stavanger brons op de 1000 meter, zijn 99ste wereldbekermedaille. Bij de vrouwen won de Noorse Ragne Wiklund zowel de 1000 als de 3000 meter.",
-      "artikel": [
-        "Nuis (37) twijfelde na een tegenvallend weekend in Heerenveen of hij nog wel naar Noorwegen moest gaan. Op de 1000 meter reed hij 1.08,76, alleen Ning Zhongyan (baanrecord 1.07,92) en Jordan Stolz (1.08,40) waren sneller. \"Naar deze rondjes was ik op zoek\", zei hij. Joep Wennemars, die zich de hele week ziek voelde, werd vierde op een tiende van Nuis. Op de 5000 meter verbeterde Sander Eitrem zijn eigen baanrecord: 6.09,97.",
-        "Wiklund won na de 1500 meter van vrijdag nu ook de 1000 en de 3000 meter. Daarmee is ze de vierde vrouw ooit die die drie afstanden in één wereldbekerweekend wint, na Karin Kania, Gunda Niemann en Anni Friesinger. Op de 1000 meter was het haar eerste zege ooit: ze bleef Angel Daleman (zilver) en Femke Kok (brons) net voor. Daleman pakte daarmee wel haar ticket voor de WK afstanden in februari in China.",
-        "Op de 3000 meter leek Marijke Groenewoud lang te winnen met 4.03,84, maar Wiklund was met 4.02,09 sneller. Voor Groenewoud is het haar tweede zilveren wereldbekermedaille dit seizoen. Zondag is de laatste dag in Stavanger."
-      ],
-      "namen": [
-        "Kjeld Nuis",
-        "Ragne Wiklund",
-        "Angel Daleman",
-        "Femke Kok",
-        "Joep Wennemars",
-        "Marijke Groenewoud",
-        "Jordan Stolz"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS (Nuis en 1000 meter)",
-          "url": "https://nos.nl/l/2643496"
-        },
-        {
-          "naam": "NOS (Wiklund)",
-          "url": "https://nos.nl/l/2643489"
-        },
-        {
-          "naam": "NOS (reacties Nuis)",
-          "url": "https://nos.nl/l/2643536"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-van-der-poel-crossprogramma",
-      "datum": "2026-12-12",
-      "tijd": "23:58",
-      "sport": "veldrijden",
-      "titel": "Van der Poel rijdt zes wereldbekers en gaat voor WK-titel in Oostende",
-      "intro": "Mathieu van der Poel heeft zijn veldritprogramma bekendgemaakt: zes wereldbekercrossen en daarna het WK eind januari in Oostende.",
-      "artikel": [
-        "Lang was onduidelijk of de achtvoudig wereldkampioen deze winter zou crossen: zijn partner is begin januari uitgerekend van hun eerste kind. Zaterdagavond maakte hij zijn plannen bekend met een video op sociale media.",
-        "Van der Poel begint op 19 december in Antwerpen en rijdt een dag later in Koksijde. Daarna volgen Gavere (26 december) en Zonhoven (3 januari). Na een pauze test hij zich een week voor het WK in Hamme (23 januari) en Hoogerheide (24 januari). Op de laatste dag van januari jaagt hij in Oostende op zijn negende wereldtitel.",
-        "Volgens Sporza komt hij in die reeks zes keer Wout van Aert tegen. De wereldbekers en het WK zijn live te zien via de NOS."
-      ],
-      "namen": [
-        "Mathieu van der Poel",
-        "Wout van Aert"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643542"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/12/start-in-antwerpen-gevolgd-door-5-crossen-en-het-wk-als-afsluiter-dit-is-het-veldritprogramma-van-mathieu-van-der-poel~1797097294316/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-protest-mclaren-afgewezen-red-bull-derde",
-      "datum": "2026-12-12",
-      "tijd": "23:58",
-      "sport": "f1",
-      "titel": "Protest McLaren afgewezen: Red Bull blijft derde bij de teams",
-      "intro": "De FIA heeft het herzieningsverzoek van McLaren tegen de tijdstraf van Lando Norris in Abu Dhabi afgewezen. Red Bull houdt daardoor de derde plaats in het constructeurskampioenschap.",
-      "artikel": [
-        "Norris kreeg in de slotrace vijf seconden straf omdat hij in zijn gevecht met George Russell een bocht afsneed en daar voordeel van had. Hij zakte van de vierde naar de vijfde plaats, waardoor McLaren één punt tekortkwam op Red Bull. Het verschil tussen plek drie en vier is volgens de NOS ongeveer tien miljoen euro aan prijzengeld.",
-        "McLaren vond dat Norris van de baan moest omdat Russell te weinig ruimte liet, en leverde beelden uit de auto van Norris aan als nieuw bewijs. De stewards oordeelden dat die beelden geen nieuw licht op het incident wierpen.",
-        "Max Verstappen ontbrak zaterdag om familieredenen op het FIA-gala in Shanghai, waar wereldkampioen Kimi Antonelli zijn beker kreeg. Ook Nyck de Vries werd daar gehuldigd als wereldkampioen langeafstandsracen en winnaar van de 24 uur van Le Mans."
-      ],
-      "namen": [
-        "McLaren",
-        "Red Bull Racing",
-        "Lando Norris",
-        "Max Verstappen",
-        "Kimi Antonelli",
-        "Nyck de Vries"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643466"
-        },
-        {
-          "naam": "NOS (protest ingediend)",
-          "url": "https://nos.nl/l/2642944"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-joshua-wint-van-fury",
-      "datum": "2026-12-12",
-      "tijd": "06:47",
-      "sport": "vechtsport",
-      "titel": "Joshua verslaat Fury op punten in teleurstellend gevecht",
-      "intro": "Anthony Joshua heeft in Cardiff de lang verwachte Britse krachtmeting met Tyson Fury gewonnen. Hij is daarmee voor de derde keer wereldkampioen bij de zwaargewichten, maar het publiek floot het gevecht uit.",
-      "artikel": [
-        "Ruim 74.000 toeschouwers zagen in het Principality Stadium in Cardiff hoe de 37-jarige Joshua na twaalf ronden de winst kreeg. Twee juryleden gaven hem 116-112, de derde kwam op een gelijkspel uit (114-114). Inzet was de WBA-titel, die vrijkwam doordat Oleksandr Oesyk al zijn gordels had afgestaan. Het gevecht begon pas na half drie 's nachts Nederlandse tijd, zodat het in Amerika op Netflix in de avond te zien was.",
-        "Van spektakel was weinig sprake. Fury (38) klemde Joshua steeds vast en de scheidsrechter moest beide boksers meermaals oproepen om meer te doen. Joshua werkte rustig zijn ronden af met de jab en losse rake klappen. Voor de laatste ronde vertrokken al supporters. \"Hij was vanavond de betere. Hij hield me vast en ik kreeg hem niet van me af\", gaf Fury toe.",
-        "Voor Joshua is de zege extra bijzonder: eind vorig jaar raakte hij betrokken bij een auto-ongeluk in Nigeria waarbij twee leden van zijn staf om het leven kwamen. Hij staat nu op 31 zeges en vier nederlagen en kan in 2027 op jacht naar meer titels. Een afgesproken revanche is er niet. Voor Fury, die voor de derde keer als prof verloor, is de vraag hoe lang hij nog doorgaat."
-      ],
-      "namen": [
-        "Anthony Joshua",
-        "Tyson Fury",
-        "Oleksandr Oesyk"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2643435"
-        },
-        {
-          "naam": "BBC Sport",
-          "url": "https://www.bbc.co.uk/sport/boxing/articles/cry86e9jv18wo"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-glory-collision-10-arnhem",
-      "datum": "2026-12-12",
-      "tijd": "06:47",
-      "sport": "vechtsport",
-      "titel": "Drie wereldtitels op het spel bij GLORY in Arnhem",
-      "intro": "In het GelreDome staat zaterdagavond GLORY Collision 10 op het programma. Hoofdgevecht is Mory Kromah tegen Antonio Plazibat om de wereldtitel bij de zwaargewichten.",
-      "artikel": [
-        "Kromah (38-3-1) verdedigt zijn zwaargewichttitel tegen de Kroaat Plazibat, met wie het al langer schuurt: bij een eerder persmoment moest de beveiliging de twee uit elkaar halen. Kromah beloofde vooraf een knock-out binnen twee ronden. \"Die man gaat slapen\", zei hij volgens DAZN. Plazibat, die traint met UFC-ster Alex Pereira, denkt juist dat de kampioen veel te raken is.",
-        "Mohamed Touchassie verdedigt voor het eerst de lichtzwaargewichttitel die hij in juni won. Zijn uitdager is landgenoot en oud-kampioen Tarik Khbabez, die voor het eerst sinds oktober 2025 weer bij GLORY in de ring staat. Donovan Wisse krijgt in hetzelfde gewicht de Roemeen Stefan Latescu tegenover zich, die inviel voor de geblesseerde Miloš Cvjetićanin.",
-        "Daarnaast vechten acht welterweights in één avond om de titel, onder wie kampioen Chico Kwasi en Jay Overmeer. De winnaar moet drie partijen winnen. De voorrondes beginnen om 18.00 uur en zijn gratis op YouTube te zien; de hoofdkaart start om 20.00 uur en is in Nederland via pay-per-view op KIJK te volgen."
-      ],
-      "namen": [
-        "Mory Kromah",
-        "Antonio Plazibat",
-        "Mohamed Touchassie",
-        "Tarik Khbabez",
-        "Donovan Wisse",
-        "Chico Kwasi"
-      ],
-      "bronnen": [
-        {
-          "naam": "Vechtsport Info – Kromah tegen Plazibat",
-          "url": "https://www.vechtsportinfo.nl/nieuws/kromah-plazibat-glory-collision-10-arnhem"
-        },
-        {
-          "naam": "Vechtsport Info – de rest van de kaart",
-          "url": "https://www.vechtsportinfo.nl/nieuws/glory-collision-10-touchassie-welterweight-toernooi"
         }
       ]
     }
