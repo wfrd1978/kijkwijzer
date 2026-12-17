@@ -1,6 +1,201 @@
 {
-  "gemaakt": "2026-12-16T23:48",
+  "gemaakt": "2026-12-17T06:47",
   "verhalen": [
+    {
+      "id": "2026-12-17-ajax-en-twente-jagen-op-top-acht-conference-league",
+      "datum": "2026-12-17",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Ajax en Twente jagen vanavond op directe plek in achtste finales",
+      "intro": "In de laatste speelronde van de competitiefase van de Conference League spelen Ajax en FC Twente allebei thuis. Om 21.00 uur ontvangt Ajax het Spaanse Getafe en Twente het Kazachse Kairat Almaty.",
+      "artikel": [
+        "Beide clubs zijn al zeker van de tussenronde, maar willen bij de beste acht eindigen om die extra ronde over te slaan. Ajax staat tiende, Twente twaalfde met evenveel punten. Ze moeten allebei winnen en zijn ook afhankelijk van uitslagen elders.",
+        "Bij Ajax keren Marc ter Stegen, Steven Berghuis, Dies Janse, Caio Henrique en Marcos Leonardo terug, meldde trainer Míchel Sanchez. Oliver Edvardsen, zondag nog matchwinner tegen Cambuur, is niet helemaal fit en ontbreekt, net als Daley Blind. Getafe, in 2020 nog te sterk voor Ajax in de Europa League, staat nu achttiende in Spanje en 25ste in de Conference League.",
+        "Twente heeft een zware periode met veel blessures achter de rug. Trainer John van den Brom is blij dat zijn ploeg na een vrij weekend weer normaal kon trainen. \"We waren zeker toe aan een weekendje rust\", zei hij. Philip Thorvaldsen is terug, maar Wout Weghorst, Ruud Nijstad, Aske Adelgaard en Bart van Rooij ontbreken nog. Kairat staat 24ste en vecht voor de laatste plek in de tussenronde, dus Van den Brom rekent op een open duel."
+      ],
+      "namen": [
+        "Ajax",
+        "FC Twente",
+        "Getafe",
+        "Kairat Almaty",
+        "Steven Berghuis",
+        "Marc ter Stegen",
+        "John van den Brom"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644186"
+        },
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644292"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-liverpool-en-crystal-palace-naar-halve-finale-league-cup",
+      "datum": "2026-12-17",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Timber en McConnell schieten hun club naar halve finale League Cup",
+      "intro": "Crystal Palace en Liverpool staan in de halve finales van de Engelse League Cup. Quinten Timber besliste het duel van Palace met Sunderland, bij Liverpool was oud-Ajacied James McConnell de man van de avond.",
+      "artikel": [
+        "Crystal Palace won met 1-0 van Sunderland, een duel tussen twee degradatiekandidaten. Timber kreeg na een weekend op de bank weer een basisplaats en schoot van buiten het strafschopgebied raak in de korte hoek: zijn eerste goal voor de Londenaren. Brian Brobbey viel bij Sunderland ruim twintig minuten voor tijd in, Robin Roefs zat niet bij de selectie. Zondag treffen beide clubs elkaar opnieuw, dan in de Premier League.",
+        "Liverpool versloeg Bournemouth met 4-2, met veel invallers. McConnell (22) maakte de 1-0 en gaf de assist bij de 2-0 van Victor Muñoz, die ook de 3-0 maakte. De 19-jarige Trey Nyoni dribbelde langs drie man voor de 4-0. Bournemouth, met invaller Justin Kluivert, kwam nog terug tot 4-2. Virgil van Dijk en Ryan Gravenberch zaten niet bij de selectie, Jeremie Frimpong begon wel.",
+        "Manchester City was dinsdag al door. Donderdagavond spelen Fleetwood Town en Everton om de laatste plek. Direct daarna wordt geloot voor de halve finales, die over twee wedstrijden gaan: half januari en begin februari."
+      ],
+      "namen": [
+        "Crystal Palace",
+        "Liverpool",
+        "Sunderland",
+        "Quinten Timber",
+        "James McConnell",
+        "Trey Nyoni",
+        "Brian Brobbey"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/timber-schiet-crystal-palace-met-eerste-goal-naar-halve-finale-league-cup"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/oud-ajacied-mcconnell-schittert-tijdens-feestavond-voor-liverpool"
+        },
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/ckp800ld82mpo"
+        },
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/c1kx39230dzo"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-napoli-zonder-de-bruyne-uit-coppa-italia",
+      "datum": "2026-12-17",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Napoli zonder De Bruyne uit de beker, McTominay rood na vechtpartij",
+      "intro": "Napoli is in de achtste finales van de Coppa Italia uitgeschakeld door Fiorentina. Na 1-1 won Fiorentina de strafschoppenserie met 5-4; Scott McTominay kreeg in blessuretijd rood.",
+      "artikel": [
+        "Kevin De Bruyne miste het duel met een enkelblessure. Ook verdediger Sam Beukema was geblesseerd. Fiorentina kwam na 24 minuten op voorsprong via Alieu Njie, na balverlies van Luca Marianucci.",
+        "Trainer Massimiliano Allegri bracht in de rust McTominay en Rasmus Højlund. Een schot van Højlund op de paal werd door Costantino Favasuli binnengewerkt: 1-1. In de laatste minuut van de blessuretijd gingen McTominay en Fiorentina-verdediger Viery met elkaar op de vuist; beiden kregen rood.",
+        "In de strafschoppenserie was doelman David de Gea de held. Hij stopte de eerste poging van Matteo Politano en, nadat Fiorentina-speler Gnonto had gemist, ook die van Alisson Santos. Marco Brescianini schoot Fiorentina daarna naar de kwartfinales, tegen Atalanta of Udinese. Voor Napoli, ook in de Serie A in de problemen, verdwijnt zo een belangrijke weg naar Europees voetbal. Allegri: \"Er zijn seizoenen die slecht gaan, het is aan ons om het om te draaien.\""
+      ],
+      "namen": [
+        "Napoli",
+        "Fiorentina",
+        "Kevin De Bruyne",
+        "Scott McTominay",
+        "David de Gea",
+        "Massimiliano Allegri",
+        "Sam Beukema"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/ita/coppa-italia/2026-2027/achtste-finale/01/napoli-fiorentina-knokpartij-van-mctominay-maakte-het-des-te-pijnlijker-napoli-zonder-de-bruyne-verlaat-beker-met-schaamrood-op-de-wangen~1782813610727/"
+        },
+        {
+          "naam": "Football Italia",
+          "url": "https://football-italia.net/coppa-italia-napoli-1-1-fiorentina-4-5-pens/"
+        },
+        {
+          "naam": "Football Italia",
+          "url": "https://football-italia.net/allegri-many-reasons-for-bad-napoli-season/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-bayern-verslaat-barcelona-champions-league-vrouwen",
+      "datum": "2026-12-17",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Bayern verslaat Barcelona, ook Chelsea direct naar kwartfinales",
+      "intro": "In de laatste ronde van de competitiefase van de Champions League voor vrouwen won Bayern München met 4-2 van titelhouder Barcelona. Daarmee plaatste Bayern zich rechtstreeks voor de kwartfinales.",
+      "artikel": [
+        "Bayern begon fel. Momoko Tanikawa kopte na vier minuten de 1-0 binnen, waarna Klara Bühl twee keer scoorde. Barcelona, met de Nederlandse Renee van Asten en Esmee Brugts in de basis, deed na een uur iets terug via Patricia Guijarro. Invaller Edna Imade maakte er 4-1 van; Clàudia Pina zorgde in blessuretijd voor 4-2. Pina is met acht goals topscorer van dit Champions League-seizoen.",
+        "Barcelona en OL Lyonnes waren al zeker van de kwartfinales. Chelsea maakt de vier compleet na een 4-0 zege bij het Belgische OH Leuven. Veerle Buurman stond bij Chelsea in de basis, Wieke Kaptein viel in. Voor OHL is het Europese avontuur voorbij.",
+        "Real Madrid, Manchester City, Arsenal, Juventus, Paris Saint-Germain, Paris FC, Benfica en AS Roma spelen een tussenronde om de overige vier plekken in de kwartfinales."
+      ],
+      "namen": [
+        "Bayern München",
+        "Barcelona",
+        "Chelsea",
+        "Esmee Brugts",
+        "Renee van Asten",
+        "Veerle Buurman",
+        "Wieke Kaptein"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644283"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/2026-12/mirakel-zat-er-nooit-in-ohl-lijdt-stevige-maar-logische-nederlaag-tegen-chelsea-en-moet-champions-league-verlaten~1797235094947/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-newcastle-wil-nieuw-stadion-naast-st-james-park",
+      "datum": "2026-12-17",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Newcastle wil nieuw stadion voor minstens 66.000 fans",
+      "intro": "Newcastle United kiest voor een nieuw stadion als beste weg naar de toekomst. Het moet naast het huidige St. James' Park komen, waar de club al 134 jaar speelt.",
+      "artikel": [
+        "Na een onderzoek van twee jaar naar verbouwen of nieuw bouwen, zegt de club dat een nieuw stadion de meeste kansen biedt om de ambities te halen. Volgens BBC Sport moet het stadion minstens 66.000 toeschouwers kunnen hebben, meer dan een miljard pond kosten en begin jaren dertig open gaan. Het wordt met eigen geld betaald. St. James' Park heeft nu ongeveer 52.000 plaatsen.",
+        "De gewenste plek is een nieuwe stadswijk rond het huidige stadion, inclusief de grond ten noorden ervan. Uitbreiden van St. James' Park is lastig doordat er een beschermd monument naast staat. Tijdens de bouw zou de club gewoon in het oude stadion blijven spelen. Met 66.000 plaatsen zou alleen Old Trafford in de Premier League groter zijn.",
+        "Een definitief besluit is er nog niet. \"We hebben een voorkeursrichting, geen afgerond plan\", zei algemeen directeur David Hopkinson. Begin volgend jaar vraagt de club supporters om hun mening. St. James' Park is een van de stadions van het EK 2028."
+      ],
+      "namen": [
+        "Newcastle United"
+      ],
+      "bronnen": [
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/cjqlqnxe06xlo"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/newcastle-ontvouwt-ambitieuze-plannen-om-iconisch-st-james-park-te-vervangen"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-evenepoel-evenaart-merckx-sportman-van-het-jaar",
+      "datum": "2026-12-17",
+      "tijd": "06:47",
+      "sport": "wielrennen",
+      "titel": "Evenepoel voor zesde keer Belgisch Sportman van het Jaar",
+      "intro": "Remco Evenepoel is in België opnieuw verkozen tot Sportman van het Jaar. Het is zijn zesde keer, en de vijfde op rij; alleen Eddy Merckx won de prijs even vaak.",
+      "artikel": [
+        "Een dag eerder werd Evenepoel met zijn zesde Kristallen Fiets al alleen recordhouder van die prijs. Op het Sportgala in Schelle was hij er zelf niet bij; zijn vader Patrick nam de trofee in ontvangst. \"Remco die naast Merckx komt? Ik ben sprakeloos\", zei hij.",
+        "De 26-jarige renner had een sterk eerste jaar bij Red Bull-Bora-Hansgrohe. Hij stond bij zijn debuut in de Ronde van Vlaanderen meteen op het podium, won de Amstel Gold Race, pakte twee etappes en de tweede plaats in de Tour de France, werd voor de vierde keer op rij wereldkampioen tijdrijden en won voor het eerst het Europees kampioenschap op de weg.",
+        "Evenepoel kreeg 629 punten, ruim meer dan Wout van Aert (416), die dit jaar Parijs-Roubaix won. Tennisser Alexander Blockx werd derde. Bij de vrouwen won zwemster Roos Vanotterdijk (21) voor het eerst."
+      ],
+      "namen": [
+        "Remco Evenepoel",
+        "Wout van Aert",
+        "Eddy Merckx",
+        "Red Bull-Bora-Hansgrohe"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/16/remco-evenepoel-evenaart-eddy-merckx-met-historische-6e-trofee-op-sportgala-roos-vanotterdijk-is-sportvrouw-van-het-jaar~1797415386978/"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/16/de-bonus-van-evenepoel-op-van-aert-ook-kompany-met-mooie-kloof-dit-zijn-alle-resultaten-van-het-sportgala~1797446225643/"
+        }
+      ]
+    },
     {
       "id": "2026-12-16-feyenoord-wint-bij-gvvv-klassieker-beker",
       "datum": "2026-12-16",
@@ -1650,195 +1845,6 @@
         {
           "naam": "Vechtsport Info – de rest van de kaart",
           "url": "https://www.vechtsportinfo.nl/nieuws/glory-collision-10-touchassie-welterweight-toernooi"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-kuijt-wint-met-leuven-in-genk",
-      "datum": "2026-12-12",
-      "tijd": "06:47",
-      "sport": "voetbal",
-      "titel": "Kuijt wint ook competitiedebuut met OH Leuven, voor het eerst ooit in Genk",
-      "intro": "Dirk Kuijt heeft met Oud-Heverlee Leuven met 0-2 gewonnen bij KRC Genk. Nooit eerder won Leuven op bezoek bij de Limburgse topclub.",
-      "artikel": [
-        "Het was een bijzonder duel: bij Genk staat Timmy Simons aan het roer, de oud-PSV'er die in november bij Leuven vertrok en daar door Kuijt werd opgevolgd. Lang ging het gelijk op. Leuven had voor rust de beste kansen, maar Genk-keeper Tobe Leysen hield stand. Na rust kreeg Genk meer greep, zonder echt overtuigend te worden.",
-        "In het laatste kwartier sloeg Leuven toe. Invaller Kyan Vaesen, ooit kort bij Willem II, maakte de 0-1 en in de blessuretijd besliste invaller Abdoul Karim Traoré het duel. Nederlandse doelman Dani van den Heuvel hield de nul.",
-        "Kuijt won vorige week bij zijn debuut al in de beker van Royal Antwerp. Leuven stijgt met de zege van de veertiende naar de negende plaats, al heeft het een wedstrijd meer gespeeld. Volgende week vrijdag speelt de ploeg opnieuw bij Antwerp, nu in de competitie; op tweede kerstdag volgt tegen Westerlo de eerste thuiswedstrijd onder Kuijt."
-      ],
-      "namen": [
-        "Dirk Kuijt",
-        "Oud-Heverlee Leuven",
-        "KRC Genk",
-        "Timmy Simons",
-        "Dani van den Heuvel"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2643431"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/kuijt-geeft-met-overwinning-in-genk-vervolg-aan-vliegende-start-bij-leuven"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-heracles-tweede-periodetitel-nac-playoffs",
-      "datum": "2026-12-12",
-      "tijd": "06:47",
-      "sport": "voetbal",
-      "titel": "Heracles pakt ook tweede periode, NAC zeker van play-offs",
-      "intro": "Koploper Heracles Almelo heeft in de Keuken Kampioen Divisie ook de tweede periodetitel gewonnen. Omdat de club al een play-offticket had, gaat dat naar nummer twee NAC Breda.",
-      "artikel": [
-        "Heracles stond tegen FC Volendam bij rust al met 3-0 voor. Verdediger Maurice Wrusch opende met een schot van zo'n dertig meter, daarna scoorden Damon Mirani en Chafik Abbas. Tien minuten voor tijd tikte David Tomic de 4-0 binnen in een leeg doel. Een week eerder won Heracles nog met 7-0 van FC Emmen.",
-        "NAC moest bij Jong AZ winnen om de tweede plek in deze periode veilig te stellen, met Jong Ajax op één punt. Moussa Soumano scoorde vlak voor rust, Jannes Van Hecke maakte er met een omhaal 0-2 van. Kiani Inge deed nog iets terug, maar NAC hield stand (1-2). Jong Ajax won wel met 4-1 van MVV, maar beloftenploegen mogen niet promoveren.",
-        "Achter NAC nam Almere City de derde plaats over door VVV-Venlo met 6-1 te verslaan. Almere staat nu drie punten achter NAC."
-      ],
-      "namen": [
-        "Heracles Almelo",
-        "NAC Breda",
-        "FC Volendam",
-        "Almere City",
-        "VVV-Venlo"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2643422"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/nac-verzekert-zich-in-het-kielzog-van-heracles-van-ticket-voor-play-offs"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-lloris-stopt",
-      "datum": "2026-12-12",
-      "tijd": "06:47",
-      "sport": "voetbal",
-      "titel": "Wereldkampioen Hugo Lloris stopt op zijn 39ste",
-      "intro": "De Franse doelman Hugo Lloris, aanvoerder van het Frankrijk dat in 2018 wereldkampioen werd, zet een punt achter zijn loopbaan. Zijn laatste club was Los Angeles FC.",
-      "artikel": [
-        "Lloris begon bij OGC Nice en speelde daarna voor Olympique Lyon. In 2012 vertrok hij naar Tottenham Hotspur, waar hij elf seizoenen eerste keeper was. Hij speelde 447 wedstrijden voor de Londense club, waarvan 361 in de Premier League: een clubrecord. In 2019 haalde hij met Spurs de finale van de Champions League.",
-        "Met 145 interlands is hij recordinternational van Frankrijk, en hij was 121 keer aanvoerder. Naast de wereldtitel van 2018 verloor hij de EK-finale van 2016 en de WK-finale van 2022, en won hij in 2021 de Nations League.",
-        "Sinds eind 2023 speelde hij in de Amerikaanse MLS. \"Na drie geweldige seizoenen in Los Angeles heb ik besloten mijn loopbaan als profvoetballer te beëindigen\", liet hij via de club weten. Tottenham en de Franse bond eerden hem met lovende woorden."
-      ],
-      "namen": [
-        "Hugo Lloris",
-        "Frankrijk",
-        "Tottenham Hotspur",
-        "Los Angeles FC"
-      ],
-      "bronnen": [
-        {
-          "naam": "BBC Sport",
-          "url": "https://www.bbc.co.uk/sport/football/articles/cq9vw4n2g01po"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/hugo-lloris-39-zet-punt-achter-loopbaan"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-11-oranjevrouwen-loten-japan-mexico-algerije",
-      "datum": "2026-12-11",
-      "tijd": "23:46",
-      "sport": "voetbal",
-      "titel": "Oranjevrouwen treffen Japan, Mexico en Algerije op WK 2027",
-      "intro": "Bij de loting in Rio de Janeiro is Oranje in groep G beland met Japan, Mexico en Algerije. Het duel met Japan wordt gespeeld in het Maracanã, midden in de Nederlandse nacht.",
-      "artikel": [
-        "Nederland zat bij de loting in pot 2 en moest dus een land uit de hoogste pot treffen. Dat werd Japan, wereldkampioen van 2011 en vijfde op de FIFA-ranglijst. Mexico (28e) en Algerije (73e) staan een stuk lager dan Oranje, dat negende is. Grote favorieten als titelhouder Spanje, het Engeland van Sarina Wiegman en de Verenigde Staten ontloopt de ploeg in de groepsfase. Op het WK van 2019 won Oranje ook al eens van Japan.",
-        "Bondscoach Arjan Veurink was tevreden. \"Ik vind het leuk dat we niet tegen Europese landen uitkomen\", zei hij tegen de NOS. Japan noemde hij wel een topland, omdat bijna alle Japanse speelsters in Engeland spelen.",
-        "Ook het schema is bekend. Tegen Algerije en Mexico speelt Oranje in Fortaleza, om 20.00 en 21.00 uur Nederlandse tijd. Het duel met Japan in het Maracanã, waar ook de opening en de finale zijn, begint om 01.00 uur in de nacht van 2 op 3 juli. Dat Oranje laat in het schema staat, komt Veurink goed uit: in juni speelt de ploeg eerst nog Nations League tegen Zweden en Schotland. Het WK in Brazilië duurt van 24 juni tot en met 25 juli; drie deelnemers zijn nog niet bekend."
-      ],
-      "namen": [
-        "Oranje",
-        "Arjan Veurink",
-        "Japan",
-        "Mexico",
-        "Algerije"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS – loting",
-          "url": "https://nos.nl/l/2643387"
-        },
-        {
-          "naam": "NOS – speelschema",
-          "url": "https://nos.nl/l/2643430"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/nederlands-vrouwenelftal-treft-japan-mexico-en-algerije-op-het-wk-2027"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-11-littler-wint-van-kist-opening-wk-darts",
-      "datum": "2026-12-11",
-      "tijd": "23:46",
-      "sport": "darten",
-      "titel": "Littler zonder setverlies langs Kist op openingsavond WK",
-      "intro": "Titelhouder Luke Littler is het WK darts in Londen begonnen met een 3-0 zege op Christian Kist. Kist kreeg in de derde set nog een kans om een set te pakken, maar miste.",
-      "artikel": [
-        "De eerste set was in één richting: Kist kreeg geen enkele pijl op een dubbel. In de tweede en derde set won de Nederlander bij elkaar drie legs, en in de laatste set kwam hij terug tot 2-2. Volgens Sporza kreeg hij toen één pijl voor de set, maar die ging mis. Littler gooide een gemiddelde van ruim 102, Kist bleef steken op bijna 92.",
-        "\"Ik had een beetje zenuwen in de eerste set, maar ik speelde en finishte oké\", zei Littler, die de laatste twee WK's won. Hij had al rekening gehouden met een vierde set. Er wordt dit jaar voor het eerst in de grote zaal van Alexandra Palace gespeeld, en dat merkte hij aan de sfeer: meer fans en meer geluid.",
-        "Kist en Littler troffen elkaar eerder bij Littlers WK-debuut in 2024; ook toen werd het 3-0. Verder plaatsten Joe Cullen (3-1 tegen Tommy Morris) en Max Hopp (3-2 tegen debutant Greg Ritchie) zich voor de tweede ronde. Er doen dit jaar meer Nederlanders mee dan ooit."
-      ],
-      "namen": [
-        "Luke Littler",
-        "Christian Kist",
-        "Joe Cullen",
-        "Max Hopp"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643426"
-        },
-        {
-          "naam": "Sporza – liveblog WK darts",
-          "url": "https://sporza.be/nl/2026/12/07/liveblog-wk-darts-titelverdediger-luke-littler-zet-de-toon-met-overwinning-zonder-setverlies-wel-met-bibberend-slot~1796639974972/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-11-recordpodium-500-meter-diniz-zilver-stavanger",
-      "datum": "2026-12-11",
-      "tijd": "23:46",
-      "sport": "schaatsen",
-      "titel": "Recordpodium op 500 meter in Stavanger, eerste medaille Diniz",
-      "intro": "Femke Kok, Angel Daleman en Suzanne Schulting bezetten in Stavanger het hele podium op de 500 meter. Zes keer op rij een volledig Nederlands podium is een record in de wereldbeker. Bij de mannen pakte Sebas Diniz zilver.",
-      "artikel": [
-        "Kok won in 37,58, twee tienden sneller dan Daleman; Schulting werd derde in 37,97. Het record van vijf volledige podia op rij stond sinds 1989 op naam van de Oost-Duitse vrouwen op de 3000 meter. Kok won na een moeizame start van het seizoen voor de tweede week op rij. Volgens haar coach Dennis van der Gun had ze last van haar heup en rug en heeft ze thuis extra aan haar techniek gewerkt.",
-        "De 24-jarige Diniz reed op de 500 meter 34,74 en werd tweede achter Jordan Stolz, die met 34,42 een baanrecord uit 2016 verbrak. Het is de eerste wereldbekermedaille voor Diniz, een week nadat hij in Thialf ten val kwam. \"Nu is het eindelijk gelukt\", zei hij.",
-        "Op de 1500 meter was Ragne Wiklund in eigen land weer veel te sterk voor Joy Beune: het verschil was 1,4 seconde. \"Ik voel me een beetje een figurant\", zei Beune. Bij de mannen won Ning Zhongyan in een baanrecord; Kjeld Nuis, die twijfelde of hij zou gaan, werd vierde op minder dan een seconde."
-      ],
-      "namen": [
-        "Femke Kok",
-        "Angel Daleman",
-        "Suzanne Schulting",
-        "Sebas Diniz",
-        "Jordan Stolz",
-        "Joy Beune",
-        "Ragne Wiklund",
-        "Kjeld Nuis"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS – 500 meter vrouwen",
-          "url": "https://nos.nl/l/2643367"
-        },
-        {
-          "naam": "NOS – Diniz en Nuis",
-          "url": "https://nos.nl/l/2643380"
-        },
-        {
-          "naam": "NOS – Kok terug aan de top",
-          "url": "https://nos.nl/l/2643419"
         }
       ]
     }
