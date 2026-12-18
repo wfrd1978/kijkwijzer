@@ -1,6 +1,179 @@
 {
-  "gemaakt": "2026-12-17T23:58",
+  "gemaakt": "2026-12-18T06:47",
   "verhalen": [
+    {
+      "id": "2026-12-18-dumfries-eerste-goal-real-madrid",
+      "datum": "2026-12-18",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Dumfries scoort eerste doelpunt voor Real Madrid",
+      "intro": "Denzel Dumfries heeft in de Copa del Rey zijn eerste treffer voor Real Madrid gemaakt. De Spaanse topclub won met 1-3 bij vierdeklasser Real Ávila en staat bij de laatste zestien.",
+      "artikel": [
+        "De Oranje-international kreeg voor het eerst sinds begin november weer een basisplaats van trainer José Mourinho, en dat betaalde zich snel uit. In de vijfde minuut werkte Dumfries een voorzet van Brahim Díaz van dichtbij binnen.",
+        "Na rust liep Real Madrid uit. Carlos Espí maakte in de 63ste minuut de 0-2 na een voorzet van Endrick, en Vinícius Júnior zorgde een kwartier voor tijd voor de 0-3. In blessuretijd kwam Real Ávila nog op 1-3: volgens Voetbal International ging een strafschop eerst op de paal, waarna doelman Andrey Lunin de bal in eigen doel werkte; andere verslagen noemen het een benutte strafschop van Darius Fustos.",
+        "Dumfries kwam van Internazionale en speelde nu vijftien officiële duels voor Real, waarin hij eerder alleen een assist gaf. Volgens Voetbal International is hij de negende Nederlander die voor de club scoort, en de eerste sinds Rafael van der Vaart in 2010."
+      ],
+      "namen": [
+        "Denzel Dumfries",
+        "Real Madrid",
+        "Oranje"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/dumfries-betaalt-vertrouwen-mourinho-terug-met-eerste-treffer-voor-real"
+        },
+        {
+          "naam": "VAVEL",
+          "url": "https://www.vavel.com/en/football/2026/12/17/1284182-real-avila-vs-real-madrid-live-latest-score-goals-and-copa-del-rey-updates.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-teze-monaco-eerste-conference-league",
+      "datum": "2026-12-18",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Teze helpt Monaco met 6-0 naar eerste plek in Conference League",
+      "intro": "AS Monaco sloot de competitiefase van de Conference League af met een 6-0 zege op Lincoln Red Imps uit Gibraltar. Jordan Teze scoorde en gaf een assist; Monaco eindigt bovenaan.",
+      "artikel": [
+        "Monaco was al zeker van de volgende ronde, maar liet de ploeg uit Gibraltar in het Stade Louis II geen kans. Al voor rust stond het 5-0. Edan Diop opende na tien minuten de score, daarna scoorde Folarin Balogun na een één-twee met Teze.",
+        "Matthis Abline en Mathys Detourbet maakten er 3-0 en 4-0 van, en vlak voor de pauze schoot Teze zelf de 5-0 binnen. Oud-Ajacied Stanis Idumbo Muzambo maakte vier minuten voor tijd de zesde.",
+        "Lincoln Red Imps, dat eerder in het toernooi met 1-4 van FC Twente verloor, had een paar Nederlanders in de selectie, onder wie Christian Rutjens in de basis. Monaco gaat als nummer één rechtstreeks naar de achtste finales, net als Twente."
+      ],
+      "namen": [
+        "Jordan Teze",
+        "AS Monaco",
+        "Lincoln Red Imps"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/trefzekere-teze-eindigt-met-monaco-aan-kop-in-uecl-na-zesklapper"
+        },
+        {
+          "naam": "AS Monaco",
+          "url": "https://www.asmonaco.com/en/news/as-monaco-cruise-past-lincoln-red-imps-to-reach-the-conference-league-round-of-16"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-wotte-stapt-terug-ado-parkinson",
+      "datum": "2026-12-18",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Wotte stopt als technisch directeur van ADO door parkinson",
+      "intro": "Mark Wotte legt op 1 januari zijn functie als technisch directeur van ADO Den Haag neer. De ziekte van Parkinson speelde mee in zijn besluit; hij blijft als technisch adviseur bij de club.",
+      "artikel": [
+        "De 66-jarige Wotte heeft een lange band met de Haagse club: hij kwam er in 1979 binnen als jonge voetballer en was later jeugdtrainer, hoofd opleidingen, hoofdtrainer en, sinds de zomer van 2025, technisch directeur.",
+        "Zijn taken gaan naar de Schot Steven Gunn, die afgelopen zomer als directeur voetbal begon. Volgens ADO was toen al afgesproken dat hij Wotte op termijn zou opvolgen. Als adviseur blijft Wotte zijn kennis en netwerk inzetten en is hij sparringpartner voor het mannen-, vrouwen- en jeugdvoetbal.",
+        "Sportief zit ADO in zwaar weer. De gepromoveerde club staat na vijftien duels op de voorlaatste plaats van de Eredivisie met tien punten. \"Onze opdracht is helder. We willen in de eredivisie blijven\", zei Gunn."
+      ],
+      "namen": [
+        "Mark Wotte",
+        "ADO Den Haag",
+        "Steven Gunn"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2644370"
+        },
+        {
+          "naam": "ADO Den Haag",
+          "url": "https://www.adodenhaag.nl/nl/nieuws/laatste-nieuws/overig/19566-mark-wotte-nieuw-hoofdstuk-eeuwige-clubliefde"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-van-aert-van-der-poel-rentree-antwerpen",
+      "datum": "2026-12-18",
+      "tijd": "06:47",
+      "sport": "veldrijden",
+      "titel": "Van der Poel en Van Aert maken zaterdag hun rentree in Antwerpen",
+      "intro": "De Wereldbekercross in Antwerpen is zaterdag de eerste cross van de winter voor Mathieu van der Poel én Wout van Aert. Van Aert noemt het WK in Oostende zijn grote doel.",
+      "artikel": [
+        "De mannen starten zaterdag om 15.10 uur aan de Schelde, op een zanderig parcours dat niet veranderd is ten opzichte van vorig jaar. Van der Poel won de cross in Antwerpen vorig jaar en verloor sinds januari 2024 geen enkele cross meer; als regerend wereldkampioen is hij de grote favoriet. Thibau Nys, deze winter nog ongeslagen, slaat Antwerpen over. Nederlands kampioen Tibor Del Grosso is erbij, maar kende een moeizame start van zijn seizoen.",
+        "Van Aert kwam van een wegstage in Spanje en had weinig tijd voor crosstraining. \"Ik ben zeker niet ideaal voorbereid voor de cross in Antwerpen\", zei hij tegen Sporza, en dat is volgens hem bewust. De andere crossen gebruikt hij als aanloop naar het WK eind januari: \"In Oostende wil ik op mijn best zijn.\"",
+        "Over zijn rivaal is Van Aert eerlijk: \"in de cross heeft hij een streepje voor.\" Op de weg rijdt Van Aert in 2027 onder meer Milaan-Sanremo, de Ronde van Vlaanderen, Parijs-Roubaix, de Tour en de Vuelta, maar niet het WK op de weg."
+      ],
+      "namen": [
+        "Wout van Aert",
+        "Mathieu van der Poel",
+        "Tibor Del Grosso"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/17/wout-van-aert-koestert-opvallende-droom-in-de-tour-maar-eerst-wacht-de-cross-het-wk-in-oostende-is-echt-een-doel~1797513984427/"
+        },
+        {
+          "naam": "Sporza (programma Van Aert)",
+          "url": "https://sporza.be/nl/2026/12/17/dit-is-het-programma-van-wout-van-aert-in-2027~1797496950532/"
+        },
+        {
+          "naam": "In de Leiderstrui",
+          "url": "https://www.indeleiderstrui.nl/veldrijden/wereldbeker-antwerpen-2026-rentree-van-grote-twee-met-gedroomd-duel-aan-de-schelde"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-pdm-ploegleider-jan-gisbers-overleden",
+      "datum": "2026-12-18",
+      "tijd": "06:47",
+      "sport": "wielrennen",
+      "titel": "Oud-ploegleider Jan Gisbers van PDM overleden",
+      "intro": "Jan Gisbers, de ploegleider die de Nederlandse wielerploeg PDM eind jaren tachtig naar de wereldtop bracht, is overleden. Hij leed de laatste jaren aan alzheimer.",
+      "artikel": [
+        "Over zijn leeftijd verschillen de bronnen: de NOS meldt dat hij 85 was en woensdagnacht overleed, nieuws.nl schrijft dat hij donderdagochtend op 86-jarige leeftijd stierf, na een val waarbij hij vorige week zijn heup brak. De Eindhovenaar begon als amateurrenner en werd later trainer en begeleider, eerst bij een succesvolle amateurploeg.",
+        "Vanaf 1986 leidde hij PDM, een ploeg met renners als Steven Rooks, Gert-Jan Theunisse, Erik Breukink, Pedro Delgado, Sean Kelly en Greg LeMond. Rooks won in 1988 op de Alpe d'Huez en werd tweede in de Tour; Breukink werd in 1990 derde. De ploeg kende in 1991 ook een groot schandaal, de Intralipid-affaire.",
+        "Oud-renners herinneren hem als een rustige man die veel aan zijn renners overliet. Breukink noemde hem bij de NOS \"een vriendelijke en lieve man, bezeten van het spelletje wielrennen\"."
+      ],
+      "namen": [
+        "Jan Gisbers",
+        "PDM",
+        "Erik Breukink",
+        "Steven Rooks"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2644396"
+        },
+        {
+          "naam": "nieuws.nl",
+          "url": "https://nieuws.nl/sport/necrologie-voormalig-pdm-ploegleider-jan-gisbers-86-overleden"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-paret-peintre-contract-tijdens-behandeling",
+      "datum": "2026-12-18",
+      "tijd": "06:47",
+      "sport": "wielrennen",
+      "titel": "Paret-Peintre krijgt contract tot 2029 tijdens kankerbehandeling",
+      "intro": "Decathlon-CMA CGM heeft het contract van de Franse klimmer Aurélien Paret-Peintre verlengd tot en met 2029, terwijl hij wordt behandeld voor lymfeklierkanker.",
+      "artikel": [
+        "Begin december werd bekend dat de 30-jarige Fransman lymfeklierkanker heeft. De ploeg wil hem met de verlenging nadrukkelijk steunen. Sportief manager Romain Bardet noemde hem een renner die belangrijk is voor de ploeg, \"zowel vanwege zijn sportieve kwaliteiten als vanwege zijn menselijke kwaliteiten\".",
+        "Paret-Peintre won in 2023 een rit in de Giro d'Italia en werd in 2024 vijfde in Luik-Bastenaken-Luik. Zijn broer Valentin rijdt voor Soudal Safety Jogger.",
+        "Zelf bedankte Paret-Peintre de ploeg en de sponsors voor hun vertrouwen. Doorgaan was voor hem vanzelfsprekend: \"Ik voel me er helemaal thuis.\" Ondanks de behandeling kijkt hij vooruit. Hij zegt volledig gemotiveerd te zijn om weer op de fiets te stappen en terug te keren in de mooiste koersen van de kalender. Wanneer dat kan, is nog niet bekend."
+      ],
+      "namen": [
+        "Aurélien Paret-Peintre",
+        "Decathlon-CMA CGM",
+        "Romain Bardet"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2644329"
+        },
+        {
+          "naam": "NOS Sport (diagnose)",
+          "url": "https://nos.nl/l/2642217"
+        }
+      ]
+    },
     {
       "id": "2026-12-17-tiental-ajax-verliest-van-getafe-tussenronde",
       "datum": "2026-12-17",
@@ -1666,190 +1839,6 @@
         {
           "naam": "Sporza",
           "url": "https://sporza.be/nl/matches/voetbal/buitenland/spa/laliga-ea-sports/2026-2027/regulier/16/malaga-fc-barcelona-0-6-barcelona-swingt-als-vanouds-en-haalt-opnieuw-de-sloophamer-boven-tegen-hekkensluiter-malaga~1788775152266/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-13-fc-utrecht-wint-van-fortuna",
-      "datum": "2026-12-13",
-      "tijd": "06:46",
-      "sport": "voetbal",
-      "titel": "FC Utrecht wint van Fortuna en houdt voor het eerst de nul",
-      "intro": "FC Utrecht heeft de eerste thuiswedstrijd onder interim-trainer Mark Otten gewonnen. Een vroege treffer van Yoann Cathline was genoeg tegen Fortuna Sittard: 1-0.",
-      "artikel": [
-        "Na een aanval over rechts van Nordin Amrabat krulde Cathline de bal vanaf de rand van het strafschopgebied in de hoek. Utrecht maakte daarna nog twee doelpunten, maar beide werden afgekeurd wegens buitenspel. Fortuna kwam voor rust niet tot een schot op doel en was ook na de pauze weinig gevaarlijk.",
-        "Otten verraste met zijn opstelling: topscorer Artem Stepanov begon op de bank en Jakov Medic kreeg zijn eerste basisplaats van het seizoen. Het was voor Utrecht pas de tweede thuiszege van het seizoen en de eerste keer dat de ploeg de nul hield.",
-        "Voor Fortuna, dat zevende blijft, was het de eerste uitnederlaag van het seizoen. Volgende week zaterdag sluit Utrecht het kalenderjaar thuis af tegen SC Heerenveen; Fortuna ontvangt dan Sparta Rotterdam."
-      ],
-      "namen": [
-        "FC Utrecht",
-        "Fortuna Sittard",
-        "Yoann Cathline",
-        "Mark Otten"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643527"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/fc-utrecht-vervolgt-opmars-en-maakt-einde-aan-bijzondere-reeks-fortuna"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-13-manon-bakker-zonder-contract-naar-glasgow",
-      "datum": "2026-12-13",
-      "tijd": "06:46",
-      "sport": "veldrijden",
-      "titel": "Manon Bakker rijdt zonder ploeg naar de wereldbeker in Glasgow",
-      "intro": "Veldrijdster Manon Bakker is de beste Nederlandse in de wereldbekerstand, en dat zonder contract of sponsors. Zondag rijdt ze de derde wereldbeker in het Schotse Glasgow.",
-      "artikel": [
-        "Bakker staat vierde in het wereldbekerklassement. Ze won dit seizoen de cross in Niel, werd tweede in Ruddervoorde en stond in Ostrava op het podium van de eerste wereldbeker. Toch heeft ze geen ploeg: haar contract werd niet verlengd en een eigen team met sponsors kwam niet van de grond. Ze betaalt het seizoen uit eigen spaargeld en haar prijzengeld, en vloog samen met haar broer en twee fietsen naar Schotland.",
-        "Haar terugkeer volgt op een lastige periode. Jarenlang reed ze met een beknelde bekkenslagader, waardoor haar resultaten steeds minder werden. Bondscoach Gerben de Knegt regelde uiteindelijk een operatie voor haar. \"Dat ik hier nu sta, heb ik echt aan Gerben te danken\", zegt Bakker tegen de NOS.",
-        "Ze hoopt met goede uitslagen voor volgend jaar weer een contract te verdienen. Bakker brak in 2023 door met een wereldbekerzege in het besneeuwde Val di Sole."
-      ],
-      "namen": [
-        "Manon Bakker"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643582"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-greaves-verslaat-wade-wk-darts",
-      "datum": "2026-12-12",
-      "tijd": "23:58",
-      "sport": "darten",
-      "titel": "Beau Greaves verrast Wade en wint als tweede vrouw ooit op het WK darts",
-      "intro": "De Engelse Beau Greaves heeft op het WK darts in Londen James Wade met 3-0 uitgeschakeld. Ze is pas de tweede vrouw die een partij wint op het WK van de PDC.",
-      "artikel": [
-        "De 22-jarige Greaves, drievoudig wereldkampioene bij de vrouwen, was in het Alexandra Palace vanaf de eerste leg de betere tegen Wade, de nummer acht van de wereld en het achtste reekshoofd. Alleen in de derde set kwam Wade nog tot een beslissende leg, maar ook die ging naar Greaves. Het is de grootste verrassing van het toernooi tot nu toe. Vorig jaar verloor ze in de eerste ronde nog nipt met 3-2 van Daryl Gurney.",
-        "Voor Greaves won alleen Fallon Sherrock een WK-partij: in december 2019 versloeg zij Ted Evetts en kwam ze tot de derde ronde. Greaves won dit seizoen al als eerste vrouw een Players Championship, een toernooi dat meetelt voor de wereldranglijst.",
-        "Voor de Nederlanders was het een gemengde zaterdag. Niels Zonneveld voelde zich naar eigen zeggen wat ziek, maar won met 3-0 van de 63-jarige Amerikaan Gary Mawson, met een gemiddelde van bijna 98. Wessel Nijman won het Nederlandse onderonsje met Jamai van den Herik met 3-2. Jeffrey de Zwaan (0-3 tegen Scott Williams) en Maik Kuivenhoven (2-3 tegen Adam Sevada) zijn uitgeschakeld."
-      ],
-      "namen": [
-        "Beau Greaves",
-        "James Wade",
-        "Niels Zonneveld",
-        "Wessel Nijman",
-        "Jamai van den Herik",
-        "Jeffrey de Zwaan",
-        "Maik Kuivenhoven",
-        "Fallon Sherrock"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643573"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/07/sensatie-op-wk-darts-beau-greaves-stuurt-8e-reekshoofd-james-wade-wandelen-en-is-pas-tweede-vrouw-met-zege-op-wk~1796639974972/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-heerenveen-achtste-zege-tweede-plek",
-      "datum": "2026-12-12",
-      "tijd": "23:58",
-      "sport": "voetbal",
-      "titel": "Heerenveen wint voor achtste keer op rij en is tweede in de Eredivisie",
-      "intro": "sc Heerenveen heeft ook Go Ahead Eagles verslagen: 3-0. Met de achtste competitiezege op rij klimt de Friese ploeg voorlopig naar de tweede plaats.",
-      "artikel": [
-        "In het Abe Lenstra Stadion was Heerenveen voor rust al sterker, maar de doelpunten vielen pas in de tweede helft. Na een snel genomen vrije trap van Sam Kersten bereidde Levi Smans de 1-0 voor, die Dylan Vente onder doelman Jasper Cillessen door schoof. Maxence Rivera maakte een kwartier voor tijd de 2-0 en Jacob Trenskow benutte daarna een strafschop.",
-        "Er was ook een domper: middenvelder Ringo Meerveld moest na een half uur met een blessure van het veld. Go Ahead Eagles miste Melle Meulensteen, die de rest van het seizoen uitvalt met een knieblessure, en kwam voor rust niet tot een schot op doel.",
-        "Heerenveen scoort opvallend vaak laat: in de laatste vier speelronden zeven keer na de 75ste minuut, meer dan elke andere club. Het is pas de tweede keer, na 2005, dat de club in één kalenderjaar achttien duels op het hoogste niveau wint. Ook FC Utrecht won zaterdag: onder interim-trainer Mark Otten werd het 1-0 tegen Fortuna Sittard door een treffer van Yoann Cathline, de eerste keer dit seizoen dat Utrecht de nul hield."
-      ],
-      "namen": [
-        "Heerenveen",
-        "Go Ahead Eagles",
-        "FC Utrecht",
-        "Fortuna Sittard",
-        "Dylan Vente",
-        "Levi Smans",
-        "Ringo Meerveld"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643551"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/heerenveen-vervolgt-indrukwekkende-zegereeks-en-rukt-op-naar-tweede-plek"
-        },
-        {
-          "naam": "NOS (FC Utrecht-Fortuna)",
-          "url": "https://nos.nl/l/2643527"
-        },
-        {
-          "naam": "Voetbal International (FC Utrecht-Fortuna)",
-          "url": "https://www.vi.nl/nieuws/fc-utrecht-vervolgt-opmars-en-maakt-einde-aan-bijzondere-reeks-fortuna"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-excelsior-wint-bij-pec-na-virusweek",
-      "datum": "2026-12-12",
-      "tijd": "23:58",
-      "sport": "voetbal",
-      "titel": "Excelsior wint na week met norovirus overtuigend bij PEC Zwolle",
-      "intro": "Excelsior, dat vorige week een duel moest afgelasten door een uitbraak van het norovirus, heeft met 0-2 gewonnen in Zwolle.",
-      "artikel": [
-        "De Rotterdammers misten nog aanvoerder Casper Widell, aanvaller David Garden en trainer Ruben den Uil, die alle drie nog last hadden van het virus. Assistent Thomas Verhaar stond langs de lijn. Het eigen stadion Woudestein was deze week twee dagen dicht om te worden ontsmet, en het duel met ADO Den Haag van vorige week ging niet door.",
-        "Toch stond Excelsior na anderhalve minuut al voor: Aymen Sliti krulde de bal in de verre hoek. Volgens de NOS was dat het snelste doelpunt van de club sinds het seizoen 1982/1983. Na 22 minuten kopte Jegoian de bal klaar voor Mario Domínguez, die de 0-2 maakte. PEC-trainer Alex Pastoor, die sinds zijn komst begin november nog niet had verloren, wisselde al voor het halfuur dubbel.",
-        "Na rust bleef Excelsior de betere ploeg, maar de score liep niet verder op. Verhaar had vooraf gezegd niet van een verzwakte groep te willen spreken: \"Het uitgangspunt is dat we negentig minuten gas geven.\""
-      ],
-      "namen": [
-        "Excelsior",
-        "PEC Zwolle",
-        "Aymen Sliti",
-        "Mario Domínguez",
-        "Alex Pastoor"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643568"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/excelsior-sluit-roerige-virusweek-af-met-wervelend-optreden-bij-pec-zwolle"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-12-veerman-hoofdrol-dortmund-augsburg",
-      "datum": "2026-12-12",
-      "tijd": "23:58",
-      "sport": "voetbal",
-      "titel": "Veerman staat aan de basis van alle goals bij zege koploper Dortmund",
-      "intro": "Joey Veerman was de grote man bij Borussia Dortmund, dat met 4-2 won van FC Augsburg. Alle vier de doelpunten kwamen uit een spelhervatting die hij nam.",
-      "artikel": [
-        "Veerman gaf twee officiële assists: een hoekschop op het hoofd van Felix Nmecha (3-0) en een vrije trap op Serhou Guirassy (4-0). Ook de eerste twee treffers kwamen uit zijn corners: Augsburg-verdediger Juma Bah werkte er een in eigen doel en Fábio Silva krulde na een slecht weggewerkte hoekschop de 2-0 binnen. In de tweede helft kwam Augsburg nog terug tot 4-2.",
-        "In Duitsland kreeg Veerman veel lof. Volgens Voetbal International scoorde Dortmund voor het eerst sinds de statistieken nauwkeurig worden bijgehouden vier keer uit een standaardsituatie. Aanvoerder Nico Schlotterbeck zei bij Sky Sport: \"Gelukkig had Joey een goede voet vandaag.\"",
-        "Dortmund blijft koploper met dertig punten uit dertien duels. Bayern München kan zondag tegen Hoffenheim weer tot op één punt komen. Volgende week, in het laatste duel voor de winterstop, speelt Dortmund tegen RB Leipzig, dat zaterdag met 4-1 verloor bij 1. FC Köln."
-      ],
-      "namen": [
-        "Joey Veerman",
-        "Borussia Dortmund",
-        "FC Augsburg",
-        "Bayern München",
-        "RB Leipzig"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2643516"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/tovervoet-van-joey-veerman-bejubeld-in-duitsland"
         }
       ]
     }
