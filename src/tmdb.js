@@ -214,10 +214,25 @@ export function naarSeizoenen(seasons) {
     .map((x) => ({ nr: x.season_number, afleveringen: x.episode_count }));
 }
 
+// De leeftijd volgens de Nederlandse Kijkwijzer (AL, 6, 9, 12, 14, 16 of 18), zoals TMDB die kent.
+// Films: uit de Nederlandse uitbrengdata (de bioscooprelease eerst); series: uit de Nederlandse
+// leeftijdsclassificatie. Onbekend: een lege tekst.
+const KIJKWIJZER = ['AL', '6', '9', '12', '14', '16', '18'];
+export function naarLeeftijd(soort, data) {
+  const nl = (lijst) => (lijst ?? []).find((r) => r.iso_3166_1 === 'NL');
+  const schoon = (c) => {
+    const w = String(c ?? '').trim().toUpperCase().replace(/^MG/, '').replace(/\+$/, '');
+    return KIJKWIJZER.includes(w) ? w : '';
+  };
+  if (soort === 'serie') return schoon(nl(data?.content_ratings?.results)?.rating);
+  const uitbreng = (nl(data?.release_dates?.results)?.release_dates ?? []).slice().sort((a, b) => (a.type === 3 ? -1 : 0) - (b.type === 3 ? -1 : 0));
+  return uitbreng.map((r) => schoon(r.certification)).find(Boolean) ?? '';
+}
+
 export async function haalTrailerEnActeurs(soort, tmdbId) {
   const s = TMDB_SOORT[soort];
   const data = await vraag(`/${s}/${tmdbId}`, {
-    append_to_response: s === 'tv' ? 'videos,aggregate_credits' : 'videos,credits',
+    append_to_response: s === 'tv' ? 'videos,aggregate_credits,content_ratings' : 'videos,credits,release_dates',
     include_video_language: 'nl,en',
   });
   return {
@@ -225,6 +240,9 @@ export async function haalTrailerEnActeurs(soort, tmdbId) {
     acteurs: naarActeurs(s === 'tv' ? data.aggregate_credits : data.credits),
     // Een breed beeld uit de film of serie, als 'voorplaat' van de trailer.
     achtergrond: data.backdrop_path ?? '',
+    // De Kijkwijzer-leeftijd ('' als TMDB hem niet kent) en de genres.
+    leeftijd: naarLeeftijd(soort, data),
+    genreIds: (data.genres ?? []).map((g) => g.id).filter(Number.isInteger),
     // Bij series: de seizoenen met hun aantal afleveringen, voor 'Waar ben je?'.
     ...(s === 'tv' ? { seizoenen: naarSeizoenen(data.seasons) } : {}),
   };
