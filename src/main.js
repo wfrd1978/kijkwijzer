@@ -1935,7 +1935,7 @@ async function toonFilms() {
   const titels = await alleTitels();
   if (nr !== schermNr) return;
   app.innerHTML = `
-    ${schermKop('Mijn lijst', aantalTekst(titels.length) + ' · films en series', '', { balk: true })}
+    ${schermKop('Mijn lijst', aantalTekst(titels.length), '', { balk: true })}
     <form class="films-zoek" id="films-zoek-form" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
       <input id="films-zoek" type="search" placeholder="Zoek een film of serie" autocomplete="off" enterkeyhint="search" value="${veilig(filmsZoek)}" aria-label="Zoek een film, serie of acteur" />
