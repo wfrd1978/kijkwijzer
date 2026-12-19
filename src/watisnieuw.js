@@ -2,7 +2,7 @@
 // en in Instellingen een pagina met alle rondes (toonWatIsNieuwOverzicht in main.js).
 // Verander UITGAVE als er een nieuwe ronde is; wie de vorige al zag, krijgt de nieuwe dan één keer.
 // Nieuwe gebruikers krijgen hem niet: die zien alles meteen in de welkomststappen.
-export const UITGAVE = '2026-12';
+export const UITGAVE = '2026-12-2';
 const SLEUTEL = 'watIsNieuwGezien';
 
 export function moetWatIsNieuwTonen() {
@@ -29,6 +29,34 @@ const teken = (symbool, labels = []) => `
 // Alle rondes, de nieuwste bovenaan. 'beeld' is een kleine nagebouwde schets van het onderdeel.
 // De nieuwste ronde verschijnt één keer vanzelf; alle rondes staan in Instellingen → Wat is nieuw.
 export const RONDES = ({ foto = '' } = {}) => [
+  {
+    uitgave: '2026-12-2',
+    maand: 'December 2026 · films en series',
+    schermen: [
+      {
+        label: 'Films en series',
+        titel: 'Leeftijd, waardering en genre',
+        tekst: 'Op de pagina van een film of serie zie je nu de <b>leeftijd volgens de Kijkwijzer</b> (AL, 6, 9, 12, 14, 16 of 18) en de <b>waardering</b> van kijkers bij TMDB. De <b>genres</b> staan erbij: tik op een genre en je ziet alles uit dat genre in je lijst. Je kunt ook een genre typen in het zoekveld, zoals <b>komedie</b>.',
+        waar: 'Mijn lijst → tik op een film of serie',
+        beeld: `
+      <div class="wn-schets" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
+        <span class="leeftijd">12</span>
+        <span class="waardering">★ 7,8 <small>TMDB</small></span>
+        <span class="categorie">Komedie</span>
+        <span class="categorie">Drama</span>
+      </div>`,
+        kleur: ['#3671c6', '#0b1a33'],
+      },
+      {
+        label: 'Films en series',
+        titel: 'Meer zoals dit',
+        tekst: 'Onderaan de pagina van een film of serie staan nu tot twaalf <b>films of series die erop lijken</b>, met jaar, genre en waardering. Tik erop en zet hem met één tik op <b>Wil ik zien</b>. Daarna kom je terug waar je was.',
+        waar: 'Onderaan de pagina van een film of serie',
+        beeld: teken('🎬', ['Lijkt erop', 'Jaar en genre', '+ Wil ik zien']),
+        kleur: ['#1f8a4c', '#0b2a17'],
+      },
+    ],
+  },
   {
     uitgave: '2026-12',
     maand: 'December 2026',
