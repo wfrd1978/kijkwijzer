@@ -901,9 +901,10 @@ async function sportItems(dagen) {
   return items.sort((a, b) => a.start.localeCompare(b.start));
 }
 
-// Eén zender per regel: liefst een van jouw zenders.
+// Eén zender per regel: liefst een zekere van jouw zenders, dan een zekere andere (zoals Eurosport
+// bij een wereldbeker veldrijden, in plaats van 'NOS?'), en pas daarna een onzekere.
 function eenZender(zenders, mijn) {
-  return zenders.find((z) => mijn.includes(z.naam)) ?? zenders[0] ?? null;
+  return zenders.find((z) => z.zeker && mijn.includes(z.naam)) ?? zenders.find((z) => z.zeker) ?? zenders.find((z) => mijn.includes(z.naam)) ?? zenders[0] ?? null;
 }
 
 async function sportVandaagHtml() {
@@ -3167,7 +3168,9 @@ const RING = `<svg class="sportkaart-tekening" viewBox="0 0 400 190" preserveAsp
 </svg>`;
 const SPORT_TEKENING = { schaats: [IJSBAAN, 'ijskaart'], tennis: [TENNISBAAN, 'tenniskaart'], darts: [DARTBORD, 'dartkaart'], vecht: [RING, 'vechtkaart'] };
 
-// Een kalender (fietsen of schaatsen): de eerstvolgende als grote kaart, daaronder de rest.
+// Een kalender (fietsen of schaatsen): de eerstvolgende als grote kaart, daaronder de volgende zes;
+// de rest achter 'Hele kalender', zodat de pagina kort blijft.
+const KALENDER_KORT = 6;
 function kalenderHtml(kal, mijn, { tekening = BERGEN, kaartKlasse = 'koerskaart', label = 'Eerstvolgende', pauze = '' } = {}) {
   const komend = komendeKoersen(kal.koersen, vandaag());
   if (!komend.length) return '<p class="leeg">De kalender voor het volgende seizoen volgt.</p>';
@@ -3205,7 +3208,8 @@ function kalenderHtml(kal, mijn, { tekening = BERGEN, kaartKlasse = 'koerskaart'
         ${eerst.noot ? `<span class="kaart-noot">${veilig(eerst.noot)}</span>` : ''}
       </div>
     </div>
-    <ul class="koersen">${komend.slice(1).map(regel).join('')}</ul>
+    <ul class="koersen">${komend.slice(1, KALENDER_KORT + 1).map(regel).join('')}</ul>
+    ${komend.length > KALENDER_KORT + 1 ? `<details class="kalender-meer"><summary class="stil-link">Hele kalender (nog ${komend.length - KALENDER_KORT - 1}) ›</summary><ul class="koersen">${komend.slice(KALENDER_KORT + 1).map((k, i) => regel(k, i + KALENDER_KORT, komend.slice(1))).join('')}</ul></details>` : ''}
     <p class="bron">Bron: ${veilig(kal.bron ?? `UCI WorldTour-kalender ${kal.seizoen}`)}</p>`;
 }
 
@@ -3695,9 +3699,9 @@ async function vulWielernieuws(nr) {
   const renners = gevolgdeSporters('wielrennen');
   const [data, nieuws] = await Promise.all([haalVerhalen().catch(() => null), renners.length ? haalNieuws().catch(() => null) : null]);
   const fiets = (data?.verhalen ?? []).filter((v) => v.sport === 'wielrennen' || v.sport === 'veldrijden');
-  const verhalen = verhalenVoorJou(fiets, { sporten: ['wielrennen', 'veldrijden'], namen: renners.map((p) => p.naam) }, 4);
+  const verhalen = verhalenVoorJou(fiets, { sporten: ['wielrennen', 'veldrijden'], namen: renners.map((p) => p.naam) }, 2);
   const gezien = new Set();
-  const koppen = renners.flatMap((p) => koppenOver(p, nieuws?.items, 'wielrennen')).filter((x) => !gezien.has(x.link) && gezien.add(x.link)).slice(0, 4);
+  const koppen = renners.flatMap((p) => koppenOver(p, nieuws?.items, 'wielrennen')).filter((x) => !gezien.has(x.link) && gezien.add(x.link)).slice(0, 2);
   if (!vak() || (!verhalen.length && !koppen.length)) return;
   vak().innerHTML = `
     <section class="wielernieuws">

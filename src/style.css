@@ -1832,3 +1832,6 @@ body.typt .balk { display: none; }
 .wielernieuws { margin: 8px 0 26px; }
 .wielernieuws .sport-label { margin-top: 18px; }
 .wieler-koppen .sporter-kop:first-child { margin-top: 4px; }
+.kalender-meer > summary { display: block; margin: 12px 0 4px; cursor: pointer; list-style: none; }
+.kalender-meer > summary::-webkit-details-marker { display: none; }
+.kalender-meer[open] > summary { display: none; }
