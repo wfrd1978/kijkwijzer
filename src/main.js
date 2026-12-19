@@ -2457,6 +2457,49 @@ function titelInfoHtml(titel) {
   return `${leeftijd}${genres.map((g) => `<button class="categorie" data-genre="${veilig(g)}">${veilig(g)}</button>`).join('')}`;
 }
 
+// --- Meer zoals dit: films of series die op deze titel lijken (aanbevelingen en 'vergelijkbaar' van TMDB) ---
+const MAX_LIJKT_OP = 12;
+const lijktOpGeladen = new Map(); // zolang de app open is, zodat terugkomen meteen gaat
+let lijktOpScroll = 0;
+
+function kiesLijktOp(kandidaten, titel, max = MAX_LIJKT_OP) {
+  const gezien = new Set([titelSleutel(titel)]);
+  return kandidaten.filter((t) => {
+    const k = titelSleutel(t);
+    if (gezien.has(k) || t.stemmen < 20) return false;
+    gezien.add(k);
+    return true;
+  }).slice(0, max);
+}
+
+async function toonLijktOp(titel, nr, terugNaarPlek) {
+  const vak = () => (nr === schermNr ? document.getElementById('lijkt-op') : null);
+  if (!leesSleutel()) return;
+  const sleutel = titelSleutel(titel);
+  let lijst = lijktOpGeladen.get(sleutel);
+  if (!lijst) {
+    try {
+      lijst = kiesLijktOp(await haalLijktOp(titel.soort, titel.tmdbId), titel);
+      lijktOpGeladen.set(sleutel, lijst);
+    } catch {
+      return; // Geen verbinding: dan staat de rij er niet.
+    }
+  }
+  const opLijst = new Map((await alleTitels()).map((t) => [titelSleutel(t), t]));
+  if (!vak() || !lijst.length) return;
+  // Het hoofdgenre: het eerste dat TMDB noemt.
+  const onder = (t) => [t.jaar, (t.genreIds ?? []).map((g) => categorieenVan([g])[0]).find(Boolean)].filter(Boolean).map(veilig).join(' · ') || '&nbsp;';
+  vak().innerHTML = `<p class="label">Meer zoals dit</p>${rasterHtml(lijst, opLijst, onder)}`;
+  vak().querySelectorAll('.raster-titel').forEach((knop) =>
+    knop.addEventListener('click', () => {
+      lijktOpScroll = window.scrollY;
+      const t = lijst[Number(knop.dataset.i)];
+      toonBevestigen(t, opLijst.get(titelSleutel(t)), { naam: titel.titel, toon: () => toonTitel(titel.id, { terugNaarPlek: true }) });
+    })
+  );
+  if (terugNaarPlek) window.scrollTo(0, lijktOpScroll);
+}
+
 // --- Trailer en acteurs ---
 
 function extraHtml(titel) {
@@ -4233,7 +4276,7 @@ async function toonActeur(id, { terugNaarPlek = false } = {}) {
 
 // --- Eén titel van je lijst ---
 
-async function toonTitel(id, { naarSterren = false } = {}) {
+async function toonTitel(id, { naarSterren = false, terugNaarPlek = false } = {}) {
   const nr = schermNr;
   const titel = await haalTitel(id);
   if (nr !== schermNr) return;
@@ -4300,6 +4343,8 @@ async function toonTitel(id, { naarSterren = false } = {}) {
 
       <div id="extra">${extraHtml(titel)}</div>
 
+      <div id="lijkt-op"></div>
+
       <button class="verwijder" id="verwijder">Verwijder van mijn lijst</button>
     </section>
   `;
@@ -4331,6 +4376,7 @@ async function toonTitel(id, { naarSterren = false } = {}) {
   if (titel.nieuwBij?.length) bewaar({ nieuwBij: [] });
   verversDiensten(titel, bewaar, nr);
   verversExtra(titel, bewaar, nr);
+  toonLijktOp(titel, nr, terugNaarPlek);
   document.getElementById('extra').addEventListener('click', (e) => {
     if (e.target.closest('#trailer-start')) speelTrailer(titel.trailer);
   });
