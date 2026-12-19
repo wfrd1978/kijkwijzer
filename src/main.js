@@ -2302,12 +2302,14 @@ async function toonOntdekken({ terugNaarPlek = false } = {}) {
   }
 
   // Tips worden opnieuw berekend als je favorieten of je lijst veranderen.
-  const sleutel = `${ontdekSoort}|${ontdekBron}|${eigen.join(',')}|${
+  // ('nagekeken': sinds de controle per titel, zodat een eerder bewaarde, ongefilterde bladzijde niet meer telt.)
+  const sleutel = `${ontdekSoort}|${ontdekBron}|${eigen.join(',')}|${ontdekBron === 'diensten' ? 'nagekeken|' : ''}${
     ontdekBron === 'tips' ? `${favorieten.map((f) => `${f.tmdbId}:${f.sterren}`).join(',')}|${mijnTitels.length}` : ''
   }`;
   const laad = async (pagina) => {
     if (ontdekBron === 'trending') return haalTrending(ontdekSoort, pagina);
-    if (ontdekBron === 'diensten') return haalOpDiensten(ontdekSoort, eigen, pagina);
+    // Het dienstenfilter van TMDB is ruim: per titel nakijken of hij echt bij jouw abonnementen staat.
+    if (ontdekBron === 'diensten') return alleenBijJou(await haalOpDiensten(ontdekSoort, eigen, pagina), eigen, 99, () => nr === schermNr);
     // Lukt het bij één favoriet niet, dan tellen de andere gewoon mee.
     const per = await Promise.all(
       favorieten.map((favoriet) =>
@@ -2357,7 +2359,7 @@ async function toonOntdekken({ terugNaarPlek = false } = {}) {
   const metMeer = ontdekBron !== 'tips' && stand.pagina < 5;
   const teken = () => {
     vak.innerHTML = stand.titels.length
-      ? `${rasterHtml(stand.titels, opLijst)}
+      ? `${rasterHtml(stand.titels, opLijst, (t) => [t.jaar, t.bijJou?.[0]].filter(Boolean).map(veilig).join(' · ') || '&nbsp;')}
          ${metMeer ? '<button class="tweede-knop" id="meer">Meer laden</button>' : ''}
          ${ontdekBron === 'diensten' ? JUSTWATCH : ''}${BRON}`
       : `<p class="leeg">${ontdekBron === 'tips' ? 'Nog geen tips gevonden. Geef meer titels 4 of 5 sterren.' : 'Niets gevonden.'}</p>`;
