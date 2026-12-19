@@ -861,6 +861,8 @@ p.rij { display: block; }
 /* Kop van een blok op Vandaag met een link rechts */
 .blok-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
 .blok-kop .vak-kop { margin: 0; }
+.lijst-kop { margin-top: 22px; }
+.lijst-kop[hidden] { display: none; }
 .blok-link { flex: none; font-size: 0.85rem; color: var(--zacht); text-decoration: none; }
 .nieuw-label { align-self: flex-start; padding: 2px 8px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 

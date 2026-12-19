@@ -1935,7 +1935,7 @@ async function toonFilms() {
   const titels = await alleTitels();
   if (nr !== schermNr) return;
   app.innerHTML = `
-    ${schermKop('Mijn lijst', aantalTekst(titels.length), '', { balk: true })}
+    ${schermKop('Films & series', '', '', { balk: true })}
     <form class="films-zoek" id="films-zoek-form" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
       <input id="films-zoek" type="search" placeholder="Zoek een film of serie" autocomplete="off" enterkeyhint="search" value="${veilig(filmsZoek)}" aria-label="Zoek een film, serie of acteur" />
@@ -1947,6 +1947,7 @@ async function toonFilms() {
       <span class="ontdek-posters" id="ontdek-posters" aria-hidden="true"></span>
       <span class="ontdek-pijl" aria-hidden="true">›</span>
     </a>
+    <div class="blok-kop lijst-kop" id="lijst-kop"><h2 class="vak-kop">Mijn lijst</h2><span class="zacht" id="lijst-aantal">${aantalTekst(titels.length)}</span></div>
     <div class="segment tabs-lijn" id="films-tabs" role="tablist">${Object.entries(FILMS_TABS)
       .map(([k, naam]) => `<button role="tab" aria-selected="${k === filmsTab}" data-tab="${k}">${naam} <span class="tab-aantal" data-aantal="${k}">${titels.filter((t) => LIJST_STATUSSEN[k].includes(t.status)).length}</span></button>`)
       .join('')}</div>
@@ -1972,13 +1973,14 @@ async function toonFilms() {
     for (const k of Object.keys(FILMS_TABS)) {
       document.querySelector(`[data-aantal="${k}"]`).textContent = titels.filter((t) => LIJST_STATUSSEN[k].includes(t.status)).length;
     }
-    const kop = document.querySelector('.schermkop-boven');
-    if (kop) kop.textContent = `${aantalTekst(titels.length)} · films en series`;
+    const aantal = document.getElementById('lijst-aantal');
+    if (aantal) aantal.textContent = aantalTekst(titels.length);
     toonLijstTab(vak, filmsTab, titels, naWijziging);
   };
   const tekenVak = () => {
     const zoekt = Boolean(filmsZoek.trim());
     segment.hidden = zoekt;
+    document.getElementById('lijst-kop').hidden = zoekt;
     document.getElementById('ontdek-link').hidden = zoekt;
     if (zoekt) tekenZoek();
     else toonLijstTab(vak, filmsTab, titels, naWijziging);
@@ -2019,6 +2021,7 @@ async function toonFilms() {
     }
     tekenZoek();
     segment.hidden = true;
+    document.getElementById('lijst-kop').hidden = true;
     document.getElementById('ontdek-link').hidden = true;
     if (leesSleutel()) wacht = setTimeout(() => zoek(filmsZoek), 400);
   });
