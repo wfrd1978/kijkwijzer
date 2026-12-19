@@ -2447,14 +2447,20 @@ async function verversDiensten(titel, bewaar, nr) {
 
 // Kijkwijzer-leeftijd en genres onder de titel. Tik op een genre: alles uit dat genre in Mijn lijst.
 const LEEFTIJD_UITLEG = { AL: 'Alle leeftijden' };
+// Een waardering als 7,8 (Nederlandse komma, altijd één decimaal).
+const cijfer = (n) => n.toFixed(1).replace('.', ',');
 function titelInfoHtml(titel) {
   const genres = [...new Set((bekendeGenres()[titelSleutel(titel)] ?? []).map((g) => categorieenVan([g])[0]).filter(Boolean))];
   const l = titel.leeftijd;
   const leeftijd = l
     ? `<span class="leeftijd leeftijd-${veilig(l)}" title="Kijkwijzer: ${veilig(LEEFTIJD_UITLEG[l] ?? `${l} jaar en ouder`)}" aria-label="Kijkwijzer: ${veilig(LEEFTIJD_UITLEG[l] ?? `${l} jaar en ouder`)}">${veilig(l)}</span>`
     : '';
-  if (!leeftijd && !genres.length) return '';
-  return `${leeftijd}${genres.map((g) => `<button class="categorie" data-genre="${veilig(g)}">${veilig(g)}</button>`).join('')}`;
+  const w = titel.waardering;
+  const waardering = w
+    ? `<span class="waardering" aria-label="Waardering van TMDB-gebruikers: ${cijfer(w.score)} van 10, ${w.stemmen} stemmen">★ ${cijfer(w.score)} <small>TMDB</small></span>`
+    : '';
+  if (!leeftijd && !waardering && !genres.length) return '';
+  return `${leeftijd}${waardering}${genres.map((g) => `<button class="categorie" data-genre="${veilig(g)}">${veilig(g)}</button>`).join('')}`;
 }
 
 // --- Meer zoals dit: films of series die op deze titel lijken (aanbevelingen en 'vergelijkbaar' van TMDB) ---
@@ -2488,7 +2494,9 @@ async function toonLijktOp(titel, nr, terugNaarPlek) {
   const opLijst = new Map((await alleTitels()).map((t) => [titelSleutel(t), t]));
   if (!vak() || !lijst.length) return;
   // Het hoofdgenre: het eerste dat TMDB noemt.
-  const onder = (t) => [t.jaar, (t.genreIds ?? []).map((g) => categorieenVan([g])[0]).find(Boolean)].filter(Boolean).map(veilig).join(' · ') || '&nbsp;';
+  const onder = (t) =>
+    [t.jaar, (t.genreIds ?? []).map((g) => categorieenVan([g])[0]).find(Boolean), t.score && t.stemmen >= 10 ? `★ ${cijfer(t.score)}` : '']
+      .filter(Boolean).map(veilig).join(' · ') || '&nbsp;';
   vak().innerHTML = `<p class="label">Meer zoals dit</p>${rasterHtml(lijst, opLijst, onder)}`;
   vak().querySelectorAll('.raster-titel').forEach((knop) =>
     knop.addEventListener('click', () => {
@@ -2554,8 +2562,8 @@ async function verversExtra(titel, bewaar, nr) {
   // Titels van vóór de voorplaat (zonder 'achtergrond') worden één keer extra bijgewerkt.
   // Series van vóór stap 15 (zonder seizoenen) ook.
   // Zonder acteurs (bijvoorbeeld omdat TMDB ze eerder even niet gaf) opnieuw proberen, hooguit één keer per dag.
-  // Titels van vóór de Kijkwijzer-leeftijd (zonder 'leeftijd') ook één keer.
-  const compleet = 'achtergrond' in titel && 'leeftijd' in titel && (titel.soort !== 'serie' || 'seizoenen' in titel) && (titel.acteurs?.length || titel.extraOp === vandaag());
+  // Titels van vóór de leeftijd en waardering (zonder 'waardering') ook één keer.
+  const compleet = 'achtergrond' in titel && 'waardering' in titel && (titel.soort !== 'serie' || 'seizoenen' in titel) && (titel.acteurs?.length || titel.extraOp === vandaag());
   if (titel.extraOp && compleet && dagenSinds(new Date(titel.extraOp)) < EXTRA_VERVERS_DAGEN) return;
   try {
     // De genres staan apart (niet bij je titels en niet in de backup), net als in Mijn lijst.

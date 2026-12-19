@@ -229,6 +229,13 @@ export function naarLeeftijd(soort, data) {
   return uitbreng.map((r) => schoon(r.certification)).find(Boolean) ?? '';
 }
 
+// Pas vanaf tien stemmen zegt het gemiddelde iets; anders null.
+export function naarWaardering(data) {
+  const score = data?.vote_average;
+  const stemmen = data?.vote_count ?? 0;
+  return typeof score === 'number' && score > 0 && stemmen >= 10 ? { score: Math.round(score * 10) / 10, stemmen } : null;
+}
+
 export async function haalTrailerEnActeurs(soort, tmdbId) {
   const s = TMDB_SOORT[soort];
   const data = await vraag(`/${s}/${tmdbId}`, {
@@ -243,6 +250,8 @@ export async function haalTrailerEnActeurs(soort, tmdbId) {
     // De Kijkwijzer-leeftijd ('' als TMDB hem niet kent) en de genres.
     leeftijd: naarLeeftijd(soort, data),
     genreIds: (data.genres ?? []).map((g) => g.id).filter(Number.isInteger),
+    // De gemiddelde waardering van TMDB-gebruikers (0 tot 10) met het aantal stemmen.
+    waardering: naarWaardering(data),
     // Bij series: de seizoenen met hun aantal afleveringen, voor 'Waar ben je?'.
     ...(s === 'tv' ? { seizoenen: naarSeizoenen(data.seasons) } : {}),
   };

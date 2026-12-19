@@ -167,3 +167,12 @@ describe('naarLeeftijd (Kijkwijzer)', () => {
     expect(naarLeeftijd('film', {})).toBe('');
   });
 });
+
+import { naarWaardering } from '../src/tmdb.js';
+describe('naarWaardering', () => {
+  it('afgerond op één decimaal, pas vanaf tien stemmen', () => {
+    expect(naarWaardering({ vote_average: 8.369, vote_count: 3600 })).toEqual({ score: 8.4, stemmen: 3600 });
+    expect(naarWaardering({ vote_average: 9, vote_count: 4 })).toBe(null);
+    expect(naarWaardering({})).toBe(null);
+  });
+});
