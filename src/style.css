@@ -1828,3 +1828,7 @@ body.typt .balk { display: none; }
 .verhaal-regel.is-groot .verhaal-foto.staand { aspect-ratio: 4 / 3; }
 .verhaal-beeld.staand { height: 260px; }
 .staand img.is-persoon { object-position: 50% 14%; }
+/* Wielernieuws bovenaan Sport → Fietsen (zoals Sportnieuws op Vandaag). */
+.wielernieuws { margin: 8px 0 26px; }
+.wielernieuws .sport-label { margin-top: 18px; }
+.wieler-koppen .sporter-kop:first-child { margin-top: 4px; }

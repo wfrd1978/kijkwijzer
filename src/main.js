@@ -3687,6 +3687,27 @@ async function vulSporters(nr, sport, kalender = null) {
     </section>`;
 }
 
+// Bovenaan Fietsen: Wielernieuws, zoals Sportnieuws op Vandaag. De verhalen over wielrennen en veldrijden
+// (die over jouw renners eerst), en daaronder de koppen van NOS en Wielerflits over jouw renners.
+async function vulWielernieuws(nr) {
+  const vak = () => (nr === schermNr ? document.getElementById('mijn-sporters-wielrennen') : null);
+  if (!vak()) return;
+  const renners = gevolgdeSporters('wielrennen');
+  const [data, nieuws] = await Promise.all([haalVerhalen().catch(() => null), renners.length ? haalNieuws().catch(() => null) : null]);
+  const fiets = (data?.verhalen ?? []).filter((v) => v.sport === 'wielrennen' || v.sport === 'veldrijden');
+  const verhalen = verhalenVoorJou(fiets, { sporten: ['wielrennen', 'veldrijden'], namen: renners.map((p) => p.naam) }, 4);
+  const gezien = new Set();
+  const koppen = renners.flatMap((p) => koppenOver(p, nieuws?.items, 'wielrennen')).filter((x) => !gezien.has(x.link) && gezien.add(x.link)).slice(0, 4);
+  if (!vak() || (!verhalen.length && !koppen.length)) return;
+  vak().innerHTML = `
+    <section class="wielernieuws">
+      ${blokKop('Wielernieuws', { href: '#/verhalen', tekst: 'Alle verhalen' })}
+      ${verhalen.length ? `<ol class="verhalen op-vandaag">${verhalen.map((v) => verhaalRegel(v)).join('')}</ol>` : ''}
+      ${koppen.length ? `<h3 class="label sport-label">Over jouw renners</h3><div class="wieler-koppen">${koppen.map(kopLink).join('')}</div>` : ''}
+    </section>`;
+  vulVerhaalFotos(vak(), verhalen);
+}
+
 // Tegels om sporters te kiezen (Instellingen), eerst zonder en daarna met foto.
 function sportersTegels(sport, fotos = {}) {
   const gekozen = leesSporters()[sport];
@@ -4051,7 +4072,8 @@ async function toonSport() {
     ${mijn.length ? '' : '<p class="bron sport-tip">Kies in <a href="#/instellingen">Instellingen</a> je sportzenders, dan zie je wat jij live kunt volgen.</p>'}
   `;
   // De eerstvolgende UFC-avond erbij zodra die binnen is.
-  for (const s of ['wielrennen', 'schaatsen', 'tennis', 'darten']) if (tabs.includes(s)) vulSporters(nr, s);
+  if (tabs.includes('wielrennen')) vulWielernieuws(nr);
+  for (const s of ['schaatsen', 'tennis', 'darten']) if (tabs.includes(s)) vulSporters(nr, s);
   if (tabs.includes('vechtsport')) {
     haalVecht().then((vecht) => {
       vulSporters(nr, 'vechtsport', vechtKalender(vecht));
