@@ -758,7 +758,8 @@ function toonBevestigen(t, alOpLijst, terug = { naam: 'Mijn lijst', toon: () => 
 }
 
 // Een raster met posters (Ontdekken, acteurs). 'onder' is een extra regel per titel, zoals een rol.
-function rasterHtml(titels, opLijst, onder = (t) => (t.jaar ? veilig(t.jaar) : '&nbsp;')) {
+// 'dienst': waar je hem kunt kijken (bij jouw diensten), als los labeltje onder de tekst.
+function rasterHtml(titels, opLijst, onder = (t) => (t.jaar ? veilig(t.jaar) : '&nbsp;'), dienst = () => '') {
   return `<ul class="raster">${titels
     .map(
       (t, i) => `
@@ -767,6 +768,7 @@ function rasterHtml(titels, opLijst, onder = (t) => (t.jaar ? veilig(t.jaar) : '
         ${opLijst.has(titelSleutel(t)) ? `<span class="raster-label">${veilig(opLijst.get(titelSleutel(t)).status ?? 'Op je lijst')}</span>` : ''}
         <strong>${veilig(t.titel)}</strong>
         <span>${onder(t)}</span>
+        ${dienst(t) ? `<span class="raster-dienst">${veilig(dienst(t))}</span>` : ''}
       </button></li>`
     )
     .join('')}</ul>`;
@@ -2214,7 +2216,7 @@ async function tekenOpMaatUit() {
     <p class="opmaat-begrepen"><b>Gezocht op</b> ${veilig(uitleg || 'alles')}</p>
     ${
       titels.length
-        ? `${rasterHtml(titels, opLijst, (t) => [t.reden || t.jaar, t.bijJou?.[0]].filter(Boolean).map(veilig).join(' · ') || '&nbsp;')}${BRON}`
+        ? `${rasterHtml(titels, opLijst, (t) => veilig(t.reden || t.jaar || '') || '&nbsp;', (t) => t.bijJou?.[0])}${BRON}`
         : '<p class="leeg">Niets gevonden. Kies wat minder, of probeer andere woorden.</p>'
     }`;
   vak.querySelectorAll('.raster-titel').forEach((knop) =>
@@ -2359,7 +2361,7 @@ async function toonOntdekken({ terugNaarPlek = false } = {}) {
   const metMeer = ontdekBron !== 'tips' && stand.pagina < 5;
   const teken = () => {
     vak.innerHTML = stand.titels.length
-      ? `${rasterHtml(stand.titels, opLijst, (t) => [t.jaar, t.bijJou?.[0]].filter(Boolean).map(veilig).join(' · ') || '&nbsp;')}
+      ? `${rasterHtml(stand.titels, opLijst, undefined, (t) => t.bijJou?.[0])}
          ${metMeer ? '<button class="tweede-knop" id="meer">Meer laden</button>' : ''}
          ${ontdekBron === 'diensten' ? JUSTWATCH : ''}${BRON}`
       : `<p class="leeg">${ontdekBron === 'tips' ? 'Nog geen tips gevonden. Geef meer titels 4 of 5 sterren.' : 'Niets gevonden.'}</p>`;
