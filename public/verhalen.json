@@ -1,6 +1,136 @@
 {
-  "gemaakt": "2026-12-19T23:47",
+  "gemaakt": "2026-12-20T06:47",
   "verhalen": [
+    {
+      "id": "2026-12-20-psv-winterkampioen-de-bruyne",
+      "datum": "2026-12-20",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "PSV kan als koploper de winterstop in, De Bruyne lijkt op komst",
+      "intro": "PSV sluit de Eredivisie vanavond af tegen PEC Zwolle en gaat vrijwel zeker als koploper de winterstop in. Volgens de NOS kan Kevin De Bruyne voor anderhalf jaar bij de Eindhovenaren tekenen.",
+      "artikel": [
+        "PSV begint aan deze laatste speeldag van 2026 met drie punten voorsprong op Ajax, en met een veel beter doelsaldo (+36 tegen +25). Ajax speelt vanmiddag eerst bij Go Ahead Eagles; PSV ontvangt om 20.00 uur PEC Zwolle. Dat is een gunstige tegenstander: volgens Voetbal International won PSV de laatste elf thuisduels met PEC in de Eredivisie, met 45-9 als doelcijfers.",
+        "Blijft PSV bovenaan, dan is het de vierde winterstop op rij als koploper. Dat lukte eerder alleen PSV zelf, zes seizoenen achter elkaar tussen 1987/88 en 1992/93. In de afgelopen drie seizoenen werd PSV onder trainer Peter Bosz na de winterstop telkens ook echt kampioen.",
+        "Intussen lijkt PSV een grote naam binnen te halen. De NOS meldt dat De Bruyne (35) bij Napoli vertrekt en voor anderhalf jaar kan tekenen, met een optie voor nog een seizoen. Analist Imke Courtois noemt het een signaal: PSV is volgens haar niet alleen een opleidingsclub, maar \"nu ook een bestemming voor gevestigde\" sterren. Ron Jans vindt de Belg nog altijd heel goed. Een officiële bevestiging van de clubs is er nog niet."
+      ],
+      "namen": [
+        "PSV",
+        "Ajax",
+        "PEC Zwolle",
+        "Go Ahead Eagles",
+        "Kevin De Bruyne",
+        "Napoli",
+        "Peter Bosz"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644725"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/psv-stevent-af-op-zeldzame-vierde-wintertitel-op-rij"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-barcelona-wint-van-real-sociedad",
+      "datum": "2026-12-20",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Barcelona met tien man langs Real Sociedad",
+      "intro": "Koploper FC Barcelona heeft in LaLiga met 3-0 van Real Sociedad gewonnen. Raphinha scoreerde twee keer in de eerste vijf minuten; Gerard Martín kreeg nog voor rust rood.",
+      "artikel": [
+        "Raphinha had in Camp Nou maar 34 seconden nodig: hij tikte een voorzet van Rodri binnen voordat Real Sociedad de bal had aangeraakt. In de vijfde minuut verraste de Braziliaanse aanvoerder de keeper met een vrije trap in de korte hoek. Het waren zijn 23ste en 24ste competitiedoelpunten van dit seizoen.",
+        "Tegen het einde van de eerste helft raakte verdediger Gerard Martín een tegenstander hard met zijn voet in het gezicht en moest hij met rood van het veld. Barcelona bleef ook met tien man de betere ploeg. Invaller João Cancelo schoot kort na rust van afstand de 3-0 binnen en vierde dat met zijn handen als een bril voor zijn ogen, volgens Voetbal International een verwijzing naar zijn eigen opvallende rode kaart in de beker.",
+        "Er was ook een domper: doelman Joan García moest een halfuur voor tijd na een botsing met Pau Cubarsí naar de kant. Dominik Livakovic verving hem en verrichtte nog een paar goede reddingen. Barcelona blijft zo aan kop in Spanje."
+      ],
+      "namen": [
+        "FC Barcelona",
+        "Real Sociedad",
+        "Raphinha",
+        "João Cancelo",
+        "Gerard Martín",
+        "Joan García"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644713"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/ook-met-tien-man-heeft-barcelona-niets-te-vrezen-van-real-sociedad"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/spa/laliga-ea-sports/2026-2027/regulier/17/fc-barcelona-real-sociedad-hij-trapte-hem-vol-in-het-gezicht-zelfs-na-rode-kaart-dendert-barcelona-verder-richting-12e-zege-op-rij~1788775210583/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-roma-onderuit-tegen-juventus-milan-gelijk",
+      "datum": "2026-12-20",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Roma ook onderuit tegen Juventus, Milan laat punten liggen",
+      "intro": "AS Roma heeft in de Serie A voor de derde keer op rij verloren: Juventus won in Rome met 0-3. AC Milan speelde thuis tegen Como 1-1.",
+      "artikel": [
+        "Roma begon met drie Nederlanders: Marten de Roon, Devyne Rensch en Donyell Malen. Juventus, met Teun Koopmeiners in de basis, kwam na ruim een kwartier op voorsprong via Randal Kolo Muani. Vlak voor rust haalde keeper Mile Svilar een tegenstander neer en Nick Woltemade benutte de strafschop.",
+        "Trainer Gian Piero Gasperini haalde De Roon en Rensch in de rust naar de kant. Roma kreeg daarna wel kansen, maar Francisco Conceição maakte er in de slotfase 0-3 van. Malen speelde volgens Voetbal International een anonieme wedstrijd. Roma was tot begin december ongeslagen, maar verloor daarna van Bologna, Lazio en nu Juventus en is afgezakt naar de vierde plaats.",
+        "Eerder op de avond kwam Milan, de nummer drie, in San Siro niet verder dan 1-1 tegen Como. Christian Pulisic scoorde vlak voor rust, Nico Paz maakte na rust gelijk. Milan staat na twee gelijke spelen op rij zeven punten achter koploper Lazio. Begin januari gaat de Serie A verder."
+      ],
+      "namen": [
+        "AS Roma",
+        "Juventus",
+        "AC Milan",
+        "Como",
+        "Marten de Roon",
+        "Devyne Rensch",
+        "Donyell Malen",
+        "Teun Koopmeiners",
+        "Nick Woltemade"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644708"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/as-roma-is-het-kwijt-juventus-veel-te-sterk-in-stadio-olimpico"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-zinchenko-van-ajax-naar-antwerp",
+      "datum": "2026-12-20",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Zinchenko kiest niet voor Ajax maar voor Antwerp",
+      "intro": "Oleksandr Zinchenko, die de afgelopen tijd bij Ajax revalideerde, heeft tot het einde van het seizoen getekend bij het Belgische Antwerp.",
+      "artikel": [
+        "De 30-jarige Oekraïner kwam begin februari naar Ajax, maar een zware knieblessure hield hem daarna lang aan de kant; hij speelde maar twee wedstrijden voor de Amsterdammers. De laatste maanden hield hij in Amsterdam zijn conditie op peil en trainde hij geregeld mee. Trainer Míchel sprak vorige week nog lovend over hem, maar een nieuw contract bij Ajax kwam er niet.",
+        "Antwerp haalt Zinchenko vooral voor zijn ervaring. De club speelde volgens Sporza eind november nog met vijf basisspelers jonger dan twintig jaar, en het gebrek aan ervaring wordt gezien als een reden voor de tegenvallende resultaten. Zinchenko speelde zes seizoenen bij Manchester City en drie bij Arsenal en won onder meer vier keer de Premier League.",
+        "Wie zijn trainer wordt, is nog niet duidelijk. Antwerp nam deze maand afscheid van Marvin Compper; volgens Voetbal International praat de club met Pascal Jansen."
+      ],
+      "namen": [
+        "Oleksandr Zinchenko",
+        "Ajax",
+        "Royal Antwerp FC",
+        "Pascal Jansen"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/19/antwerp-verrast-met-de-komst-van-ervaren-oleksandr-zintsjenko-die-bij-city-en-arsenal-speelde~1797692522338/"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/geen-ajax-maar-antwerp-zinchenko-tekent-in-belgie"
+        }
+      ]
+    },
     {
       "id": "2026-12-19-van-der-poel-wint-rentree-antwerpen",
       "datum": "2026-12-19",
@@ -1698,122 +1828,6 @@
         {
           "naam": "NOS Sport",
           "url": "https://nos.nl/artikel/2644078-wielrenner-bouwman-opgepikt-door-unibet-rose-rockets-ook-oomen-vindt-nieuwe-ploeg"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-15-hull-verslaat-tottenham",
-      "datum": "2026-12-15",
-      "tijd": "06:58",
-      "sport": "voetbal",
-      "titel": "Fouten kosten Tottenham de zege bij Hull City",
-      "intro": "Tottenham Hotspur verloor maandagavond met 2-0 bij promovendus Hull City. Beide doelpunten kwamen voort uit fouten van de Londenaren zelf.",
-      "artikel": [
-        "Na tien minuten ging het al mis voor de ploeg van trainer Roberto De Zerbi. Doelman Antonín Kinsky greep mis bij een lange bal en werkte die uiteindelijk zelf in zijn eigen doel. Kort daarna maakte Mohammed Kudus, oud-speler van Ajax, hands in het strafschopgebied. Oli McBurnie benutte de penalty: 2-0.",
-        "Daarna liet Hull het initiatief aan Tottenham, dat bijna tachtig procent balbezit had en 21 keer schoot, maar niet scoorde. Micky van de Ven kwam in de slotfase het dichtst bij een treffer: zijn inzet ging via de vingers van de keeper tegen de lat. Jan Paul van Hecke ontbrak door ziekte en Xavi Simons is nog langere tijd geblesseerd.",
-        "\"We hebben te veel fouten gemaakt, ook in de laatste pass\", zei De Zerbi na afloop bij de BBC. Tottenham was de laatste vier duels ongeslagen, maar scoort weinig: zestien goals in vijftien wedstrijden. Hull is nu vijf duels ongeslagen en staat zesde in de Premier League, vier punten achter nummer twee Manchester City."
-      ],
-      "namen": [
-        "Tottenham Hotspur",
-        "Hull City",
-        "Micky van de Ven",
-        "Mohammed Kudus",
-        "Roberto De Zerbi"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/persoonlijke-fouten-maken-einde-aan-sterke-serie-spurs"
-        },
-        {
-          "naam": "BBC Sport (samenvatting)",
-          "url": "https://www.bbc.co.uk/sport/football/videos/c98r7440xzgyo"
-        },
-        {
-          "naam": "BBC Sport (analyse)",
-          "url": "https://www.bbc.co.uk/sport/football/articles/cmlyjld7l890o"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-15-acerbi-stopt-met-voetbal",
-      "datum": "2026-12-15",
-      "tijd": "06:58",
-      "sport": "voetbal",
-      "titel": "Europees kampioen Acerbi (38) stopt met voetballen",
-      "intro": "De Italiaanse verdediger Francesco Acerbi heeft een punt gezet achter zijn loopbaan. Sinds zijn vertrek bij Inter afgelopen zomer zat hij zonder club.",
-      "artikel": [
-        "Acerbi maakte zijn besluit maandag bekend in een lange verklaring via zijn zaakwaarnemers. Hij was transfervrij sinds zijn contract bij Internazionale op 30 juni afliep, en werd nog in verband gebracht met clubs in de Verenigde Staten en Saudi-Arabië. \"Mijn verhaal als speler eindigt vandaag, maar mijn liefde voor het voetbal nooit\", schreef hij. Hij wil in een andere rol in de sport blijven, maar zei niet welke.",
-        "Zijn loopbaan was bijzonder. In 2013 kreeg hij twee keer de diagnose teelbalkanker, en hij worstelde ook met een alcoholverslaving en een depressie. Toch keerde hij terug op het hoogste niveau. Hij werd in 2021 Europees kampioen met Italië en won met Inter twee keer de Serie A.",
-        "De Champions League won hij niet: met Inter verloor hij twee keer de finale, de laatste vorig jaar tegen Paris Saint-Germain. Acerbi speelde 423 wedstrijden in de Serie A, onder meer voor Sassuolo, Lazio, AC Milan en Inter."
-      ],
-      "namen": [
-        "Francesco Acerbi",
-        "Inter",
-        "Italië"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/europees-kampioen-acerbi-38-zet-punt-achter-fascinerende-loopbaan"
-        },
-        {
-          "naam": "Football Italia",
-          "url": "https://football-italia.net/acerbi-announces-retirement-at-age-38/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-15-michael-smith-naar-anderson-wk-darts",
-      "datum": "2026-12-15",
-      "tijd": "06:58",
-      "sport": "darten",
-      "titel": "Sterke Michael Smith treft Anderson, Huybrechts al uit WK darts",
-      "intro": "Oud-wereldkampioen Michael Smith speelde maandag op het WK darts de beste partij van het toernooi tot nu toe. Kim Huybrechts verloor kansloos van de Japanner Haruki Muramatsu.",
-      "artikel": [
-        "Smith, wereldkampioen in 2023, won in Alexandra Palace met 3-0 van de Australiër Brody Klinge, met een gemiddelde van bijna 106. In de laatste set gooide hij zelfs 121 gemiddeld. In de tweede ronde wacht nu Gary Anderson, ooit zijn leermeester. \"Ik heb twee vreselijke jaren gehad, maar de laatste weken voel ik me echt goed\", zei Smith.",
-        "Ook Rob Cross, wereldkampioen in 2018, ging met 3-0 door, tegen debutant Derek Coulson uit Wales. Europees kampioen Ross Smith won met 3-1 van Rusty-Jake Rodriguez; het was zijn eerste zege op het WK in drie jaar.",
-        "Voor de Belg Kim Huybrechts zat het toernooi er na één wedstrijd al op. Muramatsu won met 3-0 en boekte zijn eerste overwinning op een WK sinds 2012. Dinsdag speelt onder anderen de Nederlander Alexander Merkx in de middagsessie (vanaf 13.30 uur) tegen Alan Soutar; 's avonds komen Jonny Clayton en Damon Heta in actie."
-      ],
-      "namen": [
-        "Michael Smith",
-        "Gary Anderson",
-        "Kim Huybrechts",
-        "Rob Cross",
-        "Alexander Merkx"
-      ],
-      "bronnen": [
-        {
-          "naam": "PDC",
-          "url": "https://www.pdc.tv/news/2026/december/14/sensational-smith-sets-anderson-showdown-world-darts-championship/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-15-pinas-knock-out-ufc-335",
-      "datum": "2026-12-15",
-      "tijd": "06:58",
-      "sport": "vechtsport",
-      "titel": "Pinas sluit eerste UFC-jaar af met knock-out in ronde één",
-      "intro": "Damian Pinas won op UFC 335 in Las Vegas binnen drie minuten van invaller Chris Ewert. Het was zijn vierde zege in de UFC, alle vier in de eerste ronde.",
-      "artikel": [
-        "De 24-jarige vechter, geboren in Suriname, ging voor dit gevecht omhoog naar het halfzwaargewicht. Zijn eerste tegenstander, Baisangur Susurkaev, moest afhaken met een gebroken voet; de Chileen Ewert maakte als vervanger zijn UFC-debuut. Die zocht de strijd op en raakte Pinas een paar keer stevig, maar na 2 minuten en 31 seconden ging hij neer na een rechtse van Pinas.",
-        "\"Ik bleef staan en sloeg met hem mee. Dat was een slecht idee, maar het werkte\", zei Pinas na afloop met een lach. Hij staat nu op twaalf zeges en één nederlaag, en vier op vier in de UFC.",
-        "Pinas wil in 2027 een plek op de ranglijst veroveren en in 2028 kampioen worden. Een nieuwe tegenstander of datum is er nog niet; de UFC-kalender voor dit jaar is af. Op dezelfde avond pakte Diego Lopes de BMF-titel door Charles Oliveira in 58 seconden te verslaan."
-      ],
-      "namen": [
-        "Damian Pinas",
-        "Diego Lopes",
-        "Charles Oliveira"
-      ],
-      "bronnen": [
-        {
-          "naam": "Vechtsport Info",
-          "url": "https://www.vechtsportinfo.nl/nieuws/damian-pinas-ewert-ufc-335-knock-out"
-        },
-        {
-          "naam": "Cageside Press",
-          "url": "https://cagesidepress.com/2026/12/14/whats-next-ufc-335-winners/"
         }
       ]
     }
