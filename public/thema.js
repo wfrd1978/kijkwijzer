@@ -28,9 +28,16 @@
   }
 
   toepassen();
-  // Openingsscherm overslaan als de app zichzelf net vernieuwde (dan heb je het net al gezien).
+  // Openingsscherm overslaan als de app zichzelf net vernieuwde (dan heb je het net al gezien),
+  // en als je het vandaag al hebt gezien: de animatie komt één keer per dag (keuze van de eigenaar).
   try {
-    if (Date.now() - Number(sessionStorage.getItem('zelfVernieuwd') || 0) < 30000) document.documentElement.classList.add('geen-opening');
+    var d = new Date();
+    var dag = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    if (Date.now() - Number(sessionStorage.getItem('zelfVernieuwd') || 0) < 30000 || localStorage.getItem('openingGezien') === dag) {
+      document.documentElement.classList.add('geen-opening');
+    } else {
+      localStorage.setItem('openingGezien', dag);
+    }
   } catch (e) {}
   // Elke minuut even kijken, en als de app weer in beeld komt: zo wisselt hij vanzelf om 20:00 en 7:00.
   setInterval(toepassen, 60000);

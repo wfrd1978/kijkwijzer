@@ -107,6 +107,8 @@ const openingWeg = () => {
 opening?.addEventListener('pointerdown', openingWeg);
 function openingNaarApp() {
   if (!opening || openingKlaar) return;
+  // Vandaag al gezien (of net vernieuwd): meteen weg, zonder wachten.
+  if (document.documentElement.classList.contains('geen-opening')) return openingWeg();
   // Pas als de ogen hebben geknipperd (einde van hun animatie), plus een korte pauze; lukt dat
   // signaal niet, dan na hooguit vijf seconden vanaf het openen.
   const oog = opening.querySelector('.o-oog.r');
