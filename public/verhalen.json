@@ -1,6 +1,199 @@
 {
-  "gemaakt": "2026-12-20T23:47",
+  "gemaakt": "2026-12-21T06:52",
   "verhalen": [
+    {
+      "id": "2026-12-21-groningen-en-nec-winnen-van-bergen-topscorer",
+      "datum": "2026-12-21",
+      "tijd": "06:52",
+      "sport": "voetbal",
+      "titel": "Van Bergen kopt Groningen langs Cambuur, NEC wint eindelijk thuis",
+      "intro": "FC Groningen won zondag met 1-2 bij SC Cambuur, met de winnende treffer van topscorer Thom van Bergen. NEC boekte tegen ADO Den Haag (3-0) de eerste thuiszege van het seizoen.",
+      "artikel": [
+        "In een uitverkocht Kooi-stadion bleef het voor rust 0-0. Kort na de pauze zette de 18-jarige Sami Bouhoudane Cambuur op voorsprong, zijn eerste doelpunt in de Eredivisie. Tika de Jonge maakte acht minuten later gelijk na een combinatie tussen Brynjólfur Willumsson en Van Bergen. In de 81ste minuut verlengde Van Bergen een voorzet van De Jonge met het hoofd tot 1-2. Het was zijn dertiende competitiedoelpunt: hij gaat als topscorer van de Eredivisie de winterstop in. Groningen verloor al na zeven minuten aanvaller Jacob Ondrejka na een botsing met een ploeggenoot.",
+        "NEC had in acht thuisduels in de Eredivisie nog niet gewonnen, maar tegen ADO lukte het wel. Dusan Tadic schoot na achttien minuten raak. Bij ADO kreeg Juho Kilo na ruim een halfuur rood voor een overtreding op Jamiro Monteiro, die later zelf uit een vrije trap de 2-0 maakte. Bryan Linssen zorgde voor de 3-0. ADO, de jongste ploeg van de competitie, heeft onder trainer Maurice Steijn pas één punt gehaald.",
+        "Door de zeges staat NEC achtste en Groningen negende in de Eredivisie. Cambuur is twaalfde, ADO staat op de voorlaatste plaats."
+      ],
+      "namen": [
+        "FC Groningen",
+        "SC Cambuur",
+        "NEC",
+        "ADO Den Haag",
+        "Thom van Bergen",
+        "Dusan Tadic",
+        "Bryan Linssen"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644789"
+        },
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644769"
+        },
+        {
+          "naam": "ESPN (wedstrijdgegevens)",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401875504"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/video/samenvatting-van-bergen-wijst-fc-groningen-de-weg-bij-cambuur"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-snoeijs-vijf-goals-ajax-vrouwen",
+      "datum": "2026-12-21",
+      "tijd": "06:52",
+      "sport": "voetbal",
+      "titel": "Snoeijs maakt alle vijf de doelpunten bij ruime zege Ajax",
+      "intro": "Katja Snoeijs scoorde zondag vijf keer in de 5-0 overwinning van de Ajax-vrouwen op FC Utrecht. Koploper FC Twente en PSV wonnen allebei met 1-0.",
+      "artikel": [
+        "Snoeijs had na 34 minuten al een hattrick op haar naam tegen hekkensluiter Utrecht. Na rust maakte ze ook de vierde en de vijfde treffer, in de 63ste en 66ste minuut, waarna ze een publiekswissel kreeg. Ze gaat als topscorer van de Vrouwen Eredivisie de winterstop in. Een record is het niet: volgens de NOS maakte Tessa Wullaert in 2024 zeven doelpunten in één wedstrijd voor Fortuna Sittard.",
+        "FC Twente blijft op doelsaldo koploper. De ploeg won met 1-0 van AZ door een kopbal van Nikita Tromp in de achtste minuut, maar kreeg het daarna lastig; AZ was vooral voor rust gevaarlijk. PSV, de nummer drie, won met dezelfde cijfers van Feyenoord. Emma Frijns maakte het enige doelpunt.",
+        "Daarmee sloot de top drie de eerste seizoenshelft winnend af. De competitie gaat na de feestdagen verder."
+      ],
+      "namen": [
+        "Ajax",
+        "FC Utrecht",
+        "FC Twente",
+        "PSV",
+        "Katja Snoeijs"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644770"
+        },
+        {
+          "naam": "ESPN (wedstrijdgegevens)",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401882126"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-casasola-wint-koksijde-alvarado-brand",
+      "datum": "2026-12-21",
+      "tijd": "06:52",
+      "sport": "veldrijden",
+      "titel": "Casasola ook in Koksijde te sterk voor Nederlandse veldrijdsters",
+      "intro": "De Italiaanse Sara Casasola heeft de wereldbekercross van Koksijde gewonnen, met ruim veertig seconden voorsprong. Ceylin del Carmen Alvarado werd tweede, Lucinda Brand derde.",
+      "artikel": [
+        "Casasola, die een dag eerder ook in Antwerpen won, maakte in het mulle zand van de Duinencross geregeld foutjes, maar was op de stukken daartussen duidelijk de snelste. Brand hield de helft van de koers stand, tot Casasola op een zandheuvel boven kwam en zij niet. Daarna reed de Italiaanse alleen weg. Achter haar was het een felle strijd om de tweede plaats tussen vijf Nederlandse vrouwen: Alvarado was de snelste, voor Brand, Shirin van Anrooij, Bakker en Inge van der Heijden.",
+        "Het is volgens Sporza de vierde wereldbekerzege op rij voor Casasola en haar zesde overwinning van het seizoen. Ze leidt in het wereldbekerklassement. \"Als je ziet hoe ik een paar jaar geleden door het zand reed, is dit echt ongelooflijk\", zei ze. Brand gaf toe dat ze niet dezelfde benen had als zaterdag.",
+        "Volgens de NOS meldt Casasola zich zo nadrukkelijk als kandidaat voor het WK eind januari, dat ook op het strand wordt verreden, in Oostende."
+      ],
+      "namen": [
+        "Sara Casasola",
+        "Ceylin del Carmen Alvarado",
+        "Lucinda Brand"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644771"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/veldrijden/wereldbeker-veldrijden-vrouwen/2026/wb-koksijde-sara-casasola-is-niet-af-te-stoppen-en-zet-haar-zegereeks-voort-in-de-wereldbeker-van-koksijde~1789534380266/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-gouweleeuw-afscheid-augsburg",
+      "datum": "2026-12-21",
+      "tijd": "06:52",
+      "sport": "voetbal",
+      "titel": "Gouweleeuw neemt met zege en records afscheid bij Augsburg",
+      "intro": "Jeffrey Gouweleeuw heeft zijn loopbaan afgesloten. De 35-jarige verdediger speelde zaterdag zijn laatste minuten voor FC Augsburg, dat met 3-2 won van SC Paderborn.",
+      "artikel": [
+        "Gouweleeuw was ondanks een blessure in de slotfase nog vier minuten van de partij. Na afloop werd hij door zijn ploeggenoten in de lucht gegooid en verliet hij het veld via een erehaag. \"Je kunt je niet echt voorbereiden op zoiets\", zei hij volgens de NOS. Augsburg had vorige week bekendgemaakt dat hij in de winterstop stopt, al liep zijn contract tot de zomer van 2027.",
+        "Hij vertrekt met records. Met 278 duels is hij de Nederlander met de meeste wedstrijden in de Bundesliga; vorig jaar nam hij dat record over van Heinz van Haaren. Met 294 officiële wedstrijden is hij ook de speler die het vaakst voor Augsburg uitkwam.",
+        "Gouweleeuw begon bij sc Heerenveen, speelde daarna bij AZ en ging in januari 2016 naar Augsburg, waar hij jarenlang aanvoerder was. Club en speler gaan praten over een nieuwe rol voor hem bij de club."
+      ],
+      "namen": [
+        "FC Augsburg",
+        "Jeffrey Gouweleeuw"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644758"
+        },
+        {
+          "naam": "Ligainsider",
+          "url": "https://www.ligainsider.de/jeffrey-gouweleeuw_1851/fca-rekordspieler-gouweleeuw-hoert-im-winter-auf-422220/"
+        },
+        {
+          "naam": "ESPN (wedstrijdgegevens)",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401884696"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-de-laurentiis-hekelt-lang-de-bruyne-ontbreekt",
+      "datum": "2026-12-21",
+      "tijd": "06:52",
+      "sport": "voetbal",
+      "titel": "Napoli-voorzitter hekelt Noa Lang na gelijkspel, De Bruyne ontbreekt",
+      "intro": "Napoli speelde zondag met 2-2 gelijk bij Atalanta. Voorzitter Aurelio De Laurentiis gaf daarna publiekelijk Noa Lang en Rafa Marín de schuld; Kevin De Bruyne zat niet bij de selectie.",
+      "artikel": [
+        "Napoli kwam in Bergamo twee keer op voorsprong, via Rasmus Højlund en Scott McTominay, maar Atalanta kwam beide keren terug: Franck Kessié benutte een strafschop en Nikola Krstović maakte na een uur de 2-2. Volgens Voetbal International schreef De Laurentiis daarna op X dat Napoli door de fouten van Marín en Lang met negen tegen dertien had gespeeld. Wat Lang precies fout deed, noemde hij niet. Later belde hij in bij een live-uitzending van DAZN en zei hij dat trainer Massimiliano Allegri in 2027 blijft.",
+        "Kevin De Bruyne, op wie PSV al weken jaagt, ontbrak met een tik op zijn enkel. Sportief directeur Giovanni Manna zei bij DAZN dat Napoli alleen verder wil met spelers die er met hun hoofd volledig bij zijn, wat volgens VI de geruchten over een vertrek in de winter voedt. PSV praat opnieuw met Napoli; twee eerdere aanbiedingen werden afgewezen. Ook de geblesseerde Sam Beukema ontbrak.",
+        "Napoli staat tiende in de Serie A en speelt over twee weken tegen Parma."
+      ],
+      "namen": [
+        "Napoli",
+        "PSV",
+        "Noa Lang",
+        "Kevin De Bruyne",
+        "Sam Beukema"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/napoli-president-hekelt-optreden-lang-en-belt-in-op-tv-om-allegri-te-verdedigen"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/de-bruyne-ontbreekt-bij-napoli-sportief-directeur-voedt-geruchten-over-vertrek"
+        },
+        {
+          "naam": "ESPN (wedstrijdgegevens)",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401874777"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-ipswich-ontslaat-oneil",
+      "datum": "2026-12-21",
+      "tijd": "06:52",
+      "sport": "voetbal",
+      "titel": "Ipswich ontslaat Gary O'Neil na zware nederlaag bij Brighton",
+      "intro": "Ipswich Town heeft manager Gary O'Neil na een half jaar ontslagen. De 4-0 nederlaag bij Brighton was de laatste druppel.",
+      "artikel": [
+        "Ipswich won geen van de laatste tien wedstrijden in de Premier League en staat negentiende, met twaalf punten uit zestien duels. Alleen Manchester United staat lager, met één punt minder. De laatste competitiezege dateert volgens de BBC van 10 oktober, tegen Fulham. Tijdens het duel in Brighton zongen de eigen supporters al tegen de manager.",
+        "O'Neil volgde in juni Kieran McKenna op, die Ipswich naar de Premier League had geleid maar daarna stopte. De club betaalde Strasbourg ongeveer 4,3 miljoen pond voor O'Neil en gaf in de zomer ruim 169 miljoen pond uit aan nieuwe spelers. Bij Ipswich spelen ook de Nederlanders Azor Matusiwa, Kjell Scherpen en Zian Flemming.",
+        "Een opvolger is er nog niet. Volgens de BBC denkt Ipswich aan Vítor Pereira, eerder trainer van Wolverhampton en Nottingham Forest. Over zes dagen komt Brentford naar Portman Road."
+      ],
+      "namen": [
+        "Ipswich Town",
+        "Manchester United",
+        "Gary O'Neil",
+        "Azor Matusiwa",
+        "Zian Flemming"
+      ],
+      "bronnen": [
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/cx8dvz2yeprdo"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/manchester-united-concurrent-ipswich-town-zet-trainer-op-straat"
+        }
+      ]
+    },
     {
       "id": "2026-12-20-psv-wint-van-pec-vierde-wintertitel-op-rij",
       "datum": "2026-12-20",
@@ -1697,169 +1890,6 @@
         {
           "naam": "Cyclingnews",
           "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/it-was-unthinkable-not-to-be-at-the-starting-line-paul-seixas-confirms-second-tour-de-france-appearance-in-2027/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-gvvv-feyenoord-hoek-az-beker",
-      "datum": "2026-12-16",
-      "tijd": "06:49",
-      "sport": "voetbal",
-      "titel": "Amateurs GVVV en Hoek klaar voor bekeravond tegen Feyenoord en AZ",
-      "intro": "In de tweede ronde van de KNVB Beker ontvangt GVVV vanavond Feyenoord in Veenendaal, terwijl het Zeeuws-Vlaamse HSV Hoek het opneemt tegen AZ. Voor beide amateurclubs is het de wedstrijd van het jaar.",
-      "artikel": [
-        "GVVV en Feyenoord beginnen om 18.45 uur op Sportpark Panhuis; het duel is live te zien op ESPN 2. De club uit de Tweede Divisie rekent op ongeveer 5.300 toeschouwers. Feyenoord komt naar Veenendaal in een week waarin trainer Giovanni van Bronckhorst opstapte, na een reeks slechte resultaten.",
-        "In Hoek, een dorp met zo'n 2.800 inwoners, verwacht de club ongeveer 3.500 bezoekers: meer dan er mensen in het dorp wonen. Omdat beide wedstrijden live op tv komen, moesten de clubs veel regelen. Er kwamen extra tribunes, tenten voor de pers, plekken voor de wagens van de tv-ploegen en sterkere veldverlichting. In Veenendaal is er ook cameratoezicht op de parkeerplaatsen en een bufferzone, na overleg met burgemeester, politie en justitie.",
-        "GVVV-voorzitter Hans Schinkel denkt dat het in Veenendaal nog drukker wordt dan in Hoek, omdat de regio vooral voor Feyenoord of Ajax is. Zijn collega Ad van Langevelde van Hoek droomt van een 3-2-zege en een thuiswedstrijd tegen FC Utrecht in de volgende ronde. Op een feest is Hoek in elk geval voorbereid: de club kocht 180 vaten bier in."
-      ],
-      "namen": [
-        "GVVV",
-        "Feyenoord",
-        "HSV Hoek",
-        "AZ"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/artikel/2644103-180-vaten-bier-en-extra-cameratoezicht-gvvv-en-hoek-klaar-voor-onvergetelijke-bekeravond"
-        },
-        {
-          "naam": "Ziggo",
-          "url": "https://www.ziggo.nl/entertainment/sport/voetbal/knvb-beker/gvvv-feyenoord-16-12-2026"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-man-city-wint-ruim-van-bradford",
-      "datum": "2026-12-16",
-      "tijd": "06:49",
-      "sport": "voetbal",
-      "titel": "Manchester City als eerste naar halve finale League Cup",
-      "intro": "Manchester City heeft Bradford City met 5-0 verslagen in de kwartfinale van de League Cup. Rayan Cherki was de grote man met drie assists en een doelpunt.",
-      "artikel": [
-        "Manager Enzo Maresca liet Erling Haaland, Enzo Fernández en Elliot Anderson buiten de selectie, maar dat maakte weinig uit tegen de nummer drie van de League One. Al in de derde minuut zette Cherki Nico O'Reilly vrij voor de 1-0. Kort daarna moest Bradford met tien man verder: Matthew Pennington kreeg rood nadat hij de doorgebroken Antoine Semenyo onderuit had gehaald.",
-        "Cherki gaf daarna ook de assists bij de goals van Rico Lewis en Rayan Aït-Nouri en maakte zelf de 4-0. Een eigen doelpunt van Macaulay Gillesphey zorgde voor de eindstand. City liet de bezoekers geen enkel schot op doel lossen. Vooral de goal van Aït-Nouri, die weinig speelt, werd door zijn ploeggenoten uitbundig gevierd.",
-        "Voor City, dat de laatste tien wedstrijden maar twee keer won, is het een opsteker. De andere kwartfinales zijn Crystal Palace - Sunderland, Liverpool - Bournemouth en Fleetwood Town - Everton. De halve finales worden begin 2027 over twee wedstrijden gespeeld; de finale staat op 21 maart."
-      ],
-      "namen": [
-        "Manchester City",
-        "Rayan Cherki",
-        "Bradford City",
-        "Rayan Aït-Nouri"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/derdeklasser-als-medicijn-voor-man-city-cherki-maakt-feestavond-van-bekerpot"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-copa-del-rey-malaga-villarreal-uit",
-      "datum": "2026-12-16",
-      "tijd": "06:49",
-      "sport": "voetbal",
-      "titel": "Málaga en Villarreal uit de Spaanse beker, Sevilla door na penalty's",
-      "intro": "De Copa del Rey eiste dinsdagavond opnieuw slachtoffers uit La Liga. Málaga en Villarreal werden uitgeschakeld door clubs van het derde niveau; Sevilla overleefde een strafschoppenserie.",
-      "artikel": [
-        "Málaga, de hekkensluiter van La Liga, verloor in het debuut van de nieuwe trainer Paco Jémez met 1-0 bij CE Europa. De Catalaanse club, die in de vorige ronde Rayo Vallecano al uitschakelde, scoorde tien minuten voor tijd met een kopbal van Khalid Nouredinne uit een hoekschop.",
-        "Villarreal, de nummer acht van La Liga, kwam in 120 minuten niet langs Antequera, dat eerder ook Levante uitschakelde. In de strafschoppenserie misten onder anderen Pape Gueye en Alberto Moreiro. Volgens Sporza zijn er nu al negen ploegen uit La Liga uit het toernooi.",
-        "Sevilla ontsnapte bij Cartagena. Na 1-1 en een verlenging zonder doelpunten miste de thuisploeg al zijn vier strafschoppen, terwijl Sevilla er twee benutte, onder meer via de Belg Lucas Stassin. Sevilla speelt daardoor in de achtste finales."
-      ],
-      "namen": [
-        "Málaga",
-        "Villarreal",
-        "Sevilla",
-        "Lucas Stassin"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/bekerblamages-malaga-en-villarreal-sevilla-ontsnapt-dankzij-penaltykiller"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/buitenland/spa/copa-del-rey/2026-2027/1-16-finale/01/fc-cartagena-sevilla-dan-maak-je-kans-op-de-volgende-ronde-derdeklasser-dwingt-sevilla-tot-strafschoppen-maar-mist-dan-vier-keer~1791376686067/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-lambiase-juli-naar-mclaren",
-      "datum": "2026-12-16",
-      "tijd": "06:49",
-      "sport": "f1",
-      "titel": "Lambiase begint 1 juli bij McLaren, Hart race-engineer van Verstappen",
-      "intro": "Gianpiero Lambiase, jarenlang de race-engineer van Max Verstappen, begint op 1 juli 2027 bij McLaren. Red Bull en McLaren werden het eens over een eerdere overstap.",
-      "artikel": [
-        "Lambiase nam in Abu Dhabi na ruim tien jaar afscheid als race-engineer van Verstappen. Volgens GPblog zou hij oorspronkelijk pas in 2028 bij McLaren beginnen, maar de Britse renstal wilde hem eerder hebben. Red Bull bevestigde dat Lambiase tot juli met gardening leave gaat: hij is dan nog in dienst, maar werkt niet. Bij McLaren wordt hij Head of Race Engineering en werkt hij onder teambaas Andrea Stella.",
-        "Red Bull maakte tegelijk de nieuwe structuur voor 2027 bekend. Tom Hart, tot nu toe performance engineer van Verstappen, wordt vanaf januari zijn race-engineer. Hart nam dit seizoen bij een aantal races de taken van Lambiase al over. Tom McCullough begint dan als Head of Racing.",
-        "Teambaas Laurent Mekies bedankte Lambiase voor zijn rol bij \"enkele van de grootste successen in de geschiedenis van het team\". Lambiase zelf zei eerder in een podcast van Red Bull dat hij geen problemen verwacht tussen Hart en Verstappen, omdat ze elkaar al goed kennen."
-      ],
-      "namen": [
-        "Gianpiero Lambiase",
-        "Max Verstappen",
-        "Red Bull Racing",
-        "McLaren"
-      ],
-      "bronnen": [
-        {
-          "naam": "GPblog",
-          "url": "https://www.gpblog.com/nl/breaking-news/akkoord-tussen-red-bull-en-mclaren-over-vervroegde-overstap-lambiase"
-        },
-        {
-          "naam": "RacingNews365",
-          "url": "https://racingnews365.nl/breaking-red-bull-bevestigt-wanneer-lambiase-bij-mclaren-aan-de-slag-gaat"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-evenepoel-recordhouder-kristallen-fiets",
-      "datum": "2026-12-16",
-      "tijd": "06:49",
-      "sport": "wielrennen",
-      "titel": "Zesde Kristallen Fiets maakt Evenepoel recordhouder",
-      "intro": "Remco Evenepoel heeft de Kristallen Fiets 2026 gewonnen, de prijs voor de beste Belgische wielrenner. Met zijn zesde trofee is hij nu alleen recordhouder. Bij de vrouwen won Lotte Kopecky voor de zevende keer op rij.",
-      "artikel": [
-        "Evenepoel, die dit jaar voor Red Bull-Bora-hansgrohe reed, haalde het voor Wout van Aert, de winnaar van Parijs-Roubaix. Evenepoel werd opnieuw wereldkampioen tijdrijden, pakte de Europese titel op de weg en werd tweede in de Tour. Met zes overwinningen laat hij Johan Museeuw achter zich. Tim Merlier, Jasper Philipsen en Jarno Widar maakten de top vijf compleet.",
-        "\"Het is ook de eerste bij mijn nieuwe ploeg\", zei Evenepoel tegen HLN, dat de verkiezing organiseert onder oud-winnaars, oud-renners, ploegleiders en journalisten.",
-        "Kopecky won in 2026 onder meer Milaan-Sanremo, Nokere Koerse en een rit in de Vuelta, en werd wereldkampioen afvalkoers op de baan. Ze kreeg 884 punten, meer dan Shari Bossuyt en Fleur Moors. Sinds 2020 heeft niemand anders de prijs bij de vrouwen gewonnen."
-      ],
-      "namen": [
-        "Remco Evenepoel",
-        "Lotte Kopecky",
-        "Wout van Aert"
-      ],
-      "bronnen": [
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/15/remco-evenepoel-troeft-van-aert-af-en-is-zo-recordhouder-kristallen-fiets-lotte-kopecky-blijft-leading-lady-met-7-stuks~1797316661217/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-khelif-wint-profdebuut",
-      "datum": "2026-12-16",
-      "tijd": "06:49",
-      "sport": "vechtsport",
-      "titel": "Khelif wint eerste profpartij met technische knock-out",
-      "intro": "De Algerijnse olympisch kampioene Imane Khelif heeft haar eerste gevecht als profbokser gewonnen. In Parijs stopte de scheidsrechter in de zesde en laatste ronde de partij tegen de Française Elsa Hemat.",
-      "artikel": [
-        "Voor de 27-jarige Khelif was het haar eerste partij sinds ze in 2024 olympisch goud won in de klasse tot 66 kilo. Die titel werd overschaduwd door een felle discussie over haar geslacht. Haar tegenstander was de 44-jarige Hemat, een voormalig wereldkampioene kickboksen. Het gevecht in het superweltergewicht stond op zes ronden van twee minuten.",
-        "Eigenlijk zou Khelif boksen tegen Claride Sarabia uit Spijkenisse, die voor de Dominicaanse Republiek uitkomt. Zij trok zich half november terug. Voor het gevecht zei Khelif dat ze er klaar voor was: \"Ik ben hier om een nieuw hoofdstuk te schrijven.\"",
-        "Khelif wil haar olympische titel in 2028 in Los Angeles verdedigen. Daarvoor moet ze voldoen aan de regels van World Boxing, dat sinds 2025 voor al zijn wedstrijden een verplichte geslachtstest heeft."
-      ],
-      "namen": [
-        "Imane Khelif",
-        "Elsa Hemat"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644097"
-        },
-        {
-          "naam": "Africanews",
-          "url": "https://www.africanews.com/2026/12/12/algerian-olympic-boxer-imane-khelifs-professional-debut-in-paris/"
         }
       ]
     }
