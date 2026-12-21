@@ -1,6 +1,145 @@
 {
-  "gemaakt": "2026-12-21T06:52",
+  "gemaakt": "2026-12-21T23:48",
   "verhalen": [
+    {
+      "id": "2026-12-21-aston-villa-wint-bij-chelsea-var",
+      "datum": "2026-12-21",
+      "tijd": "23:48",
+      "sport": "voetbal",
+      "titel": "Aston Villa wint bij Chelsea na avond vol VAR-ingrepen",
+      "intro": "Aston Villa heeft maandagavond met 0-2 gewonnen op Stamford Bridge. Alysson maakte beide doelpunten; Chelsea zag twee treffers afgekeurd worden.",
+      "artikel": [
+        "De Braziliaanse aanvaller Alysson zette Villa in de eerste helft op een 0-2 voorsprong, eerst met een kopbal en vlak voor rust met de voet. Beide keren kwam de assist van de Zwitser Johan Manzambi, die volgens Voetbal International nu met zeven assists de meeste van de Premier League heeft. Alysson scoorde in zijn laatste zeven wedstrijden zeven keer.",
+        "Na rust werd het chaotisch. Een treffer van Danny Welbeck werd afgekeurd wegens nipt buitenspel. João Gomes kreeg daarna een tweede gele kaart, waardoor Villa met tien man verder moest. Kort daarop leek ook Alysson rood te krijgen voor een harde tackle van achteren, maar na beelden van de VAR maakte scheidsrechter John Brooks er geel van. Een kwartier voor tijd ging ook een doelpunt van João Pedro niet door, opnieuw wegens buitenspel.",
+        "Morgan Rogers, afgelopen zomer voor 135 miljoen euro van Villa naar Chelsea gekomen, kon tegen zijn oude club geen indruk maken. Villa is nu twaalf wedstrijden ongeslagen en staat boven Chelsea, dat volgens Sporza negende blijft. Zaterdag speelt Villa thuis tegen Leeds United, Chelsea gaat zondag naar Coventry City."
+      ],
+      "namen": [
+        "Aston Villa",
+        "Chelsea",
+        "Johan Manzambi",
+        "Morgan Rogers",
+        "Unai Emery"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/chelsea-buigt-op-avond-vol-var-momenten-voor-toptalenten-van-aston-villa"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/eng/premier-league/2026-2027/regulier/16/chelsea-aston-villa-controversiele-rode-kaart-en-stopte-aston-villa-niet-chelsea-baalt-om-var-interventies-en-gaat-ten-onder-in-eigen-huis~1784280492686/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-eredivisie-winterstop-balans-eerste-seizoenshelft",
+      "datum": "2026-12-21",
+      "tijd": "23:48",
+      "sport": "voetbal",
+      "titel": "Eredivisie in korte winterstop: Heerenveen verrast, Feyenoord teleurstelt",
+      "intro": "Na zeventien speelrondes ligt de Eredivisie achttien dagen stil. Op 8 januari gaat de competitie verder met FC Twente tegen Fortuna Sittard; twee dagen later staat Feyenoord tegen PSV op het programma.",
+      "artikel": [
+        "PSV gaat als winterkampioen de feestdagen in, met vijftien punten voorsprong op Feyenoord. Bij de NOS noemden analisten Ron Jans en Leonne Stentler sc Heerenveen en Cambuur de grote verrassingen. Heerenveen staat onder trainer Robin Veldman in de top vijf; Cambuur kwam na een moeizame start op stoom onder de nieuwe trainer Johan Plat. Veldman staat ook bovenaan in het trainersklassement van Voetbal International.",
+        "De grootste teleurstellingen zijn volgens de analisten Feyenoord, dat in drie weken van de eerste naar de zesde plaats zakte, en FC Utrecht, dat trainer Anthony Correia al na veertien officiële duels ontsloeg. Jans mist bij Feyenoord ervaring en leiderschap in de groep, en vindt de selectie te smal voor een seizoen met Champions League-voetbal.",
+        "Thom van Bergen van FC Groningen is topscorer met dertien doelpunten. Volgens Voetbal International was hij in kalenderjaar 2026 bij de meeste Eredivisie-goals betrokken (achttien doelpunten en zeven assists), voor Sven Mijnans en Gjivai Zechiël. Jans en Wim Kieft wezen echter PSV-aanvaller Ruben van Bommel aan als beste speler van de eerste seizoenshelft.",
+        "Op zaterdag 9 januari volgen onder meer Sparta tegen Excelsior en AZ tegen sc Heerenveen. De kraker Feyenoord-PSV is op zondag 10 januari om 14.30 uur."
+      ],
+      "namen": [
+        "PSV",
+        "Feyenoord",
+        "SC Heerenveen",
+        "SC Cambuur",
+        "FC Utrecht",
+        "FC Groningen",
+        "Thom van Bergen",
+        "Ruben van Bommel",
+        "Robin Veldman"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644878"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/zo-lang-duurt-de-winterstop-wanneer-eredivisie-in-2027-weer-van-start-gaat"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/van-bergen-blijft-mijnans-en-zechiel-voor-als-eredivisie-mvp-van-2026"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/robin-veldman-leidt-de-dans-in-vi-trainersklassement"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-archie-self-naar-derde-ronde-wk-darts",
+      "datum": "2026-12-21",
+      "tijd": "23:48",
+      "sport": "darten",
+      "titel": "Zeventienjarige Self wint thriller en haalt derde ronde WK darts",
+      "intro": "De Engelse tiener Archie Self heeft op het WK darts in Londen ook Joe Hunt verslagen, met 3-2 in sets. Oud-wereldkampioen Luke Humphries bereikte eveneens de derde ronde.",
+      "artikel": [
+        "Self, die vorige week bij zijn debuut al van Cristo Reyes won, stond twee keer achter in sets tegen Hunt, de man die in de eerste ronde vijfde reekshoofd Jonny Clayton uitschakelde. In de beslissende set keek de zeventienjarige tegen een 2-0 achterstand in legs aan, maar met een uitgooi van 90 via de bull en een finish van 130 draaide hij de partij om. Volgens de BBC gooide hij gemiddeld 96, al miste hij veel dubbels: 13 van de 39.",
+        "\"Vanavond voelde ik me nog meer op mijn gemak\", zei Self na afloop tegen Sky Sports. In oktober gooide hij al de jongste negendarter ooit op televisie. In de derde ronde treft hij Andrew Gilding.",
+        "Humphries, wereldkampioen van 2024, had geen moeite met landgenoot Bradley Brooks: 3-0. Brooks kreeg in de tweede set negen pijlen om gelijk te maken, maar miste ze allemaal, meldt Sporza. Buiten het podium maakte Gerwyn Price bekend dat hij in 2027 niet meedoet aan de Premier League Darts, na zijn uitschakeling in de eerste ronde van dit WK."
+      ],
+      "namen": [
+        "Archie Self",
+        "Joe Hunt",
+        "Luke Humphries",
+        "Andrew Gilding",
+        "Gerwyn Price"
+      ],
+      "bronnen": [
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/darts/articles/ck4ggl3r5209o"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/07/17-jarige-archie-self-verzorgt-het-spektakel-in-ally-pally-ook-luke-humphries-stoot-vlot-door-naar-3e-ronde~1796639974972/"
+        },
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/darts/articles/ckgjjvq7pq44o"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-van-aert-voegt-namen-toe-zonder-van-der-poel",
+      "datum": "2026-12-21",
+      "tijd": "23:48",
+      "sport": "veldrijden",
+      "titel": "Van Aert rijdt ook in Namen, waar Van der Poel ontbreekt",
+      "intro": "Wout van Aert heeft de wereldbekercross op de citadel van Namen aan zijn programma toegevoegd. Zondag neemt hij het daar op tegen Thibau Nys; Mathieu van der Poel slaat Namen over.",
+      "artikel": [
+        "Van Aert had eind november een programma van negen crossen gepresenteerd, met het WK in het Belgische Oostende als doel. Na zijn derde plaats in Antwerpen en zijn tweede plaats in Koksijde, telkens achter Van der Poel, rijdt hij nu een extra wedstrijd.",
+        "Oud-wereldkampioen Paul Herygers zei bij Sporza dat hij de keuze begrijpt. Een extra wereldbeker levert UCI-punten op, en die bepalen de startpositie op het WK. Volgens Herygers staat Van Aert nu op weg naar de tweede startrij, en dat is op het zandparcours van Oostende nog niet genoeg.",
+        "Herygers verwacht dat het ontbreken van Van der Poel Van Aert in Namen wat rust geeft: \"Als hij er niet is, dan ga je ontspannen.\" Een nieuw duel tussen beiden ziet hij eerder op het WK dan in de crossen van de komende weken."
+      ],
+      "namen": [
+        "Wout van Aert",
+        "Mathieu van der Poel",
+        "Thibau Nys"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/21/-zonder-van-der-poel-kan-van-aert-ontspannen-crossen-paul-herygers-snapt-keuze-voor-namen~1797859884894/"
+        },
+        {
+          "naam": "Escape Collective",
+          "url": "https://escapecollective.com/van-aert-confirms-nine-race-cx-programme-building-to-home-world-champs/"
+        },
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2644787"
+        }
+      ]
+    },
     {
       "id": "2026-12-21-groningen-en-nec-winnen-van-bergen-topscorer",
       "datum": "2026-12-21",
@@ -1754,142 +1893,6 @@
         {
           "naam": "Voetbal International",
           "url": "https://www.vi.nl/nieuws/gebroeders-de-wit-en-kovacs-zorgen-voor-bekeropluchting-bij-az-tegen-hoek"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-psv-wint-van-vitesse-derby-fc-eindhoven",
-      "datum": "2026-12-16",
-      "tijd": "23:48",
-      "sport": "voetbal",
-      "titel": "PSV met reserves langs Vitesse, stadsderby wacht in de beker",
-      "intro": "PSV heeft Vitesse in de KNVB Beker met 3-0 verslagen, met veel invallers in de basis. In de achtste finales speelt de koploper van de Eredivisie in januari uit bij stadgenoot FC Eindhoven.",
-      "artikel": [
-        "Trainer Peter Bosz gaf onder anderen Geertruida, Dest, Til en Van Bommel rust; Nick Olij keepte in plaats van Matej Kovár. Voor rust was PSV veel sterker, maar het bleef 0-0. Verdediger Yarek Gasiorowski moest al na een kwartier met een blessure van het veld.",
-        "Na rust ging het in een paar minuten snel. Sam Lammers volleerde een voorzet van Esmir Bajraktarevic binnen, Ricardo Pepi maakte op aangeven van dezelfde Bajraktarevic de 2-0 en Lammers kopte de 3-0 binnen. Voor Lammers, afgelopen zomer teruggekeerd in Eindhoven, waren het zijn eerste goals voor PSV sinds februari 2020: toen scoorde hij ook al tegen Vitesse.",
-        "Vitesse, zestiende in de Eerste Divisie, zit in een onrustige periode rond trainer Rüdiger Rehm. Na afloop zei die volgens VI niet te willen vertrekken: \"Ik vecht voor de club en ik hou van de club.\""
-      ],
-      "namen": [
-        "PSV",
-        "Vitesse",
-        "FC Eindhoven",
-        "Sam Lammers",
-        "Ricardo Pepi",
-        "Esmir Bajraktarevic",
-        "Peter Bosz"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644276"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/psv-rekent-in-zes-minuten-af-met-vitesse-en-mag-zich-opmaken-voor-stadsderby"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/rehm-wil-niets-weten-van-vertrek-ik-vecht-voor-de-club-en-ik-hou-van-de-club"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-sportgala-shorttrack-van-t-wout-velzeboer",
-      "datum": "2026-12-16",
-      "tijd": "23:48",
-      "sport": "schaatsen",
-      "titel": "Shorttrack domineert Sportgala: Van 't Wout en Velzeboer sporters van het jaar",
-      "intro": "Op het NOC*NSF Sportgala op Papendal zijn shorttrackers Jens van 't Wout en Xandra Velzeboer gekozen tot Sportman en Sportvrouw van het Jaar. Ook de Sportploeg van het Jaar komt uit het shorttrack: de mannenaflossing.",
-      "artikel": [
-        "Jens van 't Wout (25) won op de Winterspelen in Milaan goud op de 1.000 meter, de 1.500 meter en de aflossing, en brons op de 500 meter. Hij kreeg de voorkeur boven Jorrit Bergsma en Harrie Lavreysen, die de prijs in 2024 en 2025 won.",
-        "Xandra Velzeboer (25) pakte in Milaan olympisch goud op de 500 en de 1.000 meter, met een wereldrecord in de halve finale van de 500 meter. Ze volgt kogelstootster Jessica Schilder op en won van Femke Kok, Jutta Leerdam en Demi Vollering.",
-        "De Sportploeg van het Jaar werd de mannenaflossing, die in Milaan het eerste olympische aflossingsgoud voor Nederlandse mannen won. In de finale reden Jens en zijn broer Melle van 't Wout samen met Teun Boer en Friso Emons. \"Onze droom is werkelijkheid geworden\", zei Itzhak de Laat, die in de halve finale meereed.",
-        "Andere prijzen gingen naar para-alpineskiër Jeroen Kampschreur, para-dressuuramazone Rixt van der Horst en het tandemduo Tristan Bangma en Patrick Bos."
-      ],
-      "namen": [
-        "Jens van 't Wout",
-        "Xandra Velzeboer",
-        "Melle van 't Wout",
-        "Itzhak de Laat",
-        "Friso Emons",
-        "Teun Boer"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644252"
-        },
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644247"
-        },
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644244"
-        },
-        {
-          "naam": "Omroep Brabant",
-          "url": "https://www.omroepbrabant.nl/nieuws/6039367/brabantse-kampioenen-vallen-in-de-prijzen-tijdens-nocnsf-sportgala"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-van-barneveld-doets-door-wk-darts",
-      "datum": "2026-12-16",
-      "tijd": "23:48",
-      "sport": "darten",
-      "titel": "Van Barneveld en Doets moeizaam door op WK darts",
-      "intro": "Raymond van Barneveld en Kevin Doets hebben de tweede ronde van het WK darts gehaald, maar allebei zonder te overtuigen. Van Barneveld won met 3-1 van Gemma Hayter, Doets met 3-0 van Dawid Herberg.",
-      "artikel": [
-        "Van Barneveld speelt zijn 34ste WK, een record. Tegen de Engelse Hayter, die zich via het vrouwencircuit van de PDC plaatste, won hij de eerste set met 3-0. In de tweede set kwam Hayter terug, mede met een finish van 135. Daarna herstelde de vijfvoudig wereldkampioen zich en won hij de derde en vierde set. Zijn gemiddelde was 84,73. In de tweede ronde wacht de winnaar van Dirk van Duijvenbode tegen Rudie van Staden.",
-        "Doets gooide tegen de Poolse debutant Herberg een gemiddelde van 84,45 en raakte maar 9 van zijn 36 pijlen op de dubbels. \"Dit was mijn slechtste wedstrijd ooit op dit podium,\" zei hij. Volgens Doets speelden privézaken hem parten; daar wilde hij verder weinig over zeggen."
-      ],
-      "namen": [
-        "Raymond van Barneveld",
-        "Kevin Doets",
-        "Gemma Hayter"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644261"
-        },
-        {
-          "naam": "Dartsnieuws.com",
-          "url": "https://dartsnieuws.com/pdc/er-zijn-dingen-gebeurd-waar-ik-liever-niet-over-praat-priveomstandigheden-zorgden-voor-frustratie-bij-kevin-doets-op-wk-darts"
-        },
-        {
-          "naam": "Dartsnieuws.com",
-          "url": "https://dartsnieuws.com/pdc/live-wk-darts-van-barneveld-begint-woensdagavond-aan-34ste-wk-deelname-humphries-ook-in-actie"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-kooij-seixas-tour-2027",
-      "datum": "2026-12-16",
-      "tijd": "23:48",
-      "sport": "wielrennen",
-      "titel": "Kooij en Seixas samen naar de Tour, Kooij ook naar Sanremo en Roubaix",
-      "intro": "Decathlon CMA CGM heeft het programma voor 2027 bekendgemaakt. Olav Kooij en het Franse talent Paul Seixas rijden allebei de Tour de France; Kooij richt zich in het voorjaar op Milaan-Sanremo en Parijs-Roubaix.",
-      "artikel": [
-        "Kooij won dit jaar in zijn eerste Tour de rit naar Pau. Volgend jaar krijgt hij opnieuw kansen in de sprints, naast de klassementsambities van Seixas. Volgens sportief directeur Romain Bardet wil de ploeg dat Kooij een of meer ritten kan winnen en zich verder ontwikkelt in de monumenten.",
-        "De twintigjarige Seixas werd bij zijn Tour-debuut vierde en won in oktober de Ronde van Lombardije. Er werd gespeculeerd dat hij de Giro zou rijden, maar hij kiest toch voor de Tour en wil daar op het podium komen. Het WK op de weg in Frankrijk in augustus noemt hij het hoogtepunt van zijn seizoen. Volgens Cyclingnews heeft hij al een akkoord met UAE Team Emirates-XRG voor 2028, maar dat is niet bevestigd.",
-        "Ook Daan Hoole, Cees Bol en Nils Eekhoff rijden komend jaar voor de ploeg; Hoole heeft Parijs-Roubaix als hoofddoel."
-      ],
-      "namen": [
-        "Olav Kooij",
-        "Paul Seixas",
-        "Daan Hoole",
-        "Decathlon CMA CGM"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644205"
-        },
-        {
-          "naam": "Cyclingnews",
-          "url": "https://www.cyclingnews.com/pro-cycling/teams-riders/it-was-unthinkable-not-to-be-at-the-starting-line-paul-seixas-confirms-second-tour-de-france-appearance-in-2027/"
         }
       ]
     }
