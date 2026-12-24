@@ -1,6 +1,119 @@
 {
-  "gemaakt": "2026-12-24T06:50",
+  "gemaakt": "2026-12-24T23:48",
   "verhalen": [
+    {
+      "id": "2026-12-24-pieterse-kort-crossseizoen-heusden-zolder",
+      "datum": "2026-12-24",
+      "tijd": "23:48",
+      "sport": "veldrijden",
+      "titel": "Pieterse begint op Eerste Kerstdag aan haar korte crosswinter",
+      "intro": "Puck Pieterse rijdt vrijdag in Heusden-Zolder haar eerste veldrit van deze winter. Het is het begin van een minireeks van vijf crossen in tien dagen.",
+      "artikel": [
+        "Puck Pieterse houdt het veldritseizoen deze winter bewust kort. Na Heusden-Zolder op 25 december volgen Namen (27 december), Diegem (30 december), Gullegem (2 januari) en Zonhoven (3 januari). Daarna gaat ze terug naar Spanje om trainingsuren op de wegfiets te maken. Kampioenschappen slaat ze over, dus ook het WK veldrijden in Oostende.",
+        "Volgens Pieterse is dit een proefjaar met het oog op de Olympische Spelen van 2028: met meer uren in de winter hoopt ze een bredere basis te leggen voor het wegseizoen, en ook de mountainbike niet te vergeten. Tegen de NOS zei ze dat ze vooral voor het plezier crost: \"Als dat dan om plek 8 is of om plek 3 of 1, dat maakt niet uit.\"",
+        "Ze stapt in een veld waarin de Italiaanse Sara Casasola deze winter de toon zet, met Lucinda Brand als grootste uitdager. Casasola is op de weg haar ploeggenote. Pieterse zegt verrast te zijn hoe sterk Casasola nu in het veld is, en vindt dat het de cross spannender maakt.",
+        "In de afgelopen vier jaar stond Pieterse steeds op het podium van het WK veldrijden. Dit seizoen ontbreekt ze daar dus voor het eerst sinds lange tijd."
+      ],
+      "namen": [
+        "Puck Pieterse",
+        "Sara Casasola",
+        "Lucinda Brand"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2645287"
+        },
+        {
+          "naam": "NOS Sport (15 december)",
+          "url": "https://nos.nl/l/2644073"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-den-ouden-openhartoperatie",
+      "datum": "2026-12-24",
+      "tijd": "23:48",
+      "sport": "tennis",
+      "titel": "Tennisser Guy den Ouden moet een openhartoperatie ondergaan",
+      "intro": "De 24-jarige Guy den Ouden ligt voorlopig uit de roulatie. Hij moet aan zijn hart worden geopereerd, maakte hij zelf bekend op Instagram.",
+      "artikel": [
+        "Den Ouden werkte aan zijn terugkeer na een blessure, toen bij onderzoek in het ziekenhuis bleek dat een operatie nodig is. Welke hartaandoening het precies gaat, heeft hij niet bekendgemaakt. \"Ik wist al een tijdje dat ik op een gegeven moment misschien een operatie nodig zou hebben, maar ik had het niet op mijn 24ste verwacht\", schreef hij.",
+        "Hij zegt positief te blijven en hoopt na een goed herstel terug te keren op de tour, maar houdt er rekening mee dat hij een tijd niet kan spelen.",
+        "Den Ouden staat 317e op de wereldranglijst en is daarmee de zesde Nederlander. Zijn hoogste notering was de 147e plaats, in 2025. Begin dit jaar maakte hij zijn debuut in de Davis Cup, waar hij zijn partij won tegen India, en kort daarna won hij bij zijn eerste ATP-toernooi, het ABN Amro Open in Rotterdam, in de eerste ronde van Márton Fucsovics."
+      ],
+      "namen": [
+        "Guy den Ouden"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2645216"
+        },
+        {
+          "naam": "Tennis Uptodate",
+          "url": "https://tennisuptodate.com/atp/four-months-of-rehabilitation-only-to-need-open-heart-surgery-dutch-tennis-talent-confirms-devastating-setback"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-tomasson-trainer-norwich-city",
+      "datum": "2026-12-24",
+      "tijd": "23:48",
+      "sport": "voetbal",
+      "titel": "Tomasson neemt Norwich over van zieke Clement",
+      "intro": "Oud-Feyenoorder Jon Dahl Tomasson is de nieuwe trainer van Norwich City. Hij volgt Philippe Clement op, bij wie begin december alvleesklierkanker werd vastgesteld.",
+      "artikel": [
+        "De Deen tekende bij de club uit de Championship, het tweede niveau in Engeland, een contract tot het einde van het seizoen. Die korte duur is een bewuste keuze: Norwich wil Clement de kans geven terug te keren zodra zijn gezondheid dat toelaat. Tomasson neemt met Remy Reynierse een Nederlandse assistent mee.",
+        "Tomasson sprak eerst met Clement voordat hij ja zei. \"Ik heb het allergrootste respect voor hem en voor wat hij hier heeft opgebouwd\", zei hij. Sportdirecteur Ben Knapper benadrukte dat de club bij alle keuzes rekening hield met de wensen van Clement.",
+        "Tomasson speelde onder meer voor Feyenoord en AC Milan en begon zijn trainersloopbaan bij Excelsior en Roda JC. Later werkte hij bij Malmö, Blackburn Rovers en als bondscoach van Zweden. Zijn eerste wedstrijd met Norwich, nu negende, is op Tweede Kerstdag uit bij West Ham United; drie dagen later komt Charlton Athletic op bezoek."
+      ],
+      "namen": [
+        "Jon Dahl Tomasson",
+        "Philippe Clement",
+        "Norwich City"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/24/jon-dahl-tomasson-neemt-na-belangrijk-gesprek-met-philippe-clement-over-als-hoofdcoach-bij-norwich-city~1798114099670/"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/tomasson-neemt-nederlandse-assistent-mee-en-spreekt-mooie-woorden-over-clement"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-sparta-weer-eigenaar-het-kasteel",
+      "datum": "2026-12-24",
+      "tijd": "23:48",
+      "sport": "voetbal",
+      "titel": "Sparta is weer volledig eigenaar van Het Kasteel",
+      "intro": "Sparta Rotterdam heeft Kasteel Spangen teruggekocht. Daarmee is het hele stadion weer van de club, voor het eerst sinds 1999.",
+      "artikel": [
+        "Bij de bouw van het huidige stadion in 1999 werd het eigendom over drie partijen verdeeld. Toen Sparta na de degradatie in 2002 in grote geldnood kwam, kocht de gemeente Rotterdam grote delen van het stadion, en in 2004 kocht ondernemer Hans van Heelsbergen het historische kasteel, een rijksmonument. In 2011 en 2018 kocht de club al delen terug; met het kasteel en de commerciële ruimtes ernaast is nu het laatste stuk binnen.",
+        "\"Het Kasteel is hét symbool van Sparta Rotterdam\", zei algemeen directeur Manfred Laros. Volgens de club is de aankoop een stap naar verbetering en uitbreiding van het stadion, en moet ze de inkomsten op lange termijn versterken.",
+        "Sportief gaat het minder: Sparta staat in de winterstop vijftiende in de Eredivisie. De competitie gaat op 8 januari verder; Sparta begint op 9 januari met de Rotterdamse derby tegen Excelsior."
+      ],
+      "namen": [
+        "Sparta Rotterdam"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sparta Rotterdam",
+          "url": "https://www.sparta-rotterdam.nl/sparta-rotterdam-koopt-kasteel-spangen/"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/sparta-koopt-het-kasteel-terug"
+        },
+        {
+          "naam": "Voetbal International (winterstop)",
+          "url": "https://www.vi.nl/nieuws/zo-lang-duurt-de-winterstop-wanneer-eredivisie-in-2027-weer-van-start-gaat"
+        }
+      ]
+    },
     {
       "id": "2026-12-24-ronaldo-wint-saudische-super-cup",
       "datum": "2026-12-24",
@@ -1720,128 +1833,6 @@
         {
           "naam": "Voetbal International",
           "url": "https://www.vi.nl/nieuws/xavi-nederland-heeft-geen-voetbalprobleem"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-19-utrecht-heerenveen-jensen-terug",
-      "datum": "2026-12-19",
-      "tijd": "06:55",
-      "sport": "voetbal",
-      "titel": "FC Utrecht met Jensen tegen Heerenveen",
-      "intro": "FC Utrecht ontvangt zaterdagavond om 21.00 uur sc Heerenveen, dat tien wedstrijden op rij won. Interim-trainer Mark Otten kan daarbij weer rekenen op Victor Jensen, die bijna een jaar geblesseerd was.",
-      "artikel": [
-        "De Deense middenvelder raakte op 18 januari bij een uitduel met FC Volendam zwaar geblesseerd aan zijn knie. Otten bevestigde tegenover de clubmedia dat Jensen terugkeert in de selectie en noemde dat \"een mooie opsteker\".",
-        "Utrecht kende een slechte seizoensstart, maar herstelt zich onder Otten, die eind november de ontslagen Anthony Correia opvolgde. Van zijn vier wedstrijden won hij er drie: tegen ADO Den Haag, in de beker bij Emmen en tegen Fortuna Sittard. Alleen bij Ajax ging het mis (4-0). Aanvoerder Joris van Overeem, vorig seizoen nog speler van Heerenveen, zegt dat de trainer duidelijkheid en structuur heeft gebracht.",
-        "Of Otten na de jaarwisseling hoofdtrainer blijft, is nog niet zeker; anders gaat hij terug naar Jong FC Utrecht. \"Dat is aan de clubleiding\", zegt hij. Utrecht staat dertiende, Heerenveen derde."
-      ],
-      "namen": [
-        "FC Utrecht",
-        "sc Heerenveen",
-        "Victor Jensen",
-        "Mark Otten",
-        "Joris van Overeem"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644506"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/opsteker-voor-fc-utrecht-jensen-na-elf-maanden-terug"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-19-psv-interesse-hamache-de-bruyne",
-      "datum": "2026-12-19",
-      "tijd": "06:55",
-      "sport": "voetbal",
-      "titel": "PSV toont interesse in Cambuur-aanvaller Hamache",
-      "intro": "PSV heeft bij SC Cambuur laten weten dat het belangstelling heeft voor de Franse buitenspeler Ilyes Hamache. Een bod ligt er nog niet. Ook praat PSV opnieuw met Napoli over Kevin De Bruyne.",
-      "artikel": [
-        "De 23-jarige Hamache is een van de uitblinkers bij promovendus Cambuur, met zeven doelpunten en vier assists in zijn eerste Eredivisie-seizoen. Cambuur nam hem afgelopen zomer voor ongeveer tweehonderdduizend euro over van Schalke 04; zijn contract loopt tot medio 2029. Eerder speelde hij voor Valenciennes en op huurbasis voor Amiens.",
-        "Volgens Voetbal International wacht Cambuur nog op een bod uit Eindhoven en is de club niet van plan hem in de winter goedkoop te laten gaan. Een bod van een buitenlandse club werd al afgewezen. Voetbalprimeur meldt dat ook scouts van AC Milan hem meerdere keren bekeken.",
-        "Daarnaast gaat PSV volgens VI opnieuw in gesprek met Napoli over De Bruyne. Twee eerdere aanbiedingen van de landskampioen werden door de Italianen afgewezen."
-      ],
-      "namen": [
-        "PSV",
-        "SC Cambuur",
-        "Ilyes Hamache",
-        "Kevin De Bruyne",
-        "Napoli"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/psv-toont-interesse-in-hamache-nieuwe-gesprekken-over-de-bruyne"
-        },
-        {
-          "naam": "Voetbalprimeur",
-          "url": "https://www.voetbalprimeur.nl/nieuws/2171666/psv-toont-transferinteresse-in-ilyes-hamache-van-sc-cambuur.html"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-19-michel-wil-aanvaller-ajax",
-      "datum": "2026-12-19",
-      "tijd": "06:55",
-      "sport": "voetbal",
-      "titel": "Míchel wil in de winter een extra aanvaller bij Ajax",
-      "intro": "Ajax-trainer Míchel hoopt in de winterse transferperiode op een nieuwe aanvaller. Zondag speelt Ajax bij Go Ahead Eagles, mogelijk met Rayane Bounida en Dies Janse.",
-      "artikel": [
-        "Na de 1-2 nederlaag tegen Getafe eindigde Ajax als zeventiende in de Conference League; in februari wacht een tussenronde tegen Universitatea Craiova of SK Brann. Míchel zei tegen de NOS dat er vooral in uitwedstrijden veel verbeterd moet worden, en was boos op spits Tolu Arokodare, die al na drie minuten rood kreeg. \"Dit wil ik nooit meer zien.\"",
-        "Tegenover ESPN zei hij dat het uitvallen van Kasper Dolberg zwaar weegt. Hij mist een ander type aanvaller dan Tolu en Leonardo, bijvoorbeeld een spits die ook als vleugelspeler kan spelen en goed afrondt. Of dat lukt, weet hij niet.",
-        "Janse en Bounida trainden niet mee en waren aan het herstellen. Janse zou tegen Getafe in de basis staan, maar werd op het laatste moment vervangen door Aaron Bouwman. Míchel verwacht dat beiden zaterdag weer meetrainen en zondag in Deventer kunnen spelen. Ajax staat tweede in de Eredivisie."
-      ],
-      "namen": [
-        "Ajax",
-        "Go Ahead Eagles",
-        "Míchel",
-        "Tolu Arokodare",
-        "Rayane Bounida",
-        "Dies Janse"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/ajax-wacht-op-bounida-en-janse-michel-hoopt-op-aanvallende-versterking"
-        },
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644456"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-19-heracles-winterkampioen-eerste-divisie",
-      "datum": "2026-12-19",
-      "tijd": "06:55",
-      "sport": "voetbal",
-      "titel": "Heracles met elf punten voorsprong de winterstop in",
-      "intro": "Koploper Heracles won in de Keuken Kampioen Divisie met 0-3 bij De Graafschap en heeft elf punten voorsprong op nummer twee NAC Breda, dat met 2-0 van Roda JC won.",
-      "artikel": [
-        "In Doetinchem scoorde de Franse spits Jean-Paul N'djoli al binnen twee minuten, zijn achttiende competitiedoelpunt. Invaller Mike te Wierik en David Vicente maakten het af. Het team van trainer Vincent Heilmann verloor dit seizoen pas één van de twintig duels, en in het uitvak werd al gezongen: \"We worden kampioen.\"",
-        "NAC dankte zijn zege aan Moussa Soumano, die twee keer scoorde; hij maakte acht doelpunten in zijn laatste zes wedstrijden. Op nummer drie, Almere City, heeft Heracles zeventien punten voorsprong. De nummers één en twee promoveren rechtstreeks naar de Eredivisie.",
-        "Elders won RKC met 6-1 van Jong Ajax en won TOP Oss ruim bij MVV, waar het duel even werd stilgelegd nadat supporters bekers op het veld gooiden. FC Volendam en FC Emmen speelden gelijk."
-      ],
-      "namen": [
-        "Heracles Almelo",
-        "NAC Breda",
-        "De Graafschap",
-        "Roda JC",
-        "RKC Waalwijk",
-        "Moussa Soumano"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644570"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/rkc-walst-over-jong-ajax-heen-heracles-fans-nemen-voorschot-op-titel"
         }
       ]
     }
