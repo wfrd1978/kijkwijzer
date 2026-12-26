@@ -1,6 +1,195 @@
 {
-  "gemaakt": "2026-12-26T06:47",
+  "gemaakt": "2026-12-26T23:47",
   "verhalen": [
+    {
+      "id": "2026-12-26-van-der-poel-wint-gavere-na-duel-met-nys",
+      "datum": "2026-12-26",
+      "tijd": "23:47",
+      "sport": "veldrijden",
+      "titel": "Van der Poel wint Gavere pas in de slotronde, Del Grosso derde",
+      "intro": "Mathieu van der Poel heeft de wereldbekercross van Gavere gewonnen, maar moest daarvoor tot de laatste ronde knokken met Thibau Nys. Tibor Del Grosso werd derde, Wout van Aert vijfde.",
+      "artikel": [
+        "Voor het eerst deze winter stonden de grote vier samen aan de start: Van der Poel, Van Aert, Nys en Del Grosso. Op een droog en snel parcours zonder modder bleef het lang spannend. Van der Poel en Van Aert moesten zich na een matige start vanaf ongeveer de tiende plek naar voren werken; Europees kampioen Nys maakte intussen voorin het tempo.",
+        "Van der Poel kreeg onderweg een lekke achterband en sloeg in de zevende ronde over de kop bij een val, waarbij zijn stuur hard tegen zijn bovenbeen kwam. Hij sloot weer aan bij Nys en rekende pas in de slotronde met hem af. Nys kwam elf seconden later binnen, Nederlands kampioen Del Grosso werd derde, voor Emiel Verstrynge en Van Aert. Alle vijf maakten in de laatste ronde nog kans.",
+        "Het was de derde zege in de derde cross van dit seizoen voor Van der Poel, en volgens de NOS blijft hij zo voor de 27ste keer op rij ongeslagen. Zelf gaf hij toe dat hij niet zijn beste dag had: \"Ik vond Thibau juist de beste, vooral in het technische deel.\" Nys hield het erop dat hij had gegokt, maar dat Van der Poel te sterk was. Volgende week wacht Zonhoven."
+      ],
+      "namen": [
+        "Mathieu van der Poel",
+        "Thibau Nys",
+        "Tibor Del Grosso",
+        "Wout van Aert",
+        "Emiel Verstrynge"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2645415"
+        },
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2645441"
+        },
+        {
+          "naam": "Nieuws.nl (ANP)",
+          "url": "https://nieuws.nl/sport/van-der-poel-wint-ondanks-val-in-gavere-derde-veldrit-op-rij"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/26/thibau-nys-wuift-wat-als-verhaal-weg-na-zeldzame-slipper-van-van-der-poel-ik-heb-gegokt-maar-hij-was-te-sterk~1798298312786/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-casasola-wint-gavere-brand-derde",
+      "datum": "2026-12-26",
+      "tijd": "23:47",
+      "sport": "veldrijden",
+      "titel": "Casasola rijdt in Gavere iedereen op anderhalve minuut, Brand derde",
+      "intro": "Sara Casasola heeft ook de wereldbekercross van Gavere gewonnen, bijna van start tot finish alleen. Wereldkampioene Lucinda Brand werd derde, achter Zoe Bäckstedt.",
+      "artikel": [
+        "De Italiaanse ging al op de eerste lange klim alleen op pad en kwam daarna niet meer in de problemen. Na vijf ronden was haar voorsprong opgelopen tot meer dan twee minuten; in de laatste twee ronden deed ze het rustiger aan en finishte ze met anderhalve minuut voorsprong op de Britse Bäckstedt. Volgens de NOS was dat de grootste winstmarge in een wereldbekercross sinds Marianne Vos in 2014.",
+        "Brand verloor de sprint om de tweede plaats van Bäckstedt. Nederlands kampioene Ceylin Alvarado had een slechte dag en eindigde ver achterin. Puck Pieterse ontbrak: zij koos voor de cross in Namen op zondag.",
+        "Voor Casasola was het na Tábor, Glasgow, Antwerpen en Koksijde de vijfde zege in zes wereldbekerwedstrijden; ze loopt in het klassement verder uit op Brand. Het is voor het eerst in zeven jaar dat Gavere geen Nederlandse winnares heeft. Of ze zondag in Namen weer zo sterk is, wist Casasola nog niet: ze had naar eigen zeggen heel veel gegeven."
+      ],
+      "namen": [
+        "Sara Casasola",
+        "Lucinda Brand",
+        "Zoe Bäckstedt",
+        "Ceylin Alvarado",
+        "Puck Pieterse"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2645407"
+        },
+        {
+          "naam": "Nieuws.nl (ANP)",
+          "url": "https://nieuws.nl/sport/casasola-ook-bij-wereldbeker-gavere-de-beste-brand-derde"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-nuis-en-rijpma-de-jong-missen-nk-sprint",
+      "datum": "2026-12-26",
+      "tijd": "23:47",
+      "sport": "schaatsen",
+      "titel": "Nuis en Rijpma-de Jong missen NK sprint door blessures",
+      "intro": "Kjeld Nuis en Antoinette Rijpma-de Jong doen niet mee aan het NK sprint in Heerenveen. Nuis heeft nog last van zijn been, Rijpma-de Jong van haar rug.",
+      "artikel": [
+        "Het NK allround en sprint wordt zondag en maandag in Thialf verreden. Nuis (37) meldde op Instagram dat hij afziet vanwege aanhoudende klachten aan zijn been. Die blessure liep hij op bij de eerste wereldbeker van het seizoen in Peking, toen hij met de punt van zijn schaats in het ijs bleef haken en bijna viel. Hij richt zich nu op het NK afstanden en de tweede helft van het seizoen.",
+        "Rijpma-de Jong had eerder deze week nog verteld dat ze voor het eerst in vijftien jaar het sprinttoernooi zou rijden in plaats van het allroundtoernooi, om snelheid op te doen. Haar rug heeft volgens haar ploeg Reggeborgh echter meer tijd nodig. \"Ik baal er uiteraard van\", liet ze weten. In overleg met de staf neemt ze rust om haar trainingen daarna weer volledig op te pakken.",
+        "Voor beiden is het NK afstanden van 22 tot en met 24 januari in Heerenveen nu het doel. Daar worden de startbewijzen voor de WK afstanden in Peking verdeeld, die een maand later volgen."
+      ],
+      "namen": [
+        "Kjeld Nuis",
+        "Antoinette Rijpma-de Jong"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2645411"
+        },
+        {
+          "naam": "Nieuws.nl (ANP)",
+          "url": "https://nieuws.nl/sport/schaatser-nuis-mist-nk-sprint-vanwege-beenblessure"
+        },
+        {
+          "naam": "Nieuws.nl (ANP)",
+          "url": "https://nieuws.nl/sport/schaatsster-rijpma-de-jong-doet-toch-niet-mee-aan-nk-sprint"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-city-wint-ondanks-donnarumma-verbruggen-weer-nul",
+      "datum": "2026-12-26",
+      "tijd": "23:47",
+      "sport": "voetbal",
+      "titel": "City wint ondanks nieuwe Donnarumma-blunder, Verbruggen houdt weer de nul",
+      "intro": "Manchester City won op Boxing Day met 1-2 bij Newcastle United, ondanks een fout van doelman Gianluigi Donnarumma. Brighton won met Bart Verbruggen en Pascal Struijk in de basis met 0-4 bij Fulham.",
+      "artikel": [
+        "Erling Haaland zette City na ruim een kwartier op voorsprong na een pass van Josko Gvardiol. Kort voor rust gooide Donnarumma de bal in de voeten van Jacob Murphy, die meteen de gelijkmaker binnenschoot. Volgens de NOS was het al de vierde keer dit seizoen dat een fout van de Italiaan tot een tegengoal leidde. Jérémy Doku zette de stand nog voor rust op 1-2; daar bleef het bij.",
+        "Brighton was bij Fulham veel sterker. Jack Hinshelwood scoorde twee keer, Charalampos Kostoulas en Yasin Ayari maakten de andere goals. Struijk gaf een voorzet bij de tweede treffer en Mats Wieffer viel laat in. Verbruggen hield voor de elfde keer in zeventien competitieduels zijn doel schoon, al vaker dan in heel vorig seizoen.",
+        "Brighton staat hoog in de Premier League en mag volgens analisten dromen van de Champions League. Trainer Fabian Hürzeler hield de voeten aan de grond: de fans mogen dromen, maar de competitie is volgens hem meedogenloos. Koploper Arsenal speelt zondag bij Crystal Palace."
+      ],
+      "namen": [
+        "Manchester City",
+        "Newcastle United",
+        "Brighton & Hove Albion",
+        "Bart Verbruggen",
+        "Pascal Struijk",
+        "Gianluigi Donnarumma",
+        "Erling Haaland"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2645431"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/nieuwe-donnarumma-blunder-breekt-man-city-niet-op-tegen-newcastle"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/verbruggen-laat-brighton-dromen-van-champions-league"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-liverpool-gelijk-bij-hull-city",
+      "datum": "2026-12-26",
+      "tijd": "23:47",
+      "sport": "voetbal",
+      "titel": "Gehavend Liverpool laat zege liggen bij Hull City",
+      "intro": "Liverpool speelde op Boxing Day met 1-1 gelijk bij promovendus Hull City. Cody Gakpo, Virgil van Dijk en Ryan Gravenberch ontbraken; Jeremie Frimpong stond als enige Nederlander in de basis.",
+      "artikel": [
+        "Gakpo, die een week eerder nog twee keer scoorde tegen Tottenham Hotspur, was niet helemaal fit. Van Dijk en Gravenberch zijn nog geblesseerd, en Florian Wirtz begon door griep op de bank. Liverpool was voor rust de betere ploeg, maar Alexander Isak miste een grote kans en kopte nog op de lat.",
+        "Vlak voor de pauze kopte Alexis Mac Allister een hoekschop van Dominik Szoboszlai binnen: 0-1. Na rust kwam Hull sterker uit de kleedkamer. Verdediger John Egan maakte rond het uur gelijk, op een moment dat Liverpool met tien man stond omdat Joe Gomez buiten het veld werd behandeld.",
+        "Hull blijft daarmee ongeslagen in eigen huis. Bij Liverpool was verbazing over de beslissing van scheidsrechter Darren England, en trainer Andoni Iraola wees op de zware week die zijn ploeg achter de rug heeft."
+      ],
+      "namen": [
+        "Liverpool",
+        "Hull City",
+        "Jeremie Frimpong",
+        "Cody Gakpo",
+        "Virgil van Dijk",
+        "Ryan Gravenberch"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2645431"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/geteiserd-liverpool-geeft-boxing-day-zege-in-tweede-helft-uit-handen-in-hull"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-rente-van-groningen-naar-shanghai-shenhua",
+      "datum": "2026-12-26",
+      "tijd": "23:47",
+      "sport": "voetbal",
+      "titel": "Rente op weg van FC Groningen naar Shanghai Shenhua",
+      "intro": "Verdediger Marco Rente staat op het punt FC Groningen te verlaten voor het Chinese Shanghai Shenhua. Hij wordt binnenkort in China medisch gekeurd.",
+      "artikel": [
+        "Volgens Voetbal International is de overstap van de Duitse verdediger bijna rond: Groningen krijgt naar verluidt ruim drie ton voor Rente, wiens contract volgende zomer afloopt. Het was voor de club dus de laatste kans om nog iets aan hem te verdienen.",
+        "Rente kwam in 2023 over van Heracles Almelo en speelde 114 wedstrijden voor Groningen, met negen goals en negen assists. Dit seizoen kwam hij twaalf keer in actie, waarvan zeven keer vanaf het begin. Groningen heeft rechts achterin en centraal genoeg alternatieven, onder wie Jorg Schreuders, Hans Hateboer en Thijmen Blokzijl. Als de transfer rond is, komt Rente nog terug naar Nederland om afscheid te nemen."
+      ],
+      "namen": [
+        "Marco Rente",
+        "FC Groningen",
+        "Shanghai Shenhua"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/groningen-zwaait-uit-rente-op-weg-naar-china"
+        }
+      ]
+    },
     {
       "id": "2026-12-26-standbeeld-brama-onherstelbaar-beschadigd",
       "datum": "2026-12-26",
@@ -1664,209 +1853,6 @@
         {
           "naam": "Sporza",
           "url": "https://sporza.be/nl/matches/voetbal/buitenland/eng/premier-league/2026-2027/regulier/16/arsenal-manchester-united-manchester-united-veroordeeld-tot-rode-lantaarn-arsenal-bezorgt-lammens-en-co-kater-aan-de-kersttafel-met-winst-in-topper~1784280614720/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-jarige-mbappe-schiet-real-langs-deportivo",
-      "datum": "2026-12-20",
-      "tijd": "23:47",
-      "sport": "voetbal",
-      "titel": "Jarige Mbappé schiet Real Madrid langs Deportivo",
-      "intro": "Kylian Mbappé vierde zijn 28ste verjaardag met twee doelpunten bij Deportivo La Coruña. Real Madrid won met 0-3 en gaat met acht punten achterstand op Barcelona de winterstop in.",
-      "artikel": [
-        "Mbappé benutte na twintig minuten een strafschop na hands van David Mella. Deportivo kreeg daarna goede kansen, maar Thibaut Courtois hield zijn doel schoon. In de tweede helft maakte Mbappé op aangeven van Arda Güler de 0-2, en Jude Bellingham schoot de 0-3 binnen.",
-        "Het was het vijftigste doelpunt van Mbappé in 2026, voor club en land samen. Volgens de NOS is het de vijfde keer dat hij een kalenderjaar met minstens vijftig treffers afsluit. In de competitie staat hij op zeventien doelpunten; alleen Raphinha van Barcelona scoorde vaker.",
-        "In de slotfase was er onrust. Vinícius Júnior, die op de bank begon, sarde volgens Sporza het thuispubliek en reageerde verbaasd toen zijn wissel eerst niet doorging; later mocht hij toch nog invallen. Denzel Dumfries kwam in de slotminuten ook nog in het veld."
-      ],
-      "namen": [
-        "Real Madrid",
-        "Kylian Mbappé",
-        "Deportivo La Coruña",
-        "Vinícius Júnior",
-        "Denzel Dumfries"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644843"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/buitenland/spa/laliga-ea-sports/2026-2027/regulier/17/deportivo-la-coruna-real-madrid-enkel-mokkende-vinicius-zorgt-even-voor-opschudding-bij-real-madrid-dat-rustige-avond-laat-optekenen-in-a-coruna~1788775275094/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-psv-winterkampioen-de-bruyne",
-      "datum": "2026-12-20",
-      "tijd": "06:47",
-      "sport": "voetbal",
-      "titel": "PSV kan als koploper de winterstop in, De Bruyne lijkt op komst",
-      "intro": "PSV sluit de Eredivisie vanavond af tegen PEC Zwolle en gaat vrijwel zeker als koploper de winterstop in. Volgens de NOS kan Kevin De Bruyne voor anderhalf jaar bij de Eindhovenaren tekenen.",
-      "artikel": [
-        "PSV begint aan deze laatste speeldag van 2026 met drie punten voorsprong op Ajax, en met een veel beter doelsaldo (+36 tegen +25). Ajax speelt vanmiddag eerst bij Go Ahead Eagles; PSV ontvangt om 20.00 uur PEC Zwolle. Dat is een gunstige tegenstander: volgens Voetbal International won PSV de laatste elf thuisduels met PEC in de Eredivisie, met 45-9 als doelcijfers.",
-        "Blijft PSV bovenaan, dan is het de vierde winterstop op rij als koploper. Dat lukte eerder alleen PSV zelf, zes seizoenen achter elkaar tussen 1987/88 en 1992/93. In de afgelopen drie seizoenen werd PSV onder trainer Peter Bosz na de winterstop telkens ook echt kampioen.",
-        "Intussen lijkt PSV een grote naam binnen te halen. De NOS meldt dat De Bruyne (35) bij Napoli vertrekt en voor anderhalf jaar kan tekenen, met een optie voor nog een seizoen. Analist Imke Courtois noemt het een signaal: PSV is volgens haar niet alleen een opleidingsclub, maar \"nu ook een bestemming voor gevestigde\" sterren. Ron Jans vindt de Belg nog altijd heel goed. Een officiële bevestiging van de clubs is er nog niet."
-      ],
-      "namen": [
-        "PSV",
-        "Ajax",
-        "PEC Zwolle",
-        "Go Ahead Eagles",
-        "Kevin De Bruyne",
-        "Napoli",
-        "Peter Bosz"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644725"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/psv-stevent-af-op-zeldzame-vierde-wintertitel-op-rij"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-barcelona-wint-van-real-sociedad",
-      "datum": "2026-12-20",
-      "tijd": "06:47",
-      "sport": "voetbal",
-      "titel": "Barcelona met tien man langs Real Sociedad",
-      "intro": "Koploper FC Barcelona heeft in LaLiga met 3-0 van Real Sociedad gewonnen. Raphinha scoreerde twee keer in de eerste vijf minuten; Gerard Martín kreeg nog voor rust rood.",
-      "artikel": [
-        "Raphinha had in Camp Nou maar 34 seconden nodig: hij tikte een voorzet van Rodri binnen voordat Real Sociedad de bal had aangeraakt. In de vijfde minuut verraste de Braziliaanse aanvoerder de keeper met een vrije trap in de korte hoek. Het waren zijn 23ste en 24ste competitiedoelpunten van dit seizoen.",
-        "Tegen het einde van de eerste helft raakte verdediger Gerard Martín een tegenstander hard met zijn voet in het gezicht en moest hij met rood van het veld. Barcelona bleef ook met tien man de betere ploeg. Invaller João Cancelo schoot kort na rust van afstand de 3-0 binnen en vierde dat met zijn handen als een bril voor zijn ogen, volgens Voetbal International een verwijzing naar zijn eigen opvallende rode kaart in de beker.",
-        "Er was ook een domper: doelman Joan García moest een halfuur voor tijd na een botsing met Pau Cubarsí naar de kant. Dominik Livakovic verving hem en verrichtte nog een paar goede reddingen. Barcelona blijft zo aan kop in Spanje."
-      ],
-      "namen": [
-        "FC Barcelona",
-        "Real Sociedad",
-        "Raphinha",
-        "João Cancelo",
-        "Gerard Martín",
-        "Joan García"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644713"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/ook-met-tien-man-heeft-barcelona-niets-te-vrezen-van-real-sociedad"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/buitenland/spa/laliga-ea-sports/2026-2027/regulier/17/fc-barcelona-real-sociedad-hij-trapte-hem-vol-in-het-gezicht-zelfs-na-rode-kaart-dendert-barcelona-verder-richting-12e-zege-op-rij~1788775210583/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-roma-onderuit-tegen-juventus-milan-gelijk",
-      "datum": "2026-12-20",
-      "tijd": "06:47",
-      "sport": "voetbal",
-      "titel": "Roma ook onderuit tegen Juventus, Milan laat punten liggen",
-      "intro": "AS Roma heeft in de Serie A voor de derde keer op rij verloren: Juventus won in Rome met 0-3. AC Milan speelde thuis tegen Como 1-1.",
-      "artikel": [
-        "Roma begon met drie Nederlanders: Marten de Roon, Devyne Rensch en Donyell Malen. Juventus, met Teun Koopmeiners in de basis, kwam na ruim een kwartier op voorsprong via Randal Kolo Muani. Vlak voor rust haalde keeper Mile Svilar een tegenstander neer en Nick Woltemade benutte de strafschop.",
-        "Trainer Gian Piero Gasperini haalde De Roon en Rensch in de rust naar de kant. Roma kreeg daarna wel kansen, maar Francisco Conceição maakte er in de slotfase 0-3 van. Malen speelde volgens Voetbal International een anonieme wedstrijd. Roma was tot begin december ongeslagen, maar verloor daarna van Bologna, Lazio en nu Juventus en is afgezakt naar de vierde plaats.",
-        "Eerder op de avond kwam Milan, de nummer drie, in San Siro niet verder dan 1-1 tegen Como. Christian Pulisic scoorde vlak voor rust, Nico Paz maakte na rust gelijk. Milan staat na twee gelijke spelen op rij zeven punten achter koploper Lazio. Begin januari gaat de Serie A verder."
-      ],
-      "namen": [
-        "AS Roma",
-        "Juventus",
-        "AC Milan",
-        "Como",
-        "Marten de Roon",
-        "Devyne Rensch",
-        "Donyell Malen",
-        "Teun Koopmeiners",
-        "Nick Woltemade"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644708"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/as-roma-is-het-kwijt-juventus-veel-te-sterk-in-stadio-olimpico"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-zinchenko-van-ajax-naar-antwerp",
-      "datum": "2026-12-20",
-      "tijd": "06:47",
-      "sport": "voetbal",
-      "titel": "Zinchenko kiest niet voor Ajax maar voor Antwerp",
-      "intro": "Oleksandr Zinchenko, die de afgelopen tijd bij Ajax revalideerde, heeft tot het einde van het seizoen getekend bij het Belgische Antwerp.",
-      "artikel": [
-        "De 30-jarige Oekraïner kwam begin februari naar Ajax, maar een zware knieblessure hield hem daarna lang aan de kant; hij speelde maar twee wedstrijden voor de Amsterdammers. De laatste maanden hield hij in Amsterdam zijn conditie op peil en trainde hij geregeld mee. Trainer Míchel sprak vorige week nog lovend over hem, maar een nieuw contract bij Ajax kwam er niet.",
-        "Antwerp haalt Zinchenko vooral voor zijn ervaring. De club speelde volgens Sporza eind november nog met vijf basisspelers jonger dan twintig jaar, en het gebrek aan ervaring wordt gezien als een reden voor de tegenvallende resultaten. Zinchenko speelde zes seizoenen bij Manchester City en drie bij Arsenal en won onder meer vier keer de Premier League.",
-        "Wie zijn trainer wordt, is nog niet duidelijk. Antwerp nam deze maand afscheid van Marvin Compper; volgens Voetbal International praat de club met Pascal Jansen."
-      ],
-      "namen": [
-        "Oleksandr Zinchenko",
-        "Ajax",
-        "Royal Antwerp FC",
-        "Pascal Jansen"
-      ],
-      "bronnen": [
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/19/antwerp-verrast-met-de-komst-van-ervaren-oleksandr-zintsjenko-die-bij-city-en-arsenal-speelde~1797692522338/"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/geen-ajax-maar-antwerp-zinchenko-tekent-in-belgie"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-19-van-der-poel-wint-rentree-antwerpen",
-      "datum": "2026-12-19",
-      "tijd": "23:47",
-      "sport": "veldrijden",
-      "titel": "Van der Poel wint bij rentree in Antwerpen, Van Aert derde",
-      "intro": "Mathieu van der Poel heeft zijn eerste veldrit van het seizoen meteen gewonnen. In de wereldbekercross van Antwerpen reed hij iedereen op grote achterstand; Wout van Aert werd na een val bij de start nog derde.",
-      "artikel": [
-        "Van der Poel begon vanaf de tweede startrij, maar na ongeveer negen minuten reed hij al op kop. In het rulle zand bleef hij langer op de fiets dan de rest en zijn voorsprong groeide tot ruim anderhalve minuut. Tibor Del Grosso werd tweede, Van Aert finishte als derde op 1.37. Het was de 25ste veldritzege op rij voor de Nederlander en zijn 52ste in de wereldbeker, een record dat hij al in handen had.",
-        "Van der Poel wilde deze winter eigenlijk geen veldritten rijden, maar omdat hij in januari vader wordt, traint hij in België en rijdt hij toch een paar crossen en het WK in Oostende op 31 januari. \"Ik kon heel makkelijk mijn tempo volhouden\", zei hij na afloop, al vond hij dat zijn techniek nog beter kan. Van Aert startte van nog verder achterin, ging in het gedrang onderuit en knokte zich daarna terug naar het podium.",
-        "Bij de vrouwen ging de zege naar de Italiaanse Sara Casasola. Lucinda Brand reed lang met haar mee, maar gleed in de laatste ronde weg en werd tweede; Shirin van Anrooij werd derde. Zondag staat de Duinencross in Koksijde op het programma, ook een wereldbekerwedstrijd en volgens Van der Poel een van zijn favoriete crossen."
-      ],
-      "namen": [
-        "Mathieu van der Poel",
-        "Wout van Aert",
-        "Tibor Del Grosso",
-        "Lucinda Brand",
-        "Sara Casasola",
-        "Shirin van Anrooij"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2644649"
-        },
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2644676"
-        },
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2644635"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/veldrijden/wereldbeker-veldrijden/2026/wb-antwerpen-mathieu-van-der-poel-laat-iedereen-meteen-alle-kleuren-van-de-regenboog-zien-bij-rentree-van-aert-op-podium-na-inhaalrace~1789533900689/"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/19/wout-van-aert-presteert-boven-zijn-verwachting-met-podiumplek-ik-heb-afgezien-maar-ik-hoop-de-kloof-met-mathieu-te-verkleinen~1797690337966/"
         }
       ]
     }
