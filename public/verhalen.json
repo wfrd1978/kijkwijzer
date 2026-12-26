@@ -1,6 +1,37 @@
 {
-  "gemaakt": "2026-12-25T23:47",
+  "gemaakt": "2026-12-26T06:47",
   "verhalen": [
+    {
+      "id": "2026-12-26-standbeeld-brama-onherstelbaar-beschadigd",
+      "datum": "2026-12-26",
+      "tijd": "06:47",
+      "sport": "voetbal",
+      "titel": "Standbeeld van Wout Brama bij FC Twente onherstelbaar beschadigd",
+      "intro": "Vandalen hebben in de kerstnacht het standbeeld van clubicoon Wout Brama bij De Grolsch Veste vernield. FC Twente spreekt van onherstelbare schade en heeft aangifte gedaan.",
+      "artikel": [
+        "In de nacht van donderdag op vrijdag hebben meerdere mensen het beeld van de oud-middenvelder voor het stadion in Enschede zwaar beschadigd. Volgens FC Twente valt het niet meer te herstellen. De club heeft de camerabeelden veiliggesteld en aan de politie gegeven, en er is aangifte gedaan.",
+        "Het beeld kwam er op initiatief van supportersverenigingen en werd in november 2024 door Brama zelf onthuld. Het was het derde standbeeld bij het stadion, na die van Blaise Nkufo en doelman Sander Boschker.",
+        "Brama, inmiddels veertig, is een van de grootste publiekslievelingen uit de clubgeschiedenis. Hij speelde ruim vierhonderd wedstrijden voor Twente en stopte na het seizoen 2022/23 als speler, waarna de club hem een eigen afscheidswedstrijd gaf."
+      ],
+      "namen": [
+        "FC Twente",
+        "Wout Brama"
+      ],
+      "bronnen": [
+        {
+          "naam": "FC Twente",
+          "url": "https://www.fctwente.nl/nieuws/standbeeld-wout-brama-zwaar-beschadigd-door-vandalen"
+        },
+        {
+          "naam": "RTV Oost",
+          "url": "https://www.rtvoost.nl/nieuws/3734763/standbeeld-wout-brama-onherstelbaar-beschadigd-fc-twente-doet-aangifte"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/vandalen-vernielen-standbeeld-van-brama-bij-fc-twente"
+        }
+      ]
+    },
     {
       "id": "2026-12-25-pascal-jansen-nieuwe-trainer-feyenoord",
       "datum": "2026-12-25",
@@ -1836,36 +1867,6 @@
         {
           "naam": "Sporza",
           "url": "https://sporza.be/nl/2026/12/19/wout-van-aert-presteert-boven-zijn-verwachting-met-podiumplek-ik-heb-afgezien-maar-ik-hoop-de-kloof-met-mathieu-te-verkleinen~1797690337966/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-19-utrecht-stopt-zegereeks-heerenveen",
-      "datum": "2026-12-19",
-      "tijd": "23:47",
-      "sport": "voetbal",
-      "titel": "FC Utrecht houdt Heerenveen op 0-0",
-      "intro": "Na tien overwinningen op rij in alle competities heeft sc Heerenveen weer punten laten liggen. In de Galgenwaard werd het 0-0 tegen FC Utrecht.",
-      "artikel": [
-        "Met een zege had Heerenveen Ajax even van de tweede plaats kunnen verdringen en zich kunnen voegen bij de clubs die ooit negen eredivisieduels op rij wonnen. Nu sluiten de Friezen het kalenderjaar af als nummer drie. De ploeg van trainer Robin Veldman moest het doen zonder Ringo Meerveld, die vorige week een zware knieblessure opliep en dit seizoen niet meer speelt. Zijn ploeggenoten droegen bij de opkomst shirts met zijn rugnummer en een steunbetuiging.",
-        "Heerenveen had voor rust de beste kansen, maar Utrecht-keeper Vasilios Barkas redde onder meer op pogingen van Levi Smans en Jacob Trenskow. Na rust was het duel minder levendig; invaller Artem Stepanov schoot nog in het zijnet.",
-        "Voor Utrecht is het gelijkspel een nieuw teken van herstel onder interim-trainer Mark Otten, die eind november het stokje overnam van de ontslagen Anthony Correia."
-      ],
-      "namen": [
-        "FC Utrecht",
-        "Heerenveen",
-        "Robin Veldman",
-        "Ringo Meerveld",
-        "Mark Otten"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2644710"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/opgekrabbeld-fc-utrecht-beeindigt-historische-winstreeks-van-heerenveen"
         }
       ]
     }
