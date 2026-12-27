@@ -1,6 +1,136 @@
 {
-  "gemaakt": "2026-12-26T23:47",
+  "gemaakt": "2026-12-27T06:52",
   "verhalen": [
+    {
+      "id": "2026-12-27-maresca-overweegt-donnarumma-te-passeren",
+      "datum": "2026-12-27",
+      "tijd": "06:50",
+      "sport": "voetbal",
+      "titel": "Maresca overweegt Donnarumma uit de ploeg te halen",
+      "intro": "Na de zoveelste fout van Gianluigi Donnarumma denkt Manchester City-manager Enzo Maresca erover zijn doelman te passeren. Dinsdag speelt City bij Everton.",
+      "artikel": [
+        "Manchester City won zaterdag met 1-2 bij Newcastle United, maar na afloop ging het vooral over de doelman. Donnarumma gooide de bal kort voor rust recht in de voeten van Jacob Murphy, verloor daarna zijn evenwicht en werd van ruim twintig meter overschoten. Een week eerder, tegen Hull City, leidde een fout van de Italiaan ook al een tegengoal in.",
+        "Volgens de BBC heeft Donnarumma dit seizoen in alle competities zes fouten gemaakt die tot een doelpunt leidden, meer dan wie ook in de Premier League. Maresca nam hem tot nu toe steeds in bescherming, maar zei nu dat hij over een wissel nadenkt. \"Het gebeurt zo vaak\", zei hij bij de BBC. Bij Sky Sports zei hij dat zijn ploeg niet steeds zulke goedkope goals kan weggeven. Wel wees hij erop dat Donnarumma na rust ook een belangrijke redding maakte.",
+        "Maresca vierde de zege na de gelijkmaker niet mee; hij gaf toe dat hij nog boos was over de fout. Analist Jamie Redknapp vond het vreemd dat de manager zo snel na de wedstrijd openlijk over een keeperswissel begon. Dinsdag, bij Everton, blijkt of Donnarumma zijn plek houdt."
+      ],
+      "namen": [
+        "Manchester City",
+        "Gianluigi Donnarumma",
+        "Enzo Maresca",
+        "Newcastle United"
+      ],
+      "bronnen": [
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/articles/cv366e94dpn1o"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/maresca-is-klaar-met-fouten-van-donnarumma-misschien-moeten-we-hem-rust-geven"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-aston-villa-wint-garnacho-wil-weg",
+      "datum": "2026-12-27",
+      "tijd": "06:50",
+      "sport": "voetbal",
+      "titel": "Aston Villa blijft winnen, Garnacho wil weg",
+      "intro": "Aston Villa won op Boxing Day met 2-0 van Leeds United en is nu dertien competitieduels ongeslagen. Na afloop maakte Unai Emery bekend dat Alejandro Garnacho de club in januari wil verlaten.",
+      "artikel": [
+        "Leeds hielp Villa zelf op weg. Middenvelder Ilia Gruev, die zijn eerste basisplaats van het seizoen kreeg, speelde zonder te kijken terug op doelman James Trafford, die niet op zijn plek stond: een eigen doelpunt dat in Engeland veel aandacht kreeg. \"Hij weet dat hij het beter moet doen\", zei Leeds-trainer Daniel Farke. Nicolas Jackson maakte er later 2-0 van, na een assist van Johan Manzambi.",
+        "De 21-jarige Zwitser Manzambi staat nu op acht assists en is daarmee de beste aangever van de Premier League. Zo veel gaf nog geen Villa-speler van zijn leeftijd in één seizoen; James Milner kwam in 2005/06 ook tot acht. Villa won de laatste drie duels met samen 10-0. Woensdag tegen Liverpool kan de ploeg een clubrecord uit 1998 evenaren: veertien Premier League-wedstrijden op rij zonder nederlaag.",
+        "Garnacho speelt geen rol in dat succes. De Argentijn, gehuurd van Chelsea, kwam dit seizoen tot 34 minuten in de Premier League en zat sinds eind oktober niet meer bij de selectie. \"Het is duidelijk: hij wil weg\", zei Emery. Waar de 22-jarige aanvaller naartoe gaat, is nog niet bekend."
+      ],
+      "namen": [
+        "Aston Villa",
+        "Leeds United",
+        "Alejandro Garnacho",
+        "Johan Manzambi",
+        "Unai Emery"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/assistkoning-manzambi-geeft-wederopstanding-aston-villa-kleur"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/volgende-mislukking-garnacho-dient-transferverzoek-in-bij-aston-villa"
+        },
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/ckx22vxv7l0xo"
+        },
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/cmvggpk43q1vo"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-spurs-en-sunderland-winnen-druk-op-moyes",
+      "datum": "2026-12-27",
+      "tijd": "06:50",
+      "sport": "voetbal",
+      "titel": "Spurs en Sunderland winnen, Everton-fans keren zich tegen Moyes",
+      "intro": "Tottenham Hotspur won met Micky van de Ven op Boxing Day met 1-0 van Bournemouth. Sunderland, met Robin Roefs in het doel, won met 0-2 bij Everton, waar de druk op David Moyes toeneemt.",
+      "artikel": [
+        "Bij Spurs tegen Bournemouth stonden met Van de Ven, Jan Paul van Hecke en Justin Kluivert drie Nederlanders op het veld. James Maddison scoorde al na ruim tien minuten, en daar bleef het bij. Tottenham kwam zo na vier duels zonder zege weer eens tot winst; Bournemouth wacht nu al vijf wedstrijden op een overwinning.",
+        "Sunderland, nog zonder de geblesseerde Brian Brobbey, kwam vlak voor rust op voorsprong bij Everton via Nilson Angulo, na een lange inworp. Noah Sadiki maakte er na rust met een fraai afstandsschot 0-2 van. Sunderland klimt daarmee uit de degradatiezone.",
+        "Everton heeft nu zeven Premier League-duels op rij niet gewonnen en werd bij rust en na afloop uitgefloten. Moyes zei dat hij het begreep: \"De eerste helft verdiende waarschijnlijk een boegeroep.\" Ipswich Town, met Zian Flemming, speelde met interim-trainer Sone Aluko 0-0 tegen Brentford."
+      ],
+      "namen": [
+        "Tottenham Hotspur",
+        "Sunderland",
+        "Everton",
+        "Micky van de Ven",
+        "Robin Roefs",
+        "David Moyes"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/uitmuntend-brighton-bestormt-pl-top-belangrijke-zeges-spurs-en-sunderland"
+        },
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/articles/cw8rrj268mdpo"
+        },
+        {
+          "naam": "BBC Sport",
+          "url": "https://www.bbc.co.uk/sport/football/videos/c8p3vlllnx72o"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-kuijt-thuisdebuut-leuven-gelijk",
+      "datum": "2026-12-27",
+      "tijd": "06:50",
+      "sport": "voetbal",
+      "titel": "Kuijt blijft steken op 0-0 in eerste thuisduel met Leuven",
+      "intro": "Dirk Kuijt heeft zijn eerste thuiswedstrijd als trainer van OH Leuven niet gewonnen. Tegen Westerlo werd het een doelpuntloos en matig gelijkspel.",
+      "artikel": [
+        "Kuijt volgde eind november Timmy Simons op, die naar Racing Genk vertrok. Hij begon sterk, met een bekerzege op Antwerp en een overwinning op Genk in zijn eerste competitieduel. Een week geleden verloor hij voor het eerst, bij Antwerp, en ook zaterdagavond aan Den Dreef ging het moeizaam.",
+        "De beste kans voor Leuven kwam al in de eerste minuut, toen de Japanse spits Shin Yamada miste. Daarna viel het spel van de thuisploeg tegen. Westerlo raakte vlak na rust de paal via Shunsuke Saito en in de slotfase moest Leuven-doelman Dani van den Heuvel nog redding brengen op een inzet van invaller Cisse Sandra.",
+        "Voor Kuijt (46) en Leuven begint nu de winterstop van de Belgische competitie."
+      ],
+      "namen": [
+        "Dirk Kuijt",
+        "OH Leuven",
+        "Westerlo"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/leuven-overtuigt-opnieuw-niet-bij-eerste-thuiswedstrijd-onder-kuijt"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/jupiler-pro-league/2026-2027/regulier/16/oh-leuven-westerlo-geen-doelpunten-nauwelijks-kansen-na-bijzonder-bescheiden-duel-delen-oh-leuven-en-westerlo-de-punten~1781872392753/"
+        }
+      ]
+    },
     {
       "id": "2026-12-26-van-der-poel-wint-gavere-na-duel-met-nys",
       "datum": "2026-12-26",
@@ -1724,135 +1854,6 @@
         {
           "naam": "Voetbal International",
           "url": "https://www.vi.nl/nieuws/waanzinnige-ter-stegen-redt-ajax-echt-heerlijk-om-hem-achter-je-te-hebben"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-feyenoord-onderuit-tegen-twente",
-      "datum": "2026-12-20",
-      "tijd": "23:47",
-      "sport": "voetbal",
-      "titel": "Feyenoord gaat na rode kaart Van Persie met 1-4 onderuit tegen FC Twente",
-      "intro": "Feyenoord verloor ook het eerste duel na het vertrek van trainer Giovanni van Bronckhorst. Bij rust stond de ploeg van interim-trainer Sipke Hulshoff nog voor, maar na een rode kaart voor Shaqueel van Persie won FC Twente in De Kuip met 1-4.",
-      "artikel": [
-        "Gjivai Zechiël zette Feyenoord na negen minuten op 1-0, nadat Twente-verdediger Robin Pröpper de bal had verspeeld en zijn schot ook nog van richting veranderde. Javi López raakte daarna de paal. Twente miste die middag acht geblesseerde spelers.",
-        "Kort na rust kreeg Van Persie, voor het eerst dit seizoen in de basis, zijn tweede gele kaart omdat hij aan het shirt van Stav Lemkin trok. Daarna viel Feyenoord uit elkaar. Daouda Weidmann scoorde twee keer en Younes Taha en Kristian Hlynsson maakten er 1-4 van.",
-        "Het is voor Feyenoord de achtste competitiewedstrijd op rij zonder overwinning. Volgens Sporza won de club in de laatste twaalf duels in alle competities maar één keer: de bekerzege bij GVVV van afgelopen week. Feyenoord staat zesde in de Eredivisie en begint op 10 januari tegen koploper PSV aan de tweede seizoenshelft."
-      ],
-      "namen": [
-        "Feyenoord",
-        "FC Twente",
-        "Shaqueel van Persie",
-        "Sipke Hulshoff",
-        "Gjivai Zechiël",
-        "Daouda Weidmann"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644788"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/buitenland/ned/vriendenloterij-eredivisie/2026-2027/regulier/17/feyenoord-fc-twente-een-8e-competitiewedstrijd-zonder-zege-feyenoord-wordt-na-rode-kaart-van-persie-helemaal-opgerold-door-twente~1784285344850/"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/winterkampioen-psv-verslaat-stug-pec-en-slaat-gat-van-vijf-punten-met-ajax"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-van-der-poel-wint-koksijde",
-      "datum": "2026-12-20",
-      "tijd": "23:47",
-      "sport": "veldrijden",
-      "titel": "Van der Poel wint ook in Koksijde, Van Aert nu tweede",
-      "intro": "Mathieu van der Poel heeft een dag na zijn rentree in Antwerpen ook de wereldbekercross in Koksijde gewonnen. Het is zijn 26ste veldritzege op rij. Wout van Aert werd tweede, Joran Wyseure derde.",
-      "artikel": [
-        "Van der Poel reed in de eerste ronden samen met ploeggenoot en Nederlands kampioen Tibor Del Grosso weg. In de derde van acht ronden ging de wereldkampioen alleen verder en hij gaf de leiding niet meer uit handen. Het is zijn zesde zege in de Duinencross; alleen Sven Nys won er vaker, zeven keer. De laatste cross die Van der Poel niet won, was in januari 2024 in Benidorm.",
-        "Van Aert moest net als zaterdag van de vijfde startrij vertrekken, maar kwam nu sneller naar voren. Hij haalde Del Grosso in en hield Wyseure, die in de laatste ronde in het mulle zand viel, achter zich. Del Grosso werd vierde.",
-        "\"Ik ben vooral blij met hoe het technisch ging\", zei Van Aert tegen Sporza. Door zijn twee podiumplaatsen staat hij nu dertiende in de wereldbeker. Wie bij de beste zestien staat, mag vooraan starten, ook op het WK in Oostende op 31 januari. De volgende wereldbekercross is op 26 december in Gavere."
-      ],
-      "namen": [
-        "Mathieu van der Poel",
-        "Wout van Aert",
-        "Joran Wyseure",
-        "Tibor Del Grosso"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644787"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/20/wout-van-aert-verandert-mindset-na-koksijde-nu-ik-vooraan-mag-starten-is-proberen-mee-te-doen-voor-de-zege-de-volgende-stap~1797777253732/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-greaves-doets-wattimena-wk-darts",
-      "datum": "2026-12-20",
-      "tijd": "23:47",
-      "sport": "darten",
-      "titel": "Greaves evenaart record op WK darts, Doets en Wattimena naar derde ronde",
-      "intro": "Beau Greaves heeft als tweede vrouw ooit de derde ronde van het WK darts gehaald. Ook Kevin Doets en Jermaine Wattimena wonnen hun partij in de tweede ronde.",
-      "artikel": [
-        "De 22-jarige Greaves stond tegen de Duitser Gabriel Clemens met 2-0 in sets achter, maar won daarna negen legs op rij en de partij met 3-2. Daarmee doet ze wat alleen Fallon Sherrock eerder lukte, in 2019. In de eerste ronde had Greaves al James Wade uitgeschakeld. \"Dit slaat echt alles\", zei ze na afloop volgens Sporza.",
-        "Doets won met 3-1 van de Engelsman Connor Scutt. In de tweede set miste hij de dubbel 12 voor een perfecte leg van negen pijlen, en daarna verloor hij die set. Hij herstelde zich en sloot af met dertien keer 180 en een gemiddelde van 100,30.",
-        "Wattimena versloeg Ricky Evans met 3-0. Tijdens de partij ontstond er onenigheid tussen de twee, toen Wattimena klaagde over gefluit uit het publiek. Titelhouder Luke Littler won zonder setverlies van de Amerikaan Adam Sevada."
-      ],
-      "namen": [
-        "Beau Greaves",
-        "Kevin Doets",
-        "Jermaine Wattimena",
-        "Gabriel Clemens",
-        "Luke Littler"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644827"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/20/na-zinderende-comeback-verovert-beau-greaves-op-wk-ook-de-scalp-van-duitser-clemens-dit-slaat-echt-alles~1797800481146/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-20-manchester-united-laatste-na-verlies-bij-arsenal",
-      "datum": "2026-12-20",
-      "tijd": "23:47",
-      "sport": "voetbal",
-      "titel": "Manchester United onderaan na 3-2 nederlaag bij Arsenal",
-      "intro": "Manchester United gaat als hekkensluiter van de Premier League de kerst in. De ploeg verloor met 3-2 bij koploper Arsenal, terwijl Crystal Palace een punt haalde bij Sunderland.",
-      "artikel": [
-        "Christos Tzolis, oud-speler van FC Twente, schoot Arsenal na zeven minuten op 1-0, zijn eerste doelpunt in de Premier League. Piero Hincapié kopte na een half uur de 2-0 binnen. Bruno Fernandes maakte vlak voor rust 2-1 uit een strafschop, en nadat Kai Havertz er 3-1 van had gemaakt, scoorde Fernandes ook de 3-2. United kreeg daarna nog kansen, maar een schot van Diogo Dalot ging via de buitenkant van de paal naast.",
-        "Volgens de NOS stond United pas twee keer eerder met kerst onderaan, in 1930 en 1936. United won dit seizoen maar twee van de zestien competitieduels. Arsenal staat weer zes punten voor Manchester City.",
-        "Bij Sunderland stond Robin Roefs in het doel; Brian Brobbey ontbrak geblesseerd. Brighton, met Bart Verbruggen en Pascal Struijk in de basis, won met 4-0 van Ipswich Town en staat weer derde."
-      ],
-      "namen": [
-        "Manchester United",
-        "Arsenal",
-        "Crystal Palace",
-        "Christos Tzolis",
-        "Bruno Fernandes",
-        "Mauricio Pochettino"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644798"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/man-united-verliest-nipt-bij-arsenal-en-zakt-naar-historische-laatste-plaats"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/buitenland/eng/premier-league/2026-2027/regulier/16/arsenal-manchester-united-manchester-united-veroordeeld-tot-rode-lantaarn-arsenal-bezorgt-lammens-en-co-kater-aan-de-kersttafel-met-winst-in-topper~1784280614720/"
         }
       ]
     }
