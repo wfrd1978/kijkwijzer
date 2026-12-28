@@ -1,6 +1,130 @@
 {
-  "gemaakt": "2026-12-27T23:58",
+  "gemaakt": "2026-12-28T06:50",
   "verhalen": [
+    {
+      "id": "2026-12-28-de-bruyne-niet-op-training-napoli",
+      "datum": "2026-12-28",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "De Bruyne niet op training bij Napoli, PSV wil snel nieuw bod doen",
+      "intro": "Kevin De Bruyne trainde zondag niet mee bij Napoli. De overstap naar PSV lijkt daarmee dichterbij, al zijn de clubs het over de prijs nog niet eens.",
+      "artikel": [
+        "Volgens De Telegraaf, die zich baseert op bronnen in Italië en België, verscheen de 35-jarige Belg zondag niet op de training van Napoli. PSV zou snel met een hoger bod komen, nadat eerdere voorstellen werden afgewezen. De Bruyne zelf zou graag deze winter naar Eindhoven gaan.",
+        "Over de bedragen lopen de berichten uiteen. Soccernews meldt, op basis van de Italiaanse krant Corriere del Mezzogiorno, dat PSV drie miljoen euro vast en twee miljoen aan bonussen bood, terwijl Napoli rond de zeven miljoen wil. Eerder deze maand vroeg clubvoorzitter Aurelio De Laurentiis nog tien miljoen. Volgens transferjournalist Fabrizio Romano nam De Bruyne voor de kerst al afscheid van zijn ploeggenoten.",
+        "PSV wil de middenvelder er graag bij hebben op het trainingskamp in Marbella, dat op 2 januari begint. Hij zou voor anderhalf jaar tekenen, met een optie voor nog een seizoen. Bij Napoli kwam De Bruyne de laatste weken nauwelijks aan spelen toe, onder meer door een enkelblessure.",
+        "Lukt de transfer op tijd, dan kan hij op 10 januari zijn debuut in de Eredivisie maken, uitgerekend in De Kuip tegen Feyenoord. De Nederlandse transfermarkt gaat op 4 januari open."
+      ],
+      "namen": [
+        "Kevin De Bruyne",
+        "PSV",
+        "Napoli",
+        "Feyenoord"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS (transferblog)",
+          "url": "https://nos.nl/liveblog/2644911-nec-gaat-voor-titz-als-schreuder-opvolger-de-bruyne-ontbreekt-op-training"
+        },
+        {
+          "naam": "Soccernews",
+          "url": "https://www.soccernews.com/kevin-de-bruyne-napoli-goodbye-psv-january-transfer/410655/"
+        },
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/artikel/2644725-komst-van-de-bruyne-is-signaal-psv-is-nu-bestemming-voor-wereldsterren"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-joao-pedro-hattrick-chelsea-coventry",
+      "datum": "2026-12-28",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "João Pedro bezorgt Chelsea met hattrick zege bij Lampard",
+      "intro": "In zijn eerste basisplaats sinds oktober scoorde João Pedro drie keer bij Coventry City (1-3). Na zijn derde doelpunt moest hij wel geblesseerd naar de kant.",
+      "artikel": [
+        "De Braziliaanse spits had na een dijbeenblessure van ruim twee maanden maar zeven minuten nodig: na een snelle uitval legde Malo Gusto de bal klaar voor de 0-1. Na rust maakte hij er via een pass van Cole Palmer 0-2 van en kort daarna, op aangeven van Morgan Rogers, ook 0-3. Hij vierde het met drie vingers in de lucht. Ephron Mason-Clark deed nog iets terug voor Coventry, waar Milan van Ewijk in de basis stond.",
+        "Voor Frank Lampard was het de eerste keer in vierenhalf jaar dat hij als trainer tegenover zijn oude club stond. Twee minuten na zijn derde treffer ging João Pedro zitten en werd hij vervangen door Danny Welbeck. \"Dat moeten we onderzoeken\", zei Chelsea-trainer Xabi Alonso over de blessure. Hij noemde zijn spits \"een van de beste spitsen ter wereld\".",
+        "João Pedro staat nu op acht competitiedoelpunten en drie assists. Volgens VI is hij gemiddeld elke 56 minuten bij een doelpunt betrokken, de beste verhouding ooit in één Premier League-seizoen van een speler met meer dan vijfhonderd minuten. Chelsea, dat na een wisselvallige periode in de middenmoot staat, speelt woensdag thuis tegen Ipswich Town."
+      ],
+      "namen": [
+        "João Pedro",
+        "Chelsea",
+        "Coventry City",
+        "Frank Lampard",
+        "Xabi Alonso",
+        "Milan van Ewijk"
+      ],
+      "bronnen": [
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/hattrick-en-schrik-joao-pedro-bezorgt-chelsea-zege-op-bezoek-bij-lampard"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/hattrick-levert-joao-pedro-historische-cijfers-in-de-premier-league-op"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/matches/voetbal/buitenland/eng/premier-league/2026-2027/regulier/17/coventry-city-chelsea-i-m-back-joao-pedro-bewijst-met-hattrick-tegen-coventry-wat-chelsea-de-voorbije-maanden-gemist-heeft~1784280676985/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-nk-baan-wiebes-drie-titels-van-baarle",
+      "datum": "2026-12-28",
+      "tijd": "06:48",
+      "sport": "wielrennen",
+      "titel": "Wiebes pakt drie titels op NK baan, Van Baarle net naast podium",
+      "intro": "Op de eerste dag van het NK baanwielrennen in Apeldoorn won Lorena Wiebes de keirin, de scratch en de kilometer tijdrit. Harrie Lavreysen werd opnieuw sprintkampioen.",
+      "artikel": [
+        "Wiebes was op de keirin, net als vorig jaar, sneller dan specialisten Steffie van der Peet en Kimberley Kalee. De kilometer tijdrit won ze voor het eerst. Op de kilometer en de scratch stonden Sofie van Rooijen en Nienke Veenhoven naast haar op het podium. Wiebes staat nu op 21 Nederlandse baantitels. Lavreysen won in de sprintfinale van Jeffrey Hoogland; het was zijn zestiende nationale sprinttitel en hij is al zes jaar ongeslagen op dit onderdeel.",
+        "Veel aandacht ging naar Dylan van Baarle, die na jaren op de weg terugkeert op de baan. Op de puntenkoers kwam hij één punt tekort voor het podium; Philip Heijnen won. \"Oude liefde roest niet? Zeker weten\", zei de winnaar van Parijs-Roubaix. Hij rijdt op de baan omdat het hem beter maakt op de weg, en sluit de Olympische Spelen in Los Angeles niet uit.",
+        "De twintigjarige Joeri Schaper won de scratch en de afvalkoers. De achttienjarige Thijs Wiersma reed 's middags nog het NK allround schaatsen in Thialf en werd 's avonds in Apeldoorn Nederlands sprintkampioen bij de junioren. De vrouwen werden met gemak kampioen op de ploegenachtervolging."
+      ],
+      "namen": [
+        "Lorena Wiebes",
+        "Harrie Lavreysen",
+        "Dylan van Baarle",
+        "Jeffrey Hoogland",
+        "Joeri Schaper",
+        "Thijs Wiersma"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/artikel/2645566-van-baarle-geniet-van-terugkeer-op-wielerbaan-wiebes-vult-prijzenkast-verder-aan"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-f1-geen-nieuwe-coureurs-2027",
+      "datum": "2026-12-28",
+      "tijd": "06:48",
+      "sport": "f1",
+      "titel": "Geen enkele nieuwe coureur op de Formule 1-grid in 2027",
+      "intro": "Alle elf teams beginnen in maart met dezelfde rijders als waarmee ze 2026 afsloten. Alleen Rafael Câmara bij Haas is nog relatief nieuw.",
+      "artikel": [
+        "Dat blijkt uit een overzicht van de NOS. Câmara is geen echte debutant: de Braziliaan verving in de laatste raceweekends van 2026 al de ontslagen Esteban Ocon. Volgens de NOS is het gebrek aan doorstroming een terugkerend probleem: de weg via F4, F3 en F2 is duur, en geld van sponsors weegt vaak zwaar.",
+        "Opvallend is dat nieuwkomer Cadillac doorgaat met Valtteri Bottas en Sergio Pérez, hoewel het duo in 2026 geen enkel punt scoorde. Ook Williams houdt Carlos Sainz en Alexander Albon, na een seizoen in de achterhoede, ondanks de sterke Mercedes-motor. Audi, het voormalige Sauber, kiest opnieuw voor Nico Hülkenberg en Gabriel Bortoleto.",
+        "Bij Haas blijft Oliver Bearman naast Câmara rijden. Aston Martin, volgens de NOS de grote verliezer van 2026 ondanks Adrian Newey en motorleverancier Honda, gaat verder met Lance Stroll en Fernando Alonso, die dan 45 jaar is. Het nieuwe seizoen begint in maart."
+      ],
+      "namen": [
+        "Rafael Câmara",
+        "Valtteri Bottas",
+        "Sergio Pérez",
+        "Carlos Sainz",
+        "Alexander Albon",
+        "Fernando Alonso",
+        "Lance Stroll"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/artikel/2645570-geen-verse-smaakmakers-kleurloze-formule-1-veldvullers-van-2026-gaan-jaar-door"
+        }
+      ]
+    },
     {
       "id": "2026-12-27-greaves-historisch-wattimena-laatste-zestien",
       "datum": "2026-12-27",
@@ -1737,145 +1861,6 @@
         {
           "naam": "Sky Sports",
           "url": "https://www.skysports.com/share/13591930"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-21-aston-villa-wint-bij-chelsea-var",
-      "datum": "2026-12-21",
-      "tijd": "23:48",
-      "sport": "voetbal",
-      "titel": "Aston Villa wint bij Chelsea na avond vol VAR-ingrepen",
-      "intro": "Aston Villa heeft maandagavond met 0-2 gewonnen op Stamford Bridge. Alysson maakte beide doelpunten; Chelsea zag twee treffers afgekeurd worden.",
-      "artikel": [
-        "De Braziliaanse aanvaller Alysson zette Villa in de eerste helft op een 0-2 voorsprong, eerst met een kopbal en vlak voor rust met de voet. Beide keren kwam de assist van de Zwitser Johan Manzambi, die volgens Voetbal International nu met zeven assists de meeste van de Premier League heeft. Alysson scoorde in zijn laatste zeven wedstrijden zeven keer.",
-        "Na rust werd het chaotisch. Een treffer van Danny Welbeck werd afgekeurd wegens nipt buitenspel. João Gomes kreeg daarna een tweede gele kaart, waardoor Villa met tien man verder moest. Kort daarop leek ook Alysson rood te krijgen voor een harde tackle van achteren, maar na beelden van de VAR maakte scheidsrechter John Brooks er geel van. Een kwartier voor tijd ging ook een doelpunt van João Pedro niet door, opnieuw wegens buitenspel.",
-        "Morgan Rogers, afgelopen zomer voor 135 miljoen euro van Villa naar Chelsea gekomen, kon tegen zijn oude club geen indruk maken. Villa is nu twaalf wedstrijden ongeslagen en staat boven Chelsea, dat volgens Sporza negende blijft. Zaterdag speelt Villa thuis tegen Leeds United, Chelsea gaat zondag naar Coventry City."
-      ],
-      "namen": [
-        "Aston Villa",
-        "Chelsea",
-        "Johan Manzambi",
-        "Morgan Rogers",
-        "Unai Emery"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/chelsea-buigt-op-avond-vol-var-momenten-voor-toptalenten-van-aston-villa"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/buitenland/eng/premier-league/2026-2027/regulier/16/chelsea-aston-villa-controversiele-rode-kaart-en-stopte-aston-villa-niet-chelsea-baalt-om-var-interventies-en-gaat-ten-onder-in-eigen-huis~1784280492686/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-21-eredivisie-winterstop-balans-eerste-seizoenshelft",
-      "datum": "2026-12-21",
-      "tijd": "23:48",
-      "sport": "voetbal",
-      "titel": "Eredivisie in korte winterstop: Heerenveen verrast, Feyenoord teleurstelt",
-      "intro": "Na zeventien speelrondes ligt de Eredivisie achttien dagen stil. Op 8 januari gaat de competitie verder met FC Twente tegen Fortuna Sittard; twee dagen later staat Feyenoord tegen PSV op het programma.",
-      "artikel": [
-        "PSV gaat als winterkampioen de feestdagen in, met vijftien punten voorsprong op Feyenoord. Bij de NOS noemden analisten Ron Jans en Leonne Stentler sc Heerenveen en Cambuur de grote verrassingen. Heerenveen staat onder trainer Robin Veldman in de top vijf; Cambuur kwam na een moeizame start op stoom onder de nieuwe trainer Johan Plat. Veldman staat ook bovenaan in het trainersklassement van Voetbal International.",
-        "De grootste teleurstellingen zijn volgens de analisten Feyenoord, dat in drie weken van de eerste naar de zesde plaats zakte, en FC Utrecht, dat trainer Anthony Correia al na veertien officiële duels ontsloeg. Jans mist bij Feyenoord ervaring en leiderschap in de groep, en vindt de selectie te smal voor een seizoen met Champions League-voetbal.",
-        "Thom van Bergen van FC Groningen is topscorer met dertien doelpunten. Volgens Voetbal International was hij in kalenderjaar 2026 bij de meeste Eredivisie-goals betrokken (achttien doelpunten en zeven assists), voor Sven Mijnans en Gjivai Zechiël. Jans en Wim Kieft wezen echter PSV-aanvaller Ruben van Bommel aan als beste speler van de eerste seizoenshelft.",
-        "Op zaterdag 9 januari volgen onder meer Sparta tegen Excelsior en AZ tegen sc Heerenveen. De kraker Feyenoord-PSV is op zondag 10 januari om 14.30 uur."
-      ],
-      "namen": [
-        "PSV",
-        "Feyenoord",
-        "SC Heerenveen",
-        "SC Cambuur",
-        "FC Utrecht",
-        "FC Groningen",
-        "Thom van Bergen",
-        "Ruben van Bommel",
-        "Robin Veldman"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644878"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/zo-lang-duurt-de-winterstop-wanneer-eredivisie-in-2027-weer-van-start-gaat"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/van-bergen-blijft-mijnans-en-zechiel-voor-als-eredivisie-mvp-van-2026"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/robin-veldman-leidt-de-dans-in-vi-trainersklassement"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-21-archie-self-naar-derde-ronde-wk-darts",
-      "datum": "2026-12-21",
-      "tijd": "23:48",
-      "sport": "darten",
-      "titel": "Zeventienjarige Self wint thriller en haalt derde ronde WK darts",
-      "intro": "De Engelse tiener Archie Self heeft op het WK darts in Londen ook Joe Hunt verslagen, met 3-2 in sets. Oud-wereldkampioen Luke Humphries bereikte eveneens de derde ronde.",
-      "artikel": [
-        "Self, die vorige week bij zijn debuut al van Cristo Reyes won, stond twee keer achter in sets tegen Hunt, de man die in de eerste ronde vijfde reekshoofd Jonny Clayton uitschakelde. In de beslissende set keek de zeventienjarige tegen een 2-0 achterstand in legs aan, maar met een uitgooi van 90 via de bull en een finish van 130 draaide hij de partij om. Volgens de BBC gooide hij gemiddeld 96, al miste hij veel dubbels: 13 van de 39.",
-        "\"Vanavond voelde ik me nog meer op mijn gemak\", zei Self na afloop tegen Sky Sports. In oktober gooide hij al de jongste negendarter ooit op televisie. In de derde ronde treft hij Andrew Gilding.",
-        "Humphries, wereldkampioen van 2024, had geen moeite met landgenoot Bradley Brooks: 3-0. Brooks kreeg in de tweede set negen pijlen om gelijk te maken, maar miste ze allemaal, meldt Sporza. Buiten het podium maakte Gerwyn Price bekend dat hij in 2027 niet meedoet aan de Premier League Darts, na zijn uitschakeling in de eerste ronde van dit WK."
-      ],
-      "namen": [
-        "Archie Self",
-        "Joe Hunt",
-        "Luke Humphries",
-        "Andrew Gilding",
-        "Gerwyn Price"
-      ],
-      "bronnen": [
-        {
-          "naam": "BBC Sport",
-          "url": "https://www.bbc.co.uk/sport/darts/articles/ck4ggl3r5209o"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/07/17-jarige-archie-self-verzorgt-het-spektakel-in-ally-pally-ook-luke-humphries-stoot-vlot-door-naar-3e-ronde~1796639974972/"
-        },
-        {
-          "naam": "BBC Sport",
-          "url": "https://www.bbc.co.uk/sport/darts/articles/ckgjjvq7pq44o"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-21-van-aert-voegt-namen-toe-zonder-van-der-poel",
-      "datum": "2026-12-21",
-      "tijd": "23:48",
-      "sport": "veldrijden",
-      "titel": "Van Aert rijdt ook in Namen, waar Van der Poel ontbreekt",
-      "intro": "Wout van Aert heeft de wereldbekercross op de citadel van Namen aan zijn programma toegevoegd. Zondag neemt hij het daar op tegen Thibau Nys; Mathieu van der Poel slaat Namen over.",
-      "artikel": [
-        "Van Aert had eind november een programma van negen crossen gepresenteerd, met het WK in het Belgische Oostende als doel. Na zijn derde plaats in Antwerpen en zijn tweede plaats in Koksijde, telkens achter Van der Poel, rijdt hij nu een extra wedstrijd.",
-        "Oud-wereldkampioen Paul Herygers zei bij Sporza dat hij de keuze begrijpt. Een extra wereldbeker levert UCI-punten op, en die bepalen de startpositie op het WK. Volgens Herygers staat Van Aert nu op weg naar de tweede startrij, en dat is op het zandparcours van Oostende nog niet genoeg.",
-        "Herygers verwacht dat het ontbreken van Van der Poel Van Aert in Namen wat rust geeft: \"Als hij er niet is, dan ga je ontspannen.\" Een nieuw duel tussen beiden ziet hij eerder op het WK dan in de crossen van de komende weken."
-      ],
-      "namen": [
-        "Wout van Aert",
-        "Mathieu van der Poel",
-        "Thibau Nys"
-      ],
-      "bronnen": [
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/21/-zonder-van-der-poel-kan-van-aert-ontspannen-crossen-paul-herygers-snapt-keuze-voor-namen~1797859884894/"
-        },
-        {
-          "naam": "Escape Collective",
-          "url": "https://escapecollective.com/van-aert-confirms-nine-race-cx-programme-building-to-home-world-champs/"
-        },
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2644787"
         }
       ]
     }
