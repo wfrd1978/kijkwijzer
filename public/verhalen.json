@@ -1,6 +1,41 @@
 {
-  "gemaakt": "2026-12-28T23:50",
+  "gemaakt": "2026-12-29T06:47",
   "verhalen": [
+    {
+      "id": "2026-12-29-gurney-schakelt-van-veen-uit-wk-darts",
+      "datum": "2026-12-29",
+      "tijd": "06:47",
+      "sport": "darten",
+      "titel": "Van Veen verspeelt voorsprong en ligt uit het WK darts",
+      "intro": "Gian van Veen, de nummer twee van de wereld, is in de derde ronde van het WK darts uitgeschakeld. De Noord-Ier Daryl Gurney kwam terug van 3-1 achter en won met 4-3.",
+      "artikel": [
+        "Van Veen, vorig jaar nog verliezend finalist, verloor de eerste set, maar won daarna drie sets op rij. Toch liep het niet lekker: hij miste steeds weer dubbels, volgens Sky Sports in totaal 28 pijlen. Gurney, als 31e geplaatst, sloeg toe met hoge finishes, zoals een 161 met de bull in de vierde set en een 164 in de zesde set, die hij zonder legverlies won. In de beslissende zevende set won Van Veen geen enkele leg.",
+        "\"Het is gewoon echt klote\", zei de 24-jarige Van Veen bij Viaplay. Hij voelde de partij uit zijn vingers glippen toen het publiek achter Gurney ging staan. \"Uiteindelijk is Gurney de verdiende winnaar.\" Gurney zelf zei dat hij nooit opgeeft en dat hij tegen een superster had gespeeld en gewonnen. Hij speelt woensdag in de achtste finales tegen Gary Anderson.",
+        "Dinsdag staan er weer drie Nederlanders op het podium in Alexandra Palace. 's Middags speelt Raymond van Barneveld tegen Stephen Bunting om een plek bij de laatste zestien, 's avonds Michael van Gerwen tegen Ryan Joyce. Daarna begint de vierde ronde, met onder meer Cor Dekker tegen titelverdediger Luke Littler en Beau Greaves tegen Rob Cross. Jermaine Wattimena speelt woensdag tegen Luke Humphries."
+      ],
+      "namen": [
+        "Gian van Veen",
+        "Daryl Gurney",
+        "Raymond van Barneveld",
+        "Michael van Gerwen",
+        "Cor Dekker",
+        "Luke Littler"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2645692"
+        },
+        {
+          "naam": "Sky Sports",
+          "url": "https://www.skysports.com/darts/news/12288/13628094/world-darts-championship-daryl-gurney-stuns-gian-van-veen-as-luke-humphries-and-ross-smith-win-in-third-round"
+        },
+        {
+          "naam": "Sky Sports (schema)",
+          "url": "https://www.skysports.com/darts/news/12288/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title"
+        }
+      ]
+    },
     {
       "id": "2026-12-28-daleman-en-de-boo-nederlands-kampioen-sprint",
       "datum": "2026-12-28",
@@ -1856,33 +1891,6 @@
         {
           "naam": "Sporza",
           "url": "https://sporza.be/nl/matches/veldrijden/x-o-trofee/2026/plage-cross-gerben-kuypers-bekroont-sterke-periode-in-hofstade-en-stopt-zegereeks-van-thibau-nys-die-op-10e-plek-strandt~1789393020387/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-22-otten-blijft-hoofdtrainer-fc-utrecht",
-      "datum": "2026-12-22",
-      "tijd": "23:47",
-      "sport": "voetbal",
-      "titel": "Mark Otten blijft dit seizoen hoofdtrainer van FC Utrecht",
-      "intro": "FC Utrecht gaat het seizoen uit met Mark Otten als hoofdtrainer. De voormalige trainer van Jong FC Utrecht nam eind november tijdelijk het stokje over van de ontslagen Anthony Correia.",
-      "artikel": [
-        "Otten (41) leidt het eerste elftal sinds 23 november. In die weken won Utrecht van ADO Den Haag en Fortuna Sittard, verloor het van Ajax, speelde het 0-0 tegen sc Heerenveen en bereikte het de volgende ronde van de KNVB Beker met een zege op FC Emmen.",
-        "De club staat dertiende in de Eredivisie. \"We staan te laag op de ranglijst\", zei Otten, die de ploeg samen met de groep terug wil brengen naar waar FC Utrecht volgens hem hoort.",
-        "Otten speelde zelf voor onder meer NEC, Excelsior en Ferencváros en stopte op zijn 28e door knieproblemen. Als trainer was hij assistent van Rogier Meijer bij NEC en daarna hoofdtrainer van Jong FC Utrecht. Op 9 januari gaat de competitie verder met een uitwedstrijd bij PEC Zwolle."
-      ],
-      "namen": [
-        "FC Utrecht",
-        "Mark Otten"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2644978"
-        },
-        {
-          "naam": "FC Utrecht",
-          "url": "https://www.fcutrecht.nl/nieuws/2026/december/mark-otten-blijft-aan-als-hoofdtrainer/"
         }
       ]
     }
