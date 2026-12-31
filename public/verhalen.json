@@ -1,6 +1,160 @@
 {
-  "gemaakt": "2026-12-31T06:55",
+  "gemaakt": "2026-12-31T23:47",
   "verhalen": [
+    {
+      "id": "2026-12-31-van-der-poel-rijdt-ook-in-baal",
+      "datum": "2026-12-31",
+      "tijd": "23:47",
+      "sport": "veldrijden",
+      "titel": "Van der Poel rijdt op nieuwjaarsdag toch in Baal",
+      "intro": "Mathieu van der Poel heeft de GP Sven Nys op 1 januari onverwacht aan zijn programma toegevoegd. In Baal treft hij Wout van Aert en Thibau Nys; bij de vrouwen ontbreekt Sara Casasola.",
+      "artikel": [
+        "De organisatie van de cross in Baal maakte het een dag voor de wedstrijd bekend: Mathieu van der Poel staat vrijdag aan de start. Zijn winterprogramma telde tot nu toe zeven veldritten, zes wereldbekers en het WK. De eerste drie, in Antwerpen, Koksijde en Gavere, won hij allemaal. De GP Sven Nys hoort niet bij de wereldbeker, maar bij de X2O-trofee.",
+        "Daarmee komt er op nieuwjaarsdag een nieuw treffen met Wout van Aert, die woensdag in Diegem solo won, en met Thibau Nys. Van der Poel won al zes keer in Baal; alleen Sven Nys zelf, naar wie de cross is genoemd, deed dat vaker: twaalf keer.",
+        "Bij de vrouwen komt er geen duel tussen Lucinda Brand en Sara Casasola. De Italiaanse slaat Baal over om uitgerust aan de wereldbeker van Zonhoven te beginnen, liet haar ploeg weten. Brand leidt het klassement van de X2O-trofee met ruim zes minuten voorsprong op Casasola.",
+        "De vrouwen starten vrijdag om 13.45 uur, de mannen om 15.00 uur. Zondag rijdt Van der Poel de wereldbekercross in Zonhoven."
+      ],
+      "namen": [
+        "Mathieu van der Poel",
+        "Wout van Aert",
+        "Thibau Nys",
+        "Lucinda Brand",
+        "Sara Casasola"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2645985"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/31/surprise-op-nieuwjaarsdag-mathieu-van-der-poel-komt-vrijdag-ook-aan-de-start-in-baal~1798706946972/"
+        },
+        {
+          "naam": "Sporza (Casasola past)",
+          "url": "https://sporza.be/nl/matches/veldrijden/x-o-trofee-vrouwen/2026/gp-sven-nys-livestream-vrijdag-1335-uur-geen-duel-met-lucinda-brand-sara-casasola-past-voor-nieuwjaarscross-in-baal~1789394040269/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-courtois-en-endrick-geblesseerd-real-madrid",
+      "datum": "2026-12-31",
+      "tijd": "23:47",
+      "sport": "voetbal",
+      "titel": "Domper voor Real Madrid: Courtois en Endrick geblesseerd",
+      "intro": "Real Madrid sluit het jaar af met twee blessures. Doelman Thibaut Courtois verstuikte zijn enkel, Endrick brak een middenvoetsbeentje en moet worden geopereerd.",
+      "artikel": [
+        "Courtois raakte geblesseerd tijdens de open training van Real Madrid op oudejaarsdag. Na ongeveer een kwartier greep hij naar zijn rechteronderbeen en moest hij, ondersteund door twee stafleden, van het veld. De medische staf stelde een verstuikte rechterenkel vast. Volgens The Athletic, aangehaald door Sporza, is hij zo'n drie weken uit de roulatie. \"Even schrikken, maar niets ernstigs. Over een paar weken ben ik weer terug\", liet de Belg weten op Instagram.",
+        "Zwaarder is het nieuws over Endrick. Bij de twintigjarige Braziliaan is een breuk gevonden aan de basis van het eerste middenvoetsbeentje van zijn linkervoet; hij wordt de komende dagen geopereerd. Real Madrid noemde nog geen hersteltijd, maar Italiaanse media rekenen volgens Voetbal International op enkele maanden.",
+        "Voor Endrick komt de blessure op een slecht moment. Hij speelt dit seizoen weinig en wilde in januari weg; AC Milan had belangstelling. Die overstap lijkt nu van de baan."
+      ],
+      "namen": [
+        "Real Madrid",
+        "Thibaut Courtois",
+        "Endrick",
+        "AC Milan"
+      ],
+      "bronnen": [
+        {
+          "naam": "Real Madrid (Courtois)",
+          "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/partes-medicos/parte-medico-de-courtois-31-12-2026"
+        },
+        {
+          "naam": "Real Madrid (Endrick)",
+          "url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/partes-medicos/parte-medico-de-endrick-31-12-2026"
+        },
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/31/-even-schrikken-maar-niets-ernstigs-thibaut-courtois-loopt-enkelblessure-op-en-staat-paar-weken-aan-de-kant~1798711153416/"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/zware-blessure-lijkt-streep-te-zetten-door-endrick-transfer"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-jj-gabriel-van-united-naar-real-madrid",
+      "datum": "2026-12-31",
+      "tijd": "23:47",
+      "sport": "voetbal",
+      "titel": "Toptalent JJ Gabriel (16) ruilt Manchester United in voor Real Madrid",
+      "intro": "De zestienjarige Engelse aanvaller JJ Gabriel gaat voetballen in de jeugdopleiding van Real Madrid. Beide clubs bevestigden de overstap op oudejaarsdag.",
+      "artikel": [
+        "Gabriel, bijgenaamd Kid Messi, geldt als een van de grootste talenten van het Engelse voetbal. Vorig seizoen scoorde hij voor de Onder-18 van Manchester United 26 keer in 29 wedstrijden en werd hij gekozen tot beste speler van de Premier League Onder-18, terwijl hij het seizoen als veertienjarige begon.",
+        "Al in september liet hij weten dat hij United wilde verlaten. Volgens de BBC, aangehaald door Sporza, botsten de clubleiding en zijn familie over de toekomst. Omdat een profcontract pas vanaf zeventien jaar mag, kon United hem niet vasthouden. In november nam hij op sociale media al afscheid.",
+        "Volgens verschillende media tekent Gabriel voor drie jaar, het maximum op zijn leeftijd; Real Madrid noemt geen duur. United krijgt volgens Sky Sports een bedrag dat hoger ligt dan de gewone opleidingsvergoeding. Ook Barcelona, Bayern München en Paris Saint-Germain werden met hem in verband gebracht."
+      ],
+      "namen": [
+        "JJ Gabriel",
+        "Real Madrid",
+        "Manchester United"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2026/12/31/de-handtekeningen-zijn-gezet-16-jarig-toptalent-jj-gabriel-verlaat-manchester-united-voor-real-madrid~1798736760206/"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/real-madrid-gaat-aan-de-haal-met-veelbesproken-kid-messi"
+        },
+        {
+          "naam": "ESPN.nl",
+          "url": "https://www.espn.nl/voetbal/artikel/_/id/17690534/kid-messi-jj-gabriel-van-manchester-united-naar-real-madrid"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-farke-verlengt-bij-leeds-tot-2029",
+      "datum": "2026-12-31",
+      "tijd": "23:47",
+      "sport": "voetbal",
+      "titel": "Farke verlengt bij Leeds United tot 2029",
+      "intro": "Leeds United heeft het contract van manager Daniel Farke verlengd tot de zomer van 2029. Zijn assistenten tekenden ook bij.",
+      "artikel": [
+        "De Duitser was sinds de zomer van 2023 in dienst en zijn oude contract liep na dit seizoen af. Leeds maakte de verlenging op oudejaarsdag bekend. Zijn assistenten Edmund Riemer, Chris Domogalla en Christopher John verlengden ook.",
+        "Onder Farke keerde Leeds in 2025 terug in de Premier League, na een kampioenschap in de Championship met een clubrecord van 100 punten. Vorig seizoen werd de ploeg veertiende en haalde ze de halve finale van de FA Cup. Dit seizoen gaat het nog beter: na achttien duels heeft Leeds 30 punten en staat het vijfde, waardoor Europees voetbal lonkt. Farke werd in november manager van de maand.",
+        "\"Ik ben de eigenaars en de voorzitter erg dankbaar voor het vertrouwen\", zei Farke volgens Voetbal International. Vrijdagavond speelt Leeds thuis tegen Everton."
+      ],
+      "namen": [
+        "Daniel Farke",
+        "Leeds United",
+        "Everton"
+      ],
+      "bronnen": [
+        {
+          "naam": "Leeds United",
+          "url": "https://www.leedsunited.com/en/news/daniel-farke-signs-new-contract-with-leeds-united"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/leeds-en-farke-toosten-vlak-voor-jaarwisseling-op-nieuw-contract"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-griekspoor-begint-2027-met-nieuw-racket",
+      "datum": "2026-12-31",
+      "tijd": "23:47",
+      "sport": "tennis",
+      "titel": "Griekspoor begint 2027 in Hongkong met een aangepast racket",
+      "intro": "Tallon Griekspoor start het nieuwe tennisseizoen dit weekend in Hongkong met een ander racket. Na een moeizaam 2026 hoopt hij er vooral in Australië en Noord-Amerika beter mee te spelen.",
+      "artikel": [
+        "Griekspoor, nummer 50 van de wereld, speelt met een racket met een ander snarenpatroon. Dat moet hem meer vaart in zijn slagen geven, al kan het wat controle kosten. \"Het is geen makkelijk proces, om dit nog op je dertigste te doen. Maar ik wil dit doorzetten\", zei hij tegen de NOS.",
+        "Het jaar 2026 noemt hij een van de zwaarste uit zijn loopbaan. In Dubai haalde hij de finale, maar die moest hij door een hamstringblessure laten schieten. Daarna ging het lang moeizaam; hij dacht er in het najaar zelfs over zijn seizoen vroeg te stoppen. Toch reisde hij naar Brussel, waar hij zijn vierde ATP-titel won. Alleen Tom Okker, Richard Krajicek en Sjeng Schalken wonnen als Nederlandse man meer.",
+        "Ter voorbereiding trainde hij twee weken in Florida, onder meer met Sebastian Korda en Denis Shapovalov, en speelde hij in december een UTS-toernooi in Göteborg om het nieuwe racket in wedstrijden te testen. De Davis Cup sloeg hij eerder deze week af vanwege het reisschema."
+      ],
+      "namen": [
+        "Tallon Griekspoor"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS Sport",
+          "url": "https://nos.nl/l/2645993"
+        }
+      ]
+    },
     {
       "id": "2026-12-31-musetti-verslaat-djokovic-six-kings-slam",
       "datum": "2026-12-31",
@@ -1759,183 +1913,6 @@
         {
           "naam": "Sporza",
           "url": "https://sporza.be/nl/2026/12/25/niet-naar-antwerp-wel-naar-feyenoord-pascal-jansen-moet-nederlandse-club-uit-het-slop-halen~1798216187911/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-25-lekke-band-pieterse-van-alphen-wint-heusden-zolder",
-      "datum": "2026-12-25",
-      "tijd": "23:47",
-      "sport": "veldrijden",
-      "titel": "Lekke band kost Pieterse zege, Van Alphen wint kerstcross Heusden-Zolder",
-      "intro": "Puck Pieterse leek bij haar rentree in het veld op weg naar de winst in Heusden-Zolder, maar een lekke voorband gaf Aniek van Alphen de zege. Bij de mannen won de Belg Joran Wyseure solo.",
-      "artikel": [
-        "De top vijf van de wereldbeker, met Sara Casasola en Lucinda Brand, ontbrak in de Superprestige-cross op kerstdag. Pieterse, die deze winter maar vijf crossen rijdt, maakte in de tweede ronde de koers hard. Toen Superprestige-leider Inge van der Heijden lek reed, bleven Pieterse en Van Alphen samen over. In de vijfde ronde reed Pieterse weg, maar ver van de materiaalpost liep haar voorband leeg. Ze kwam nog tot zeven seconden, maar Van Alphen hield stand. Blanka Vas werd derde.",
-        "\"Na een bocht stond ik helemaal plat. Jammer, want ik reed om te winnen\", zei Pieterse. Van Alphen pakte met de zege ook de leiding in de Superprestige over van Van der Heijden, die zevende werd. Pieterse rijdt zondag al haar tweede cross, in Namen.",
-        "Bij de mannen ontbraken onder anderen Mathieu van der Poel, Wout van Aert, Thibau Nys en Joris Nieuwenhuis. Wyseure reed na twee van de negen ronden weg en won onbedreigd voor Yordi Corsus en Felipe Orts. Daarmee verstevigde hij zijn leiding in de Superprestige. Wegrenners Quinten Hermans, Tim Merlier en Gianni Vermeersch werden achtste, negende en elfde; Michiel Mouris was als zeventiende de beste Nederlander.",
-        "De Superprestige telt nog twee manches: Diegem op 30 december en Gullegem op 2 januari."
-      ],
-      "namen": [
-        "Puck Pieterse",
-        "Aniek van Alphen",
-        "Inge van der Heijden",
-        "Blanka Vas",
-        "Joran Wyseure",
-        "Felipe Orts",
-        "Tim Merlier"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport – vrouwen",
-          "url": "https://nos.nl/l/2645331"
-        },
-        {
-          "naam": "NOS Sport – mannen",
-          "url": "https://nos.nl/l/2645340"
-        },
-        {
-          "naam": "Sporza – verslag vrouwen",
-          "url": "https://sporza.be/nl/matches/veldrijden/superprestige-vrouwen/2026/heusden-zolder-lekke-band-fnuikt-feestje-van-puck-pieterse-bij-rentree-aniek-van-alphen-slaat-dubbelslag-in-kerstcross~1789392060402/"
-        },
-        {
-          "naam": "Sporza – verslag mannen",
-          "url": "https://sporza.be/nl/matches/veldrijden/superprestige/2026/heusden-zolder-sterke-solist-joran-wyseure-gunt-zichzelf-cadeautje-met-dubbele-bodem-in-de-kerstcross-van-heusden-zolder~1789391640356/"
-        },
-        {
-          "naam": "Sporza – reactie Pieterse",
-          "url": "https://sporza.be/nl/2026/12/25/puck-pieterse-baalt-na-lekke-band-en-verklaart-haar-korte-maar-krachtige-crossplannen-test-richting-voorjaar-en-spelen~1798208548444/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-25-gavere-eerste-duel-van-der-poel-van-aert-nys",
-      "datum": "2026-12-25",
-      "tijd": "23:47",
-      "sport": "veldrijden",
-      "titel": "Gavere: eerste duel van de winter tussen Van der Poel, Van Aert en Nys",
-      "intro": "Op tweede kerstdag staan Mathieu van der Poel, Wout van Aert en Thibau Nys voor het eerst deze winter samen aan de start, in de wereldbekercross van Gavere.",
-      "artikel": [
-        "Het zware parcours rond het kasteeldomein Grenier in Gavere is zaterdag het toneel van de eerste krachtmeting van de drie toppers op weg naar het WK in Oostende. De mannen starten om 15.10 uur, de vrouwen om 13.40 uur.",
-        "Van der Poel won vorig seizoen in Gavere, voor de vierde keer op rij. Deze winter won hij beide crossen die hij reed, de wereldbekers van Antwerpen en Koksijde; Van Aert werd daar derde en tweede. Nys won in november de wereldbekers van Ostrava en Tábor, maar kwam nog niet tegen Van der Poel in actie.",
-        "In het wereldbekerklassement leidt de Belg Michael Vanthourenhout; Van der Poel en Nys staan na hun korte programma pas negende en tiende. Zondag volgt al de volgende wereldbeker, in Namen, maar daar ontbreekt Van der Poel. Na Gavere en Namen komen nog Besançon (29 december), Zonhoven (3 januari), Benidorm, Hamme en Hoogerheide."
-      ],
-      "namen": [
-        "Mathieu van der Poel",
-        "Wout van Aert",
-        "Thibau Nys",
-        "Michael Vanthourenhout"
-      ],
-      "bronnen": [
-        {
-          "naam": "Sporza – vooruitblik en kalender WB Gavere",
-          "url": "https://sporza.be/nl/matches/veldrijden/wereldbeker-veldrijden/2026/wb-gavere-livestream-zaterdag-1510-uur-eerste-clash-tussen-van-der-poel-van-aert-en-nys~1789533960321/"
-        },
-        {
-          "naam": "NOS Sport – Van der Poel wint in Koksijde",
-          "url": "https://nos.nl/l/2644787"
-        },
-        {
-          "naam": "Sporza – Van Aert ook in Namen",
-          "url": "https://sporza.be/nl/2026/12/21/-zonder-van-der-poel-kan-van-aert-ontspannen-crossen-paul-herygers-snapt-keuze-voor-namen~1797859884894/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-25-jake-paul-knock-out-overeem-wint-debuut",
-      "datum": "2026-12-25",
-      "tijd": "23:47",
-      "sport": "vechtsport",
-      "titel": "Jake Paul knock-out tegen Doumbé, Overeem wint bokdebuut",
-      "intro": "Jake Paul is in Dubai in de zesde ronde knock-out geslagen door de Franse MMA-vechter Cédric Doumbé. Op dezelfde avond won Alistair Overeem (46) zijn eerste profpartij in het boksen.",
-      "artikel": [
-        "Voor Paul, de 29-jarige Amerikaanse influencer en verloofde van schaatsster Jutta Leerdam, was het zijn eerste gevecht sinds zijn nederlaag tegen Anthony Joshua een jaar geleden, waarbij hij een dubbele kaakbreuk opliep. Hij begon goed, maar raakte volgens Sporza al snel buiten adem en incasseerde veel klappen. In de zesde ronde ging hij neer na een linkse hoek van Doumbé.",
-        "Vooraf had Paul gezegd te stoppen als hij zou verliezen. Na afloop stormde YouTuber KSI de ring in en daagde hem uit; de twee duwden elkaar en werden door de beveiliging gescheiden. Later zei Paul dat de nederlaag mentaal en fysiek pijn deed: \"Eigenlijk was het gênant.\" Scans wezen volgens hem uit dat alles in orde is.",
-        "Overeem, oud-K1-vechter en oud-UFC-vechter, versloeg zijn landgenoot Errol Zimmerman, die kort vooraf was ingevallen voor Jimi Manuwa. Overeem werd in de vijfde ronde tot winnaar uitgeroepen en liet daarna weten dat er meer gaat komen in zijn bokscarrière."
-      ],
-      "namen": [
-        "Jake Paul",
-        "Cédric Doumbé",
-        "Alistair Overeem",
-        "Errol Zimmerman",
-        "KSI"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS Sport",
-          "url": "https://nos.nl/l/2645304"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/25/-het-was-eigenlijk-wat-genant-jake-paul-deelt-eerste-update-na-pijnlijke-knock-out-ook-over-medisch-bulletin~1798187130394/"
-        },
-        {
-          "naam": "Boxing News – Zimmerman valt in",
-          "url": "https://boxingnews.com/news/zimmerman-overeem-christmas-eve-dubai"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-25-wk-darts-hervat-zes-nederlanders-derde-ronde",
-      "datum": "2026-12-25",
-      "tijd": "06:48",
-      "sport": "darten",
-      "titel": "WK darts hervat zondag: zes Nederlanders in de derde ronde",
-      "intro": "Na de kerstpauze gaat het WK darts op zondag 27 december verder met de derde ronde. Zes Nederlanders zijn nog in de race; Kevin Doets en Jermaine Wattimena spelen als eersten.",
-      "artikel": [
-        "In Alexandra Palace wordt van 24 tot en met 26 december niet gegooid. Zondag begint de middagsessie om 13.30 uur Nederlandse tijd. Vanaf de derde ronde zijn de partijen langer: wie vier sets wint, gaat door.",
-        "Doets treft dan Cor Dekker, een darter die geboren is in Bovenkarspel maar voor Noorwegen uitkomt. Dekker is de eerste Noor die een WK-partij won; naast het darten werkt hij in een distributiecentrum. Wattimena speelt op dezelfde middag tegen de Tsjech Adam Gawlas. Ook Luke Littler (tegen Scott Williams) en Beau Greaves (tegen Jack Drayton) komen zondag in actie.",
-        "De andere Nederlanders weten hun tegenstander al, maar nog niet hun speeldag. Michael van Gerwen, die in de tweede ronde ondanks een ontstoken oog won van Keane Barry, neemt het op tegen de Engelsman Ryan Joyce. Gian van Veen speelt tegen Daryl Gurney, Niels Zonneveld tegen Ross Smith en Raymond van Barneveld tegen Stephen Bunting.",
-        "Na de derde ronde volgen de vierde ronde en de kwartfinales. De finale is op zondag 3 januari."
-      ],
-      "namen": [
-        "Kevin Doets",
-        "Cor Dekker",
-        "Jermaine Wattimena",
-        "Michael van Gerwen",
-        "Gian van Veen",
-        "Niels Zonneveld",
-        "Raymond van Barneveld",
-        "Luke Littler"
-      ],
-      "bronnen": [
-        {
-          "naam": "Pouletips – speelschema WK darts 2027",
-          "url": "https://pouletips.nl/wk-darts/schema/"
-        },
-        {
-          "naam": "NOS – liveblog WK darts 20 december (Dekker, Doets)",
-          "url": "https://nos.nl/liveblog/2644761-wattimena-wint-na-onenigheid-met-evans-doets-wint-historische-zege-greaves"
-        },
-        {
-          "naam": "NOS – liveblog WK darts 23 december (Joyce)",
-          "url": "https://nos.nl/liveblog/2645120"
-        },
-        {
-          "naam": "NOS – Van Gerwen na goede start door op WK darts",
-          "url": "https://nos.nl/l/2645172"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-25-drizners-aangehouden-rijden-onder-invloed",
-      "datum": "2026-12-25",
-      "tijd": "06:48",
-      "sport": "wielrennen",
-      "titel": "Red Bull-renner Drizners betrapt op rijden onder invloed",
-      "intro": "De Australische wielrenner Jarrad Drizners van Red Bull-Bora-Hansgrohe is in Andorra aangehouden omdat hij met veel te veel alcohol op achter het stuur zat. Hij biedt zijn excuses aan.",
-      "artikel": [
-        "Drizners (27) werd maandag tegengehouden bij een alcoholcontrole in Andorra. Volgens Andorrese media, aangehaald door Sporza, had hij 2,8 promille alcohol in zijn bloed, meer dan vijf keer zoveel als is toegestaan.",
-        "Op donderdag reageerde de renner zelf op sociale media. Hij spreekt van een ernstige inschattingsfout en noemt zijn gedrag \"onverantwoord en onaanvaardbaar\". Hij zegt de volle verantwoordelijkheid te nemen en stappen te zetten zodat het niet nog eens gebeurt.",
-        "Welke straf hij krijgt, van de rechter of van zijn ploeg, is nog niet bekend. Drizners is bij Red Bull-Bora-Hansgrohe een knecht die vaak de sprint aantrekt. Tot en met 2025 reed hij voor de ploeg van Lotto."
-      ],
-      "namen": [
-        "Jarrad Drizners",
-        "Red Bull-Bora-Hansgrohe"
-      ],
-      "bronnen": [
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/2026/12/24/red-bull-renner-jarrad-drizners-aangehouden-na-rijden-onder-invloed-mijn-gedrag-was-onverantwoord-en-onaanvaardbaar~1798119168331/"
         }
       ]
     }
