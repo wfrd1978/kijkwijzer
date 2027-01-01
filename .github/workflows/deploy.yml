@@ -89,6 +89,11 @@ jobs:
       # Vangnet: liep een ophaalstap vast, dan de vorige versie van dat schema meenemen.
       - name: Ontbrekende schema's aanvullen
         run: node scripts/aanvullen.mjs
+      # Sport van vandaag en de komende zes dagen in één openbaar bestand, voor een widget op het beginscherm.
+      - name: Sport vandaag klaarzetten
+        timeout-minutes: 2
+        run: node scripts/sportvandaag.mjs
+        continue-on-error: true
       - run: npm run build
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
