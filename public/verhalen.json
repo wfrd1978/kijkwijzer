@@ -1,6 +1,160 @@
 {
-  "gemaakt": "2027-01-01T23:48",
+  "gemaakt": "2027-01-02T06:48",
   "verhalen": [
+    {
+      "id": "2027-01-02-psv-nieuw-bod-de-bruyne",
+      "datum": "2027-01-02",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "PSV doet nieuw bod op De Bruyne",
+      "intro": "PSV heeft op nieuwjaarsdag opnieuw een bod uitgebracht op Kevin De Bruyne. Napoli moet nog beslissen over het voorstel van zo'n vier miljoen euro.",
+      "artikel": [
+        "De landskampioen probeert de 35-jarige Belg deze winter naar Eindhoven te halen. Volgens ESPN, dat zich baseert op transferjournalist Mounir Boualin en eigen bronnen, gaat het om ongeveer vier miljoen euro zonder bonussen. Eerdere pogingen, in november en in december, wees Napoli af. De Italiaanse club zou volgens FCUpdate op zes tot zeven miljoen euro mikken, maar bespaart bij een vertrek ook veel salaris.",
+        "De Bruyne heeft zelf zin in een overstap naar de Eredivisie. Bij Napoli ligt zijn toekomst niet meer: de clubleiding liet al merken dat hij mag vertrekken, en na de kerstdagen trainde hij niet meer mee. Sportief directeur Giovanni Manna zei eerder dat de club alleen spelers wil die zich voor honderd procent inzetten.",
+        "Een Franse kaper lijkt er voorlopig niet te zijn. Er gingen geruchten over belangstelling van Paris FC, maar Le Parisien schrijft volgens Soccernews dat die club geen enkel gesprek met het kamp van De Bruyne heeft gevoerd.",
+        "PSV vertrekt zaterdag voor vijf dagen op trainingskamp naar Marbella. Zolang er geen akkoord is, gaat De Bruyne niet mee. De competitie begint voor PSV weer op zondag 10 januari, met de topper tegen Feyenoord in De Kuip."
+      ],
+      "namen": [
+        "PSV",
+        "Kevin De Bruyne",
+        "Napoli",
+        "Peter Bosz"
+      ],
+      "bronnen": [
+        {
+          "naam": "ESPN",
+          "url": "https://www.espn.nl/voetbal/artikel/_/id/17691231/psv-houdt-vast-en-doet-nieuw-bod-op-de-bruyne"
+        },
+        {
+          "naam": "FCUpdate",
+          "url": "https://www.fcupdate.nl/voetbalnieuws/2027/01/psv-nieuw-bod-kevin-de-bruyne-napoli"
+        },
+        {
+          "naam": "Soccernews",
+          "url": "https://www.soccernews.nl/news/le-parisien-heeft-nieuws-over-transfer-de-bruyne/"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-summerville-al-hilal-ronaldo",
+      "datum": "2027-01-02",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "Summerville helpt Al-Hilal aan zege in topper tegen Ronaldo",
+      "intro": "Crysencio Summerville gaf de beslissende assist in de Saudische topper: Al-Hilal won met 0-1 bij Al-Nassr en staat nu zes punten voor.",
+      "artikel": [
+        "Na bijna een halfuur werd de Oranje-international weggestuurd door Rúben Neves. Summerville sprintte langs de verdediging en legde de bal bij de tweede paal op Sultan Mandash, die de enige treffer van de wedstrijd maakte. Al-Nassr was thuis dit seizoen nog ongeslagen en had bij winst gelijk kunnen komen met de koploper.",
+        "Cristiano Ronaldo kreeg zijn kansen. Vlak voor rust schoot hij op de lat, later stopte keeper Yassine Bounou een poging van hem en ging ook een kopbal mis. De 41-jarige Portugees werd in de 82ste minuut gewisseld. Volgens de meeste tellingen blijft hij staan op 992 doelpunten in zijn loopbaan; Al-Nassr speelt op 7 januari bij Al-Fateh.",
+        "Voor Marino Pusic was nieuwjaarsdag minder prettig. De oud-trainer van FC Twente en assistent bij Feyenoord werd bij Al-Ahli uitgefloten door fans die om zijn ontslag vroegen. Hij reageerde met een spottend applaus, waarop de club in een verklaring afstand nam van zijn gedrag. Het duel met Neom eindigde daarna in 2-2."
+      ],
+      "namen": [
+        "Crysencio Summerville",
+        "Al-Hilal",
+        "Al-Nassr",
+        "Cristiano Ronaldo",
+        "Marino Pusic"
+      ],
+      "bronnen": [
+        {
+          "naam": "NOS",
+          "url": "https://nos.nl/l/2646123"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/al-hilal-dankt-aangever-summerville-na-winst-in-topper-tegen-ronaldo-s-al-nassr"
+        },
+        {
+          "naam": "ESPN",
+          "url": "https://www.espn.nl/voetbal/artikel/_/id/17692298/pusic-vingers-getikt-al-ahli-cynisch-applaus-fans"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-barcelona-derby-espanyol-de-jong",
+      "datum": "2027-01-02",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "Barcelona begint 2027 met derby, De Jong nog niet terug",
+      "intro": "FC Barcelona speelt zaterdag de stadsderby bij Espanyol. Lamine Yamal is terug na een blessure, Frenkie de Jong moet nog even wachten.",
+      "artikel": [
+        "Trainer Hansi Flick had op de persconferentie op nieuwjaarsdag goed nieuws over Lamine Yamal, Eric García en doelman Joan García: alle drie zijn fit en krijgen speeltijd, meldt de club. Yamal stond volgens Soccernews een maand aan de kant met een hamstringblessure. \"Een derby is altijd een derby\", zei Flick, die Espanyol prees omdat de ploeg defensief steviger staat en meer de bal heeft dan eerder dit seizoen.",
+        "Frenkie de Jong had gehoopt tegen Espanyol te kunnen spelen, maar dat lukt nog niet. De middenvelder heeft sinds eind november last van zijn kuit. Volgens Flick kan hij mogelijk volgende week al weer met de groep trainen. \"Dat gaan we van dag tot dag bekijken\", zei de trainer over eventuele speeltijd.",
+        "Barcelona heeft in januari een druk programma. Na de derby volgen een bekerduel met Sporting Gijón en een competitiewedstrijd tegen Osasuna. Barça ging de winterstop in als koploper van LaLiga."
+      ],
+      "namen": [
+        "FC Barcelona",
+        "Espanyol",
+        "Frenkie de Jong",
+        "Lamine Yamal",
+        "Hansi Flick"
+      ],
+      "bronnen": [
+        {
+          "naam": "FC Barcelona",
+          "url": "https://www.fcbarcelona.com/en/football/first-team/news/4630063/hansi-flick-eric-joan-and-lamine-yamal-are-available-for-the-derby"
+        },
+        {
+          "naam": "Soccernews",
+          "url": "https://www.soccernews.nl/news/flick-heeft-nieuws-over-rentree-frenkie-de-jong/"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-obi-terug-naar-manchester-united",
+      "datum": "2027-01-02",
+      "tijd": "06:48",
+      "sport": "voetbal",
+      "titel": "Chido Obi keert na mislukte huurperiode bij Willem II terug naar United",
+      "intro": "De huurperiode van Chido Obi bij Willem II is voortijdig beëindigd. De negentienjarige spits gaat terug naar Manchester United.",
+      "artikel": [
+        "Obi kwam afgelopen zomer voor de rest van het seizoen naar Tilburg, maar brak daar niet door. Hij kwam volgens de club tot zeven officiële wedstrijden, allemaal als invaller: zes keer in de Eredivisie en één keer in de beker. Devin Haen was steeds de eerste keus in de spits. In de competitie stond hij geen enkele keer in de basis.",
+        "Zijn komst werd afgelopen zomer nog gezien als een stunt van de Tilburgers. Obi geldt in Engeland als groot talent en werd met 17 jaar en 156 dagen de jongste speler die voor United in de Premier League in de basis begon, schreef Omroep Brabant toen. In Nederland kwam hij echter nauwelijks aan spelen toe, en het vertrek hing volgens Voetbal International al enige tijd in de lucht.",
+        "Willem II maakte het vertrek op nieuwjaarsdag bekend en wenste de aanvaller succes. Bij Manchester United gaat Obi voorlopig aan de slag in een jeugdteam, meldt Voetbal International. Het ligt voor de hand dat Willem II deze transferperiode op zoek gaat naar een nieuwe spits."
+      ],
+      "namen": [
+        "Chido Obi",
+        "Willem II",
+        "Manchester United",
+        "Devin Haen"
+      ],
+      "bronnen": [
+        {
+          "naam": "Willem II",
+          "url": "https://www.willem-ii.nl/artikel/chido-obi-terug-naar-manchester-united"
+        },
+        {
+          "naam": "Voetbal International",
+          "url": "https://www.vi.nl/nieuws/willem-ii-en-manchester-united-maken-vroegtijdig-einde-aan-uitleenbeurt-obi"
+        },
+        {
+          "naam": "Omroep Brabant",
+          "url": "https://www.omroepbrabant.nl/nieuws/6025680/willem-ii-stunt-met-komst-jongste-basisdebutant-van-manchester-united-ooit"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-vandeputte-knieoperatie",
+      "datum": "2027-01-02",
+      "tijd": "06:48",
+      "sport": "veldrijden",
+      "titel": "Knieoperatie voor Vandeputte, veldritseizoen voorbij",
+      "intro": "Niels Vandeputte wordt volgende week aan zijn rechterknie geopereerd. Daarmee zit zijn veldritwinter erop.",
+      "artikel": [
+        "De 26-jarige Belg van Alpecin-Premier Tech raakte geblesseerd in de Rapencross in Lokeren, op 21 november. Een week later reed hij nog in Ostrava, maar daarna had hij rust nodig. Die rust hielp niet genoeg: de hele drukke kerstperiode moest hij thuis toekijken. Zijn team meldt dat de eerste signalen van de behandeling bemoedigend waren, maar dat zijn knie uiteindelijk niet goed genoeg reageerde. Daarom is gekozen voor een operatie.",
+        "Zijn ploeg laat weten dat hij na de operatie vier weken verplicht rust moet houden. Daarna wordt bekeken of hij aan zijn revalidatie kan beginnen. \"Dit alles betekent helaas wel dat het veldritseizoen van Niels is afgelopen\", aldus het team.",
+        "Vandeputte sluit het seizoen af met één overwinning, midden november in Merksplas, en zes podiumplaatsen. Voor de renner uit Antwerpen is het een bittere start van het nieuwe jaar."
+      ],
+      "namen": [
+        "Niels Vandeputte",
+        "Alpecin-Premier Tech"
+      ],
+      "bronnen": [
+        {
+          "naam": "Sporza",
+          "url": "https://sporza.be/nl/2027/01/01/niels-vandeputte-moet-knie-laten-opereren-zijn-veldritseizoen-zit-erop~1798799514361/"
+        }
+      ]
+    },
     {
       "id": "2027-01-01-littler-humphries-halve-finale-wk-darts",
       "datum": "2027-01-01",
@@ -1746,164 +1900,6 @@
         {
           "naam": "Soccernews",
           "url": "https://www.soccernews.nl/news/nec-heeft-nieuwe-hoofdtrainer-beet/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-27-fietsenbouwer-colnago-overleden",
-      "datum": "2026-12-27",
-      "tijd": "23:58",
-      "sport": "wielrennen",
-      "titel": "Fietsenbouwer Ernesto Colnago (94) overleden",
-      "intro": "Ernesto Colnago, oprichter van het gelijknamige fietsenmerk, is op 94-jarige leeftijd overleden. Op zijn fietsen werden grote zeges behaald, van Eddy Merckx tot Tadej Pogačar.",
-      "artikel": [
-        "De Italiaan begon zijn merk in 1954. Hij gold als vernieuwer: hij speelde een belangrijke rol bij de komst van carbon frames en schijfremmen. Merckx reed op een Colnago naar zeges in grote rondes en verbeterde er in 1972 het werelduurrecord mee. In de jaren negentig domineerde Mapei de kasseienklassiekers op zijn fietsen, en ook Rabobank, met Michael Boogerd en Erik Dekker, reed op Colnago.",
-        "Na de eeuwwisseling raakte het merk zijn vernieuwende naam wat kwijt, maar met Pogačar en UAE Emirates kwamen de grote successen terug. Pogačar schreef op Instagram dat Colnago hem vroeg in zijn loopbaan bijna dagelijks belde, gewoon om te praten. \"Een ware legende van onze sport\", aldus de Sloveen.",
-        "Colnago was al langer ziek. Hij laat een dochter, een schoonzoon en een kleinzoon achter."
-      ],
-      "namen": [
-        "Ernesto Colnago",
-        "Tadej Pogačar",
-        "Eddy Merckx"
-      ],
-      "bronnen": [
-        {
-          "naam": "NOS",
-          "url": "https://nos.nl/l/2645561"
-        },
-        {
-          "naam": "Cyclingnews",
-          "url": "https://www.cyclingnews.com/pro-cycling/ernesto-colnago-dies-at-94/"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-27-maresca-overweegt-donnarumma-te-passeren",
-      "datum": "2026-12-27",
-      "tijd": "06:50",
-      "sport": "voetbal",
-      "titel": "Maresca overweegt Donnarumma uit de ploeg te halen",
-      "intro": "Na de zoveelste fout van Gianluigi Donnarumma denkt Manchester City-manager Enzo Maresca erover zijn doelman te passeren. Dinsdag speelt City bij Everton.",
-      "artikel": [
-        "Manchester City won zaterdag met 1-2 bij Newcastle United, maar na afloop ging het vooral over de doelman. Donnarumma gooide de bal kort voor rust recht in de voeten van Jacob Murphy, verloor daarna zijn evenwicht en werd van ruim twintig meter overschoten. Een week eerder, tegen Hull City, leidde een fout van de Italiaan ook al een tegengoal in.",
-        "Volgens de BBC heeft Donnarumma dit seizoen in alle competities zes fouten gemaakt die tot een doelpunt leidden, meer dan wie ook in de Premier League. Maresca nam hem tot nu toe steeds in bescherming, maar zei nu dat hij over een wissel nadenkt. \"Het gebeurt zo vaak\", zei hij bij de BBC. Bij Sky Sports zei hij dat zijn ploeg niet steeds zulke goedkope goals kan weggeven. Wel wees hij erop dat Donnarumma na rust ook een belangrijke redding maakte.",
-        "Maresca vierde de zege na de gelijkmaker niet mee; hij gaf toe dat hij nog boos was over de fout. Analist Jamie Redknapp vond het vreemd dat de manager zo snel na de wedstrijd openlijk over een keeperswissel begon. Dinsdag, bij Everton, blijkt of Donnarumma zijn plek houdt."
-      ],
-      "namen": [
-        "Manchester City",
-        "Gianluigi Donnarumma",
-        "Enzo Maresca",
-        "Newcastle United"
-      ],
-      "bronnen": [
-        {
-          "naam": "BBC Sport",
-          "url": "https://www.bbc.co.uk/sport/articles/cv366e94dpn1o"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/maresca-is-klaar-met-fouten-van-donnarumma-misschien-moeten-we-hem-rust-geven"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-27-aston-villa-wint-garnacho-wil-weg",
-      "datum": "2026-12-27",
-      "tijd": "06:50",
-      "sport": "voetbal",
-      "titel": "Aston Villa blijft winnen, Garnacho wil weg",
-      "intro": "Aston Villa won op Boxing Day met 2-0 van Leeds United en is nu dertien competitieduels ongeslagen. Na afloop maakte Unai Emery bekend dat Alejandro Garnacho de club in januari wil verlaten.",
-      "artikel": [
-        "Leeds hielp Villa zelf op weg. Middenvelder Ilia Gruev, die zijn eerste basisplaats van het seizoen kreeg, speelde zonder te kijken terug op doelman James Trafford, die niet op zijn plek stond: een eigen doelpunt dat in Engeland veel aandacht kreeg. \"Hij weet dat hij het beter moet doen\", zei Leeds-trainer Daniel Farke. Nicolas Jackson maakte er later 2-0 van, na een assist van Johan Manzambi.",
-        "De 21-jarige Zwitser Manzambi staat nu op acht assists en is daarmee de beste aangever van de Premier League. Zo veel gaf nog geen Villa-speler van zijn leeftijd in één seizoen; James Milner kwam in 2005/06 ook tot acht. Villa won de laatste drie duels met samen 10-0. Woensdag tegen Liverpool kan de ploeg een clubrecord uit 1998 evenaren: veertien Premier League-wedstrijden op rij zonder nederlaag.",
-        "Garnacho speelt geen rol in dat succes. De Argentijn, gehuurd van Chelsea, kwam dit seizoen tot 34 minuten in de Premier League en zat sinds eind oktober niet meer bij de selectie. \"Het is duidelijk: hij wil weg\", zei Emery. Waar de 22-jarige aanvaller naartoe gaat, is nog niet bekend."
-      ],
-      "namen": [
-        "Aston Villa",
-        "Leeds United",
-        "Alejandro Garnacho",
-        "Johan Manzambi",
-        "Unai Emery"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/assistkoning-manzambi-geeft-wederopstanding-aston-villa-kleur"
-        },
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/volgende-mislukking-garnacho-dient-transferverzoek-in-bij-aston-villa"
-        },
-        {
-          "naam": "BBC Sport",
-          "url": "https://www.bbc.co.uk/sport/football/articles/ckx22vxv7l0xo"
-        },
-        {
-          "naam": "BBC Sport",
-          "url": "https://www.bbc.co.uk/sport/football/articles/cmvggpk43q1vo"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-27-spurs-en-sunderland-winnen-druk-op-moyes",
-      "datum": "2026-12-27",
-      "tijd": "06:50",
-      "sport": "voetbal",
-      "titel": "Spurs en Sunderland winnen, Everton-fans keren zich tegen Moyes",
-      "intro": "Tottenham Hotspur won met Micky van de Ven op Boxing Day met 1-0 van Bournemouth. Sunderland, met Robin Roefs in het doel, won met 0-2 bij Everton, waar de druk op David Moyes toeneemt.",
-      "artikel": [
-        "Bij Spurs tegen Bournemouth stonden met Van de Ven, Jan Paul van Hecke en Justin Kluivert drie Nederlanders op het veld. James Maddison scoorde al na ruim tien minuten, en daar bleef het bij. Tottenham kwam zo na vier duels zonder zege weer eens tot winst; Bournemouth wacht nu al vijf wedstrijden op een overwinning.",
-        "Sunderland, nog zonder de geblesseerde Brian Brobbey, kwam vlak voor rust op voorsprong bij Everton via Nilson Angulo, na een lange inworp. Noah Sadiki maakte er na rust met een fraai afstandsschot 0-2 van. Sunderland klimt daarmee uit de degradatiezone.",
-        "Everton heeft nu zeven Premier League-duels op rij niet gewonnen en werd bij rust en na afloop uitgefloten. Moyes zei dat hij het begreep: \"De eerste helft verdiende waarschijnlijk een boegeroep.\" Ipswich Town, met Zian Flemming, speelde met interim-trainer Sone Aluko 0-0 tegen Brentford."
-      ],
-      "namen": [
-        "Tottenham Hotspur",
-        "Sunderland",
-        "Everton",
-        "Micky van de Ven",
-        "Robin Roefs",
-        "David Moyes"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/uitmuntend-brighton-bestormt-pl-top-belangrijke-zeges-spurs-en-sunderland"
-        },
-        {
-          "naam": "BBC Sport",
-          "url": "https://www.bbc.co.uk/sport/football/articles/cw8rrj268mdpo"
-        },
-        {
-          "naam": "BBC Sport",
-          "url": "https://www.bbc.co.uk/sport/football/videos/c8p3vlllnx72o"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-27-kuijt-thuisdebuut-leuven-gelijk",
-      "datum": "2026-12-27",
-      "tijd": "06:50",
-      "sport": "voetbal",
-      "titel": "Kuijt blijft steken op 0-0 in eerste thuisduel met Leuven",
-      "intro": "Dirk Kuijt heeft zijn eerste thuiswedstrijd als trainer van OH Leuven niet gewonnen. Tegen Westerlo werd het een doelpuntloos en matig gelijkspel.",
-      "artikel": [
-        "Kuijt volgde eind november Timmy Simons op, die naar Racing Genk vertrok. Hij begon sterk, met een bekerzege op Antwerp en een overwinning op Genk in zijn eerste competitieduel. Een week geleden verloor hij voor het eerst, bij Antwerp, en ook zaterdagavond aan Den Dreef ging het moeizaam.",
-        "De beste kans voor Leuven kwam al in de eerste minuut, toen de Japanse spits Shin Yamada miste. Daarna viel het spel van de thuisploeg tegen. Westerlo raakte vlak na rust de paal via Shunsuke Saito en in de slotfase moest Leuven-doelman Dani van den Heuvel nog redding brengen op een inzet van invaller Cisse Sandra.",
-        "Voor Kuijt (46) en Leuven begint nu de winterstop van de Belgische competitie."
-      ],
-      "namen": [
-        "Dirk Kuijt",
-        "OH Leuven",
-        "Westerlo"
-      ],
-      "bronnen": [
-        {
-          "naam": "Voetbal International",
-          "url": "https://www.vi.nl/nieuws/leuven-overtuigt-opnieuw-niet-bij-eerste-thuiswedstrijd-onder-kuijt"
-        },
-        {
-          "naam": "Sporza",
-          "url": "https://sporza.be/nl/matches/voetbal/jupiler-pro-league/2026-2027/regulier/16/oh-leuven-westerlo-geen-doelpunten-nauwelijks-kansen-na-bijzonder-bescheiden-duel-delen-oh-leuven-en-westerlo-de-punten~1781872392753/"
         }
       ]
     }
